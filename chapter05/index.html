@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter05/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter05/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-1-프로소디prosody--말의-멜로디" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 1: 프로소디(Prosody) — 말의 멜로디</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-2-피치-곡선pitch-contour--말의-멜로디를-눈으로-보는-법" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 2: 피치 곡선(Pitch Contour) — 말의 멜로디를 눈으로 보는 법</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-방언별-프로소디-특성-지도" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🗺️ 방언별 프로소디 특성 지도</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-방언별-프로소디-특성-요약표" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🔖 방언별 프로소디 특성 요약표</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-방언-대표-어미의-소리-특성" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎙️ 방언 대표 어미의 소리 특성</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-audacity로-피치-곡선-시각화하기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: Audacity로 피치 곡선 시각화하기</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-실습-전-준비물-체크리스트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📋 실습 전 준비물 체크리스트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-audacity에-음성-파일-불러오기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: Audacity에 음성 파일 불러오기 🎧</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-피치-곡선-표시하기--멜로디가-보인다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 피치 곡선 표시하기 — 멜로디가 보인다! 👀</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-경상도-방언-음성-불러와서-비교하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 경상도 방언 음성 불러와서 비교하기 🔄</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-1-프로소디prosody--말의-멜로디" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 1: 프로소디(Prosody) — 말의 멜로디</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-2-피치-곡선pitch-contour--말의-멜로디를-눈으로-보는-법" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 2: 피치 곡선(Pitch Contour) — 말의 멜로디를 눈으로 보는 법</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-방언별-프로소디-특성-지도" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🗺️ 방언별 프로소디 특성 지도</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-방언별-프로소디-특성-요약표" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🔖 방언별 프로소디 특성 요약표</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#️-방언-대표-어미의-소리-특성" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">🎙️ 방언 대표 어미의 소리 특성</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-audacity로-피치-곡선-시각화하기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: Audacity로 피치 곡선 시각화하기</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-실습-전-준비물-체크리스트" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📋 실습 전 준비물 체크리스트</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-audacity에-음성-파일-불러오기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: Audacity에 음성 파일 불러오기 🎧</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-피치-곡선-표시하기--멜로디가-보인다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 피치 곡선 표시하기 — 멜로디가 보인다! 👀</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-경상도-방언-음성-불러와서-비교하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 경상도 방언 음성 불러와서 비교하기 🔄</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <blockquote>
+<p><strong>Part 3: 리듬을 발견하다 — 프로소디 분석과 사투리 개사</strong></p>
+</blockquote>
+<hr>
+<p><em>“같은 ‘밥 먹었어?‘인데, 서울 사람과 부산 사람이 말하면 왜 느낌이 다를까요?”</em></p>
+<p>지금까지 우리는 언어 다양성의 가치를 탐구하고, 표준어 중심주의에 대한 비판적 시각을 키워왔습니다. 이제 한 발 더 나아가 볼 시간입니다. <strong>말소리 안에 숨어 있는 ‘멜로디’를 과학적으로 분석하는 방법</strong>을 배울 거예요. 우리가 평소에 “사투리 억양이 있다”고 느끼는 그 차이, 사실 그건 음악과 놀랍도록 닮아 있습니다. 이 챕터에서는 그 비밀을 여러분의 눈과 귀로 직접 확인합니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<p>이 장을 마치면 다음을 할 수 있어요:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <strong>프로소디(Prosody)</strong>의 세 가지 핵심 요소(억양, 리듬, 강세)를 설명하고, 언어마다 고유한 음악적 선율이 있음을 이야기할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Audacity(또는 Praat)</strong>를 활용하여 표준어와 방언 음성의 <strong>피치 곡선을 시각화</strong>하고, 두 곡선의 차이를 비교하여 해석할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 경상도·전라도·제주도 방언의 <strong>프로소디 특성</strong>(억양 굴곡 폭, 리듬 패턴, 강세 위치 등)을 구별하고 기술할 수 있다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="개념-1-프로소디prosody--말의-멜로디">개념 1: 프로소디(Prosody) — 말의 멜로디</h3><a class="sl-anchor-link" href="#개념-1-프로소디prosody--말의-멜로디"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “개념 1: 프로소디(Prosody) — 말의 멜로디”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-비유로-시작해-봅시다">🎹 비유로 시작해 봅시다</h4><a class="sl-anchor-link" href="#-비유로-시작해-봅시다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎹 비유로 시작해 봅시다”</span></a></div>
+<p>여러분, 피아노 건반을 떠올려 보세요. 같은 악보의 같은 음표를 연주하더라도, <strong>어떤 사람은 부드럽게 레가토로</strong>, <strong>어떤 사람은 힘차게 스타카토로</strong> 연주하면 느낌이 완전히 달라지죠? 말도 마찬가지입니다.</p>
+<p><strong>프로소디는 말의 ‘연주 방식’이에요.</strong></p>
+<p>“나 오늘 기분 좋아”라는 똑같은 가사(문장)를 가지고 있어도, <strong>어떤 높낮이로, 어떤 빠르기로, 어디에 힘을 주어 말하느냐</strong>에 따라 전혀 다른 노래(느낌)가 됩니다. 표준어로 말할 때와 부산 사투리로 말할 때의 그 묘한 차이 — 바로 프로소디가 다르기 때문입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>프로소디(Prosody)</strong>란 개별 음소(자음, 모음)를 넘어서 문장이나 발화 전체에 걸쳐 나타나는 <strong>음성적 특성</strong>을 가리킵니다. 크게 세 가지 요소로 구성됩니다.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">프로소디 요소</th><th align="center">음악 용어로 비유</th><th>설명</th><th>쉬운 예</th></tr></thead><tbody><tr><td align="center"><strong>억양 (Intonation)</strong></td><td align="center">🎼 멜로디</td><td>문장을 말할 때 음의 높낮이가 변화하는 <strong>패턴</strong></td><td>”밥 먹었어?” → 끝이 올라감 (의문) / “밥 먹었어.” → 끝이 내려감 (서술)</td></tr><tr><td align="center"><strong>리듬 (Rhythm)</strong></td><td align="center">🥁 박자</td><td>음절이나 단어가 시간 속에서 <strong>배치되는 패턴</strong> — 어떤 부분은 길게, 어떤 부분은 짧게</td><td>”오~늘 날씨 좋다” vs. “오늘날씨좋다” (같은 말인데 리듬이 다름)</td></tr><tr><td align="center"><strong>강세 (Stress)</strong></td><td align="center">🔊 다이내믹(세기)</td><td>특정 음절이나 단어를 <strong>더 세게, 더 높게, 더 길게</strong> 발음하는 것</td><td>영어: <strong>RE</strong>cord(명사) vs. re<strong>CORD</strong>(동사)</td></tr></tbody></table>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <!-- Title -->
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" font-family="sans-serif" fill="#333">🎵 프로소디의 세 기둥</text>
+  <!-- Central circle -->
+  <circle cx="300" cy="155" r="50" fill="#9C27B0" opacity="0.15" stroke="#9C27B0" stroke-width="2"></circle>
+  <text x="300" y="150" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#6A1B9A">프로소디</text>
+  <text x="300" y="168" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#6A1B9A">(Prosody)</text>
+  <!-- Intonation -->
+  <line x1="255" y1="130" x2="140" y2="80" stroke="#2196F3" stroke-width="2"></line>
+  <rect x="30" y="50" width="140" height="60" rx="12" fill="#2196F3" opacity="0.15" stroke="#2196F3" stroke-width="2"></rect>
+  <text x="100" y="75" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#1565C0">억양</text>
+  <text x="100" y="95" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1565C0">🎼 음의 높낮이 패턴</text>
+  <!-- Rhythm -->
+  <line x1="350" y1="140" x2="460" y2="100" stroke="#4CAF50" stroke-width="2"></line>
+  <rect x="430" y="50" width="140" height="60" rx="12" fill="#4CAF50" opacity="0.15" stroke="#4CAF50" stroke-width="2"></rect>
+  <text x="500" y="75" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#2E7D32">리듬</text>
+  <text x="500" y="95" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#2E7D32">🥁 시간 속 음절 배치</text>
+  <!-- Stress -->
+  <line x1="300" y1="205" x2="300" y2="240" stroke="#FF9800" stroke-width="2"></line>
+  <rect x="230" y="230" width="140" height="50" rx="12" fill="#FF9800" opacity="0.15" stroke="#FF9800" stroke-width="2"></rect>
+  <text x="300" y="252" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif" fill="#E65100">강세</text>
+  <text x="300" y="270" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#E65100">🔊 특정 음절에 힘 주기</text>
+</svg>
+</div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-예시로-확인-안-돼를-세-가지-사투리로-말해-보면">🔍 예시로 확인: “안 돼!”를 세 가지 사투리로 말해 보면?</h4><a class="sl-anchor-link" href="#-예시로-확인-안-돼를-세-가지-사투리로-말해-보면"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔍 예시로 확인: “안 돼!”를 세 가지 사투리로 말해 보면?”</span></a></div>
+<p>자, 한번 상상해 봅시다. 학교에서 급식을 먹는데, 친구가 갑자기 여러분의 반찬을 훔치려 합니다. “안 돼!”라고 외치겠죠?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>방언</th><th>표현</th><th>억양 특성</th><th>느낌</th></tr></thead><tbody><tr><td><strong>표준어(서울)</strong></td><td>“안 돼~!”</td><td>중간에서 시작 → 끝에서 급격히 올라감 (↗↗)</td><td>다급하고 놀란 느낌</td></tr><tr><td><strong>경상도</strong></td><td>”안 된다 카이!”</td><td>비교적 평탄한 높이 유지 → 끝에서 살짝만 변동 (→→↗)</td><td>단호하고 강단 있는 느낌</td></tr><tr><td><strong>전라도</strong></td><td>”안 되잖여~!”</td><td>시작이 낮고 → 중간에 올라갔다가 → 끝에서 부드럽게 내려옴 (↗↘)</td><td>투덜거리는 듯 다정한 느낌</td></tr></tbody></table>
+<p>같은 의미(“하지 마!”)인데, <strong>프로소디가 다르니까 ‘음악적 인상’이 완전히 다르죠?</strong> 이것이 바로 ‘말에도 멜로디가 있다’는 것의 핵심입니다.</p>
+<blockquote>
+<p>💡 <strong>핵심 포인트</strong>: 프로소디는 단순한 ‘말투’가 아니라, 각 언어 공동체가 수백 년에 걸쳐 만들어온 <strong>고유한 음악적 DNA</strong>입니다. 경상도 사투리가 “딱딱하게” 들리고 전라도 사투리가 “부드럽게” 들리는 건, 실제로 두 방언의 억양 곡선 형태가 물리적으로 다르기 때문이에요.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="개념-2-피치-곡선pitch-contour--말의-멜로디를-눈으로-보는-법">개념 2: 피치 곡선(Pitch Contour) — 말의 멜로디를 눈으로 보는 법</h3><a class="sl-anchor-link" href="#개념-2-피치-곡선pitch-contour--말의-멜로디를-눈으로-보는-법"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “개념 2: 피치 곡선(Pitch Contour) — 말의 멜로디를 눈으로 보는 법”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-비유로-시작해-봅시다-1">🎢 비유로 시작해 봅시다</h4><a class="sl-anchor-link" href="#-비유로-시작해-봅시다-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎢 비유로 시작해 봅시다”</span></a></div>
+<p>롤러코스터를 상상해 보세요. 놀이공원에 가면 각 놀이기구마다 고유한 레일 모양이 있잖아요? 어떤 건 급경사가 많고, 어떤 건 완만하고, 어떤 건 360도 회전이 있고.</p>
+<p><strong>피치 곡선은 ‘목소리의 롤러코스터 레일’이에요.</strong></p>
+<p>우리가 말을 할 때 성대가 진동하면서 높은 음과 낮은 음을 오갑니다. 이 높낮이 변화를 시간 순서대로 이어 그리면 하나의 곡선이 되는데, 이게 바로 <strong>피치 곡선(Pitch Contour)</strong>입니다. 표준어의 “밥 먹었어?”는 롤러코스터의 마지막에 쭉 올라가는 모양이고, 경상도 사투리의 “밥 묵었나?”는 거의 평탄한 직선 도로에 가깝습니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의-1">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>피치 곡선(Pitch Contour)</strong>이란 발화 시 <strong>기본 주파수(F0, Fundamental Frequency)</strong>의 시간에 따른 변화를 그래프로 나타낸 것입니다.</p>
+</blockquote>
+<p>쉽게 말하면:</p>
+<ul>
+<li><strong>가로축(X축)</strong> = 시간 (초 단위) — “말이 흘러가는 순서”</li>
+<li><strong>세로축(Y축)</strong> = 주파수 (Hz 단위) — “목소리의 높낮이”</li>
+</ul>
+<p>이 그래프를 보면 <strong>언제 목소리가 높아지고, 언제 낮아지는지</strong> 한눈에 알 수 있습니다.</p>
+<p><img src="/images/chapter05_img1.png" alt="피치 곡선 예시 그래프 - 표준어 &#x22;밥 먹었어?&#x22;의 피치 곡선(파란색 선, 끝이 올라가는 형태)과 경상도 방언 &#x22;밥 묵었나?&#x22;의 피치 곡선(빨간색 선, 비교적 평탄한 형태)이 같은 시간축 위에 겹쳐 표시된 비교 그래프. X축은 시간(0-1.5초), Y축은 주파수(80-300Hz)."></p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-예시로-확인-피치-곡선이-말해-주는-것">🔍 예시로 확인: 피치 곡선이 말해 주는 것</h4><a class="sl-anchor-link" href="#-예시로-확인-피치-곡선이-말해-주는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔍 예시로 확인: 피치 곡선이 말해 주는 것”</span></a></div>
+<p>같은 문장 “오늘 날씨 좋다”를 말할 때, 피치 곡선의 모양이 방언에 따라 어떻게 달라지는지 표로 정리해 봅시다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>방언</th><th>피치 곡선 특성</th><th>롤러코스터 비유</th></tr></thead><tbody><tr><td><strong>표준어 (서울)</strong></td><td>“오늘”에서 높이 시작 → “날씨”에서 약간 낮아짐 → “좋다”에서 부드럽게 하강. <strong>굴곡이 뚜렷함</strong></td><td>🎢 완만한 업다운이 있는 일반 코스터</td></tr><tr><td><strong>경상도 (부산)</strong></td><td>전체적으로 높은 음에서 거의 변동 없이 유지. “좋다”에서 약간만 하강. <strong>굴곡이 적음</strong></td><td>🛤️ 약간의 경사만 있는 거의 직선 레일</td></tr><tr><td><strong>전라도 (광주)</strong></td><td>“오늘”에서 낮게 시작 → “날씨”에서 확 올라감 → “좋다”에서 천천히 하강. <strong>굴곡이 크고 부드러움</strong></td><td>🌊 파도처럼 크게 출렁이는 코스터</td></tr><tr><td><strong>제주도</strong></td><td>독특한 음고 패턴. 음절마다 높낮이가 교대로 변함. <strong>음절 단위 굴곡이 뚜렷</strong></td><td>🏔️ 지그재그로 오르내리는 산악 코스터</td></tr></tbody></table>
+<blockquote>
+<p>🎯 <strong>깨달음 포인트</strong>: 우리가 평소에 “경상도 사투리는 좀 딱딱해”, “전라도 사투리는 정겨워”라고 느끼는 인상 — 그것은 <strong>피치 곡선의 물리적 차이</strong>가 우리 뇌에 전달하는 음악적 인상이었던 겁니다. 막연한 느낌이 아니라 <strong>데이터로 증명할 수 있는 과학적 사실</strong>이에요!</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="-프로소디와-피치-곡선의-관계-정리">📌 프로소디와 피치 곡선의 관계 정리</h4><a class="sl-anchor-link" href="#-프로소디와-피치-곡선의-관계-정리"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📌 프로소디와 피치 곡선의 관계 정리”</span></a></div>
+<pre class="mermaid">flowchart TD
+    A["🎵 프로소디&#x3C;br/>(말의 음악적 특성)"] --> B["억양&#x3C;br/>(Intonation)"]
+    A --> C["리듬&#x3C;br/>(Rhythm)"]
+    A --> D["강세&#x3C;br/>(Stress)"]
+    B --> E["🔬 피치 곡선으로&#x3C;br/>시각화 가능!"]
+    C --> F["📊 음절 길이 분석으로&#x3C;br/>측정 가능!"]
+    D --> G["📈 음량·피치 변화로&#x3C;br/>측정 가능!"]
+    E --> H["🖥️ Audacity/Praat&#x3C;br/>음성 분석 도구"]
+    F --> H
+    G --> H
+</pre>
+<p>피치 곡선은 프로소디의 세 요소 중 특히 <strong>억양(Intonation)</strong>을 가장 직관적으로 보여줍니다. 그리고 이 피치 곡선을 눈으로 확인하게 해주는 도구가 바로 <strong>Audacity</strong>와 <strong>Praat</strong> 같은 음성 분석 소프트웨어입니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="️-방언별-프로소디-특성-지도">🗺️ 방언별 프로소디 특성 지도</h2><a class="sl-anchor-link" href="#️-방언별-프로소디-특성-지도"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🗺️ 방언별 프로소디 특성 지도”</span></a></div>
+<p>본격적인 실습에 들어가기 전에, 우리가 분석할 세 가지 방언의 프로소디 특성을 먼저 알아봅시다. 이 표는 김하윤 선생님이 정리해 주신 <strong>방언별 음운 특성 요약표</strong>의 프로소디 부분입니다. 실습할 때 옆에 두고 참고하세요!</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="-방언별-프로소디-특성-요약표">🔖 방언별 프로소디 특성 요약표</h3><a class="sl-anchor-link" href="#-방언별-프로소디-특성-요약표"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔖 방언별 프로소디 특성 요약표”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>특성</th><th>경상도 방언 🏔️</th><th>전라도 방언 🌾</th><th>제주도 방언 🌊</th></tr></thead><tbody><tr><td><strong>억양 굴곡 폭</strong></td><td>좁음 (평탄한 편)</td><td>넓음 (출렁이는 편)</td><td>중간 ~ 넓음 (음절 단위 변화)</td></tr><tr><td><strong>전체 음고(pitch) 대역</strong></td><td>상대적으로 높은 음역대 유지</td><td>낮은 음에서 시작, 넓은 범위 사용</td><td>중간 음역대, 독특한 음고 패턴</td></tr><tr><td><strong>문장 끝 억양</strong></td><td>하강 또는 평탄하게 끝남 (“~다” → 뚝 떨어짐)</td><td>부드럽게 하강 또는 살짝 올림 (“~잖여” → 여운)</td><td>독특한 상승-하강 패턴 (“~ᄒᆞ수다”)</td></tr><tr><td><strong>리듬 패턴</strong></td><td>빠르고 단정한 리듬, 음절 길이 차이 적음</td><td>느리고 유연한 리듬, 일부 음절 늘려 말함</td><td>독특한 박자감, 표준어와 상이한 리듬 구조</td></tr><tr><td><strong>대표 어미</strong></td><td>-다, -나, -카(이), -노, -가</td><td>-잖여, -부러, -그라, -응게</td><td>-ᄒᆞ다, -ᄒᆞ수다, -마씀, -우다</td></tr><tr><td><strong>음악적 인상</strong></td><td>단호하고 힘 있는 느낌 (🎸 록 기타 리프 같은)</td><td>부드럽고 정겨운 느낌 (🎷 재즈 색소폰 같은)</td><td>독특하고 신비로운 느낌 (🎻 전통 현악 같은)</td></tr></tbody></table>
+<blockquote>
+<p>📝 <strong>메모 팁</strong>: 위 표에서 가장 중요한 행은 <strong>“억양 굴곡 폭”</strong>입니다. 실습에서 피치 곡선을 볼 때, 이 한 가지만 기억하세요: “경상도는 평탄, 전라도는 출렁, 제주도는 지그재그.”</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="️-방언-대표-어미의-소리-특성">🎙️ 방언 대표 어미의 소리 특성</h3><a class="sl-anchor-link" href="#️-방언-대표-어미의-소리-특성"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎙️ 방언 대표 어미의 소리 특성”</span></a></div>
+<p>방언의 프로소디를 이해하려면, 각 방언이 즐겨 쓰는 <strong>대표 어미</strong>의 억양 패턴을 알아두면 큰 도움이 됩니다. 뮤지컬이나 가요를 사투리로 개사할 때도, 이 어미들이 멜로디와 어떻게 어울리는지가 핵심이거든요.</p>
+<p><strong>경상도 “~다 카이” (= “~라고 해”)</strong></p>
+<ul>
+<li>억양: “다”에서 높이 유지 → “카이”에서 약간 하강 후 평탄</li>
+<li>특징: 짧고 단호하게 끝남. 여운이 적음</li>
+<li>멜로디 매칭: 마침꼴(종지)이 분명한 멜로디와 잘 어울림</li>
+</ul>
+<p><strong>전라도 “~잖여” (= “~잖아”)</strong></p>
+<ul>
+<li>억양: “잖”에서 시작 → “여~“에서 부드럽게 올라갔다 내려옴</li>
+<li>특징: 끝이 늘어지면서 여운이 남음</li>
+<li>멜로디 매칭: 레가토(이어서 부르기)가 많은 발라드에 잘 어울림</li>
+</ul>
+<p><strong>제주도 “~ᄒᆞ수다” (= “~합니다”)</strong></p>
+<ul>
+<li>억양: “ᄒᆞ”에서 중간 시작 → “수”에서 살짝 올라감 → “다”에서 하강</li>
+<li>특징: 독특한 높낮이 패턴으로 표준어와 확연히 다른 멜로디</li>
+<li>멜로디 매칭: 독특한 선율 구조를 가진 민요풍 멜로디와 어울림</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기-audacity로-피치-곡선-시각화하기">🔨 따라하기: Audacity로 피치 곡선 시각화하기</h2><a class="sl-anchor-link" href="#-따라하기-audacity로-피치-곡선-시각화하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기: Audacity로 피치 곡선 시각화하기”</span></a></div>
+<p>이제 진짜 실습 시간입니다! 🎉 우리는 <strong>Audacity</strong>라는 무료 음성 분석 도구를 사용해서, 표준어와 방언 음성의 <strong>피치 곡선을 직접 눈으로 확인</strong>할 거예요.</p>
+<blockquote>
+<p>💻 <strong>도구 안내</strong>: <strong>Audacity</strong>는 무료 오픈소스 오디오 편집기입니다. 설치가 어려운 환경에서는 <strong>Praat</strong>(음성학 전문 도구)을 대안으로 사용할 수 있어요. 이 실습에서는 Audacity를 기준으로 안내하지만, Praat 사용 시에도 원리는 동일합니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="-실습-전-준비물-체크리스트">📋 실습 전 준비물 체크리스트</h3><a class="sl-anchor-link" href="#-실습-전-준비물-체크리스트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📋 실습 전 준비물 체크리스트”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>준비물</th><th align="center">확인</th></tr></thead><tbody><tr><td>컴퓨터(노트북 또는 데스크톱)</td><td align="center">☐</td></tr><tr><td>Audacity 설치 완료 (audacityteam.org에서 무료 다운로드)</td><td align="center">☐</td></tr><tr><td>헤드폰 또는 이어폰 (소리를 정확히 듣기 위해)</td><td align="center">☐</td></tr><tr><td>음성 샘플 파일 2개: ① 표준어 “오늘 날씨 참 좋다” ② 경상도 방언 “오늘 날씨 참 좋다”</td><td align="center">☐</td></tr><tr><td>프로소디 분석 워크시트 (인쇄 또는 디지털)</td><td align="center">☐</td></tr></tbody></table>
+<blockquote>
+<p>📂 <strong>음성 샘플은 어디서?</strong>: 선생님이 미리 녹음해서 공유 폴더에 올려놓았어요. 또는 국립국어원 ‘지역어 종합 정보’ 사이트에서 방언 음성을 들을 수 있습니다. 직접 녹음하고 싶다면, 스마트폰 녹음 앱으로 표준어 버전을 하나, 사투리가 가능한 친구에게 부탁해서 방언 버전을 하나 만들어도 좋아요!</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-audacity에-음성-파일-불러오기">Step 1: Audacity에 음성 파일 불러오기 🎧</h3><a class="sl-anchor-link" href="#step-1-audacity에-음성-파일-불러오기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: Audacity에 음성 파일 불러오기 🎧”</span></a></div>
+<ol>
+<li>Audacity를 실행합니다.</li>
+<li>상단 메뉴에서 <strong>[파일(File)] → [열기(Open)]</strong>를 클릭합니다.</li>
+<li><strong>표준어 음성 파일</strong>(“오늘 날씨 참 좋다” 서울 억양)을 선택하여 엽니다.</li>
+<li>화면에 <strong>파란색 파형(waveform)</strong>이 나타납니다!</li>
+</ol>
+<p>이 파형은 소리의 <strong>진폭(얼마나 크게/작게)</strong>을 보여줍니다. 위아래로 크게 흔들릴수록 소리가 크고, 좁으면 소리가 작은 거예요.</p>
+<pre class="ef-ascii-box"><code>🖥️ 화면에 보이는 것:
+━━━━━━━━━━━━━━━━━━━━━━━━
+[파란색 파형이 시간축을 따라 펼쳐짐]
+━━━━━━━━━━━━━━━━━━━━━━━━
+X축: 시간(초) →  Y축: 진폭(크기) ↑↓</code></pre>
+<blockquote>
+<p>✅ <strong>확인</strong>: 파형이 보이나요? 재생 버튼(▶)을 눌러서 소리가 잘 나오는지 먼저 확인하세요!</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-피치-곡선-표시하기--멜로디가-보인다">Step 2: 피치 곡선 표시하기 — 멜로디가 보인다! 👀</h3><a class="sl-anchor-link" href="#step-2-피치-곡선-표시하기--멜로디가-보인다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 피치 곡선 표시하기 — 멜로디가 보인다! 👀”</span></a></div>
+<p>여기가 가장 중요한 단계입니다. <strong>파형만으로는 멜로디(높낮이)를 알 수 없어요.</strong> 별도로 피치 분석을 해야 합니다.</p>
+<p><strong>Audacity에서 피치 보기:</strong></p>
+<ol>
+<li>파형이 있는 트랙의 <strong>왼쪽 패널</strong>에서 트랙 이름 옆의 <strong>▼(드롭다운 화살표)</strong>를 클릭합니다.</li>
+<li><strong>[스펙트로그램(Spectrogram)]</strong> 보기를 선택합니다.</li>
+<li>화면이 바뀌면서 <strong>시간(X축) × 주파수(Y축)</strong>의 색상 지도가 나타납니다!</li>
+<li>가장 아래쪽에 밝게 빛나는 <strong>노란색~빨간색 띠</strong>가 바로 <strong>기본 주파수(F0)</strong> — 즉, <strong>피치 곡선</strong>입니다.</li>
+</ol>
+<p><img src="/images/chapter05_img2.png" alt="Audacity 스펙트로그램 화면 캡처 - 표준어 &#x22;오늘 날씨 참 좋다&#x22; 음성의 스펙트로그램 뷰. X축은 시간(0-2초), Y축은 주파수(0-500Hz). 가장 아래 밝은 띠가 기본주파수(F0)로, &#x22;오늘&#x22;에서 높이 시작하여 &#x22;좋다&#x22;에서 부드럽게 하강하는 곡선이 선명하게 보임."></p>
+<blockquote>
+<p>🔧 <strong>Praat을 쓰는 경우</strong>: Praat에서는 더 직관적입니다. 음성 파일을 열고 <strong>[View] → [Show pitch]</strong>를 선택하면, 파란색 피치 곡선이 파형 위에 바로 겹쳐서 나타납니다. 아주 깔끔하죠!</p>
+</blockquote>
+<p><strong>이 단계에서 워크시트에 기록할 것:</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>워크시트 기록 항목</th><th>내 관찰</th></tr></thead><tbody><tr><td>음성 파일 종류</td><td>표준어 “오늘 날씨 참 좋다”</td></tr><tr><td>피치 시작 높이 (대략적 Hz)</td><td>(예: 약 200Hz)</td></tr><tr><td>피치 끝 높이 (대략적 Hz)</td><td>(예: 약 130Hz)</td></tr><tr><td>피치 곡선의 전체 모양</td><td>(예: “완만하게 하강하는 곡선”)</td></tr><tr><td>가장 높은 지점은 어디?</td><td>(예: “오늘”의 “오”에서 가장 높음)</td></tr></tbody></table>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-경상도-방언-음성-불러와서-비교하기">Step 3: 경상도 방언 음성 불러와서 비교하기 🔄</h3><a class="sl-anchor-link" href="#step-3-경상도-방언-음성-불러와서-비교하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 경상도 방언 음성 불러와서 비교하기 🔄”</span></a></div>
+<p>자, 이제 <strong>같은 문장의 경상도 방언 버전</strong>을 나란히 놓고 비교합니다!</p>
+<ol>
+<li><strong>[파일] → [가져오기(Import)] → [오디오(Audio)]</strong>를 선택합니다.</li>
+<li><strong>경상도 방언 음성 파일</strong>(“오늘 날씨 참 좋다” 부산 억양)을 선택합니다.</li>
+<li>새 트랙이 기존 트랙 <strong>아래에</strong> 추가됩니다.</li>
+<li>이 트랙도 동일하게 <strong>스펙트로그램 보기</strong>로 전환합니다.</li>
+</ol>
+<p>이제 화면에 <strong>위: 표준어 피치</strong> / <strong>아래: 경상도 피치</strong>가 나란히 보입니다!</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <!-- Title -->
+  <text x="300" y="25" text-anchor="middle" font-size="16" font-weight="bold" font-family="sans-serif" fill="#333">📊 피치 곡선 비교 (개념도)</text>
+  <!-- Top graph: Standard Korean -->
+  <rect x="60" y="40" width="500" height="110" rx="6" fill="#f8f9fa" stroke="#ddd"></rect>
+  <text x="40" y="55" text-anchor="end" font-size="10" font-family="sans-serif" fill="#666" transform="rotate(-90,40,95)">Hz ↑</text>
+  <text x="310" y="165" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">시간 →</text>
+  <text x="80" y="58" font-size="12" font-weight="bold" font-family="sans-serif" fill="#2196F3">표준어 (서울)</text>
+  <!-- Standard Korean pitch curve - more variation -->
+</svg><p><polyline points="80,80 140,70 200,85 260,90 320,95 380,100 440,110 500,130" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round"></polyline></p>
+  <!-- Labels -->
+<p><text x="110" y="145" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">오늘</text>
+<text x="230" y="145" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">날씨</text>
+<text x="350" y="145" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">참</text>
+<text x="470" y="145" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">좋다</text></p>
+  <!-- Bottom graph: Gyeongsang dialect -->
+  <rect x="60" y="180" width="500" height="110" rx="6" fill="#fff5f5" stroke="#ddd">
+  <text x="40" y="195" text-anchor="end" font-size="10" font-family="sans-serif" fill="#666" transform="rotate(-90,40,235)">Hz ↑</text>
+  <text x="310" y="305" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">시간 →</text>
+  <text x="80" y="198" font-size="12" font-weight="bold" font-family="sans-serif" fill="#F44336">경상도 (부산)</text>
+  <!-- Gyeongsang pitch curve - flatter -->
+<p><polyline points="80,220 140,218 200,222 260,220 320,223 380,225 440,228 500,235" fill="none" stroke="#F44336" stroke-width="3" stroke-linecap="round"></polyline></p>
+  <!-- Labels -->
+<p><text x="110" y="285" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">오늘</text>
+<text x="230" y="285" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">날씨</text>
+<text x="350" y="285" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">참</text>
+<text x="470" y="285" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">좋다</text></p>
+  <!-- Annotation -->
+  <rect x="70" y="65" width="85" height="20" rx="4" fill="#2196F3" opacity="0.1" stroke="#2196F3" stroke-dasharray="4">
+  <rect x="70" y="215" width="85" height="20" rx="4" fill="#F44336" opacity="0.1" stroke="#F44336" stroke-dasharray="4">
+  <line x1="560" y1="70" x2="560" y2="135" stroke="#2196F3" stroke-width="1.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)">
+  <text x="575" y="100" font-size="9" font-family="sans-serif" fill="#2196F3">굴곡 큼</text>
+  <line x1="560" y1="215" x2="560" y2="240" stroke="#F44336" stroke-width="1.5">
+  <text x="575" y="230" font-size="9" font-family="sans-serif" fill="#F44336">굴곡 작음</text>
+
+</line></line></rect></rect></rect></div> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter04/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">나의 언어관을 말하다 — 영어로 의견 표현하기</span> </span> </a> <a href="/rhythm-and-data-v2/chapter06/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

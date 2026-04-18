@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter12/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter12/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-멀티미디어-포트폴리오-통합" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 멀티미디어 포트폴리오 통합</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-메타인지-성찰--나의-언어관-변화-에세이" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 메타인지 성찰 — 나의 언어관 변화 에세이</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#전체-일정-안내-50분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">전체 일정 안내 (50분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-포트폴리오-구성-요소-점검-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 포트폴리오 구성 요소 점검 (5분) 🔍</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-canva로-포트폴리오-통합-15분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: Canva로 포트폴리오 통합 (15분) 🎨</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-나의-언어관-변화-성찰-에세이-작성-12분-️" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 나의 언어관 변화 성찰 에세이 작성 (12분) ✍️</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-멀티미디어-포트폴리오-통합" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 멀티미디어 포트폴리오 통합</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-메타인지-성찰--나의-언어관-변화-에세이" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 메타인지 성찰 — 나의 언어관 변화 에세이</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#전체-일정-안내-50분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">전체 일정 안내 (50분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-포트폴리오-구성-요소-점검-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 포트폴리오 구성 요소 점검 (5분) 🔍</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-canva로-포트폴리오-통합-15분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: Canva로 포트폴리오 통합 (15분) 🎨</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-나의-언어관-변화-성찰-에세이-작성-12분-️" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 나의 언어관 변화 성찰 에세이 작성 (12분) ✍️</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p><strong>Part 4</strong>: AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</p>
+<hr>
+<blockquote>
+<p>🎵 <em>“지금까지 여러분이 만든 것들을 떠올려 보세요. 사투리로 개사한 뮤지컬 넘버, AI로 생성한 방언 커버곡 음원, 프로소디를 분석한 피치 그래프, 세계 영어 억양을 탐구한 기록들, 그리고 언어 다양성의 가치를 담은 카드뉴스까지. 이 모든 조각이 흩어져 있다면, 그것은 아직 ‘작품’이 아니라 ‘재료’입니다. 오늘, 이 재료들을 하나의 포트폴리오로 엮는 순간 — 비로소 여러분의 메시지가 세상에 발신될 준비를 마칩니다.”</em></p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<p>이번 차시를 마치면, 여러분은 다음을 할 수 있습니다:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 음원, 영상, 카드뉴스를 통합한 <strong>AI 융합 멀티미디어 포트폴리오</strong>를 완성할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 포트폴리오에 <strong>‘나의 언어관 변화 성찰 에세이’</strong>를 작성하여 수업 전후의 인식 변화를 메타인지적으로 기술할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 발표회를 위한 <strong>모둠 발표 시나리오</strong>를 구성하고, 역할을 분담하여 리허설할 수 있다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-1-멀티미디어-포트폴리오-통합">핵심 개념 1: 멀티미디어 포트폴리오 통합</h3><a class="sl-anchor-link" href="#핵심-개념-1-멀티미디어-포트폴리오-통합"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 1: 멀티미디어 포트폴리오 통합”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작-포트폴리오는-마치-뮤지컬-무대-위의-총연출과-같아요">1. 비유로 시작: “포트폴리오는 마치 뮤지컬 무대 위의 ‘총연출’과 같아요”</h4><a class="sl-anchor-link" href="#1-비유로-시작-포트폴리오는-마치-뮤지컬-무대-위의-총연출과-같아요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1. 비유로 시작: “포트폴리오는 마치 뮤지컬 무대 위의 ‘총연출’과 같아요””</span></a></div>
+<p>여러분, 뮤지컬을 떠올려 보세요. 무대 위에서는 배우의 연기, 오케스트라의 음악, 조명, 의상, 무대 세트가 모두 하나의 이야기를 향해 조화롭게 움직입니다. 만약 배우는 슬픈 연기를 하는데 조명은 환하게 빛나고 음악은 신나게 울린다면? 관객은 혼란스러울 거예요. 총연출가는 이 모든 요소를 하나의 이야기로 엮어내는 사람입니다.</p>
+<p><strong>멀티미디어 포트폴리오도 마찬가지예요.</strong> 여러분이 지금까지 만든 음원, 영상, 카드뉴스, 프로소디 분석 자료는 각각 훌륭한 ‘개별 요소’입니다. 하지만 이것들이 하나의 메시지 — “언어 다양성은 가치 있다” — 를 향해 일관되게 구성되어야 비로소 ‘포트폴리오’가 됩니다. 오늘 여러분은 바로 그 <strong>총연출가</strong>가 되는 겁니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의">2. 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2. 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>멀티미디어 포트폴리오</strong>란, 텍스트·이미지·음원·영상 등 다양한 매체 자료를 <strong>하나의 통일된 주제와 구성 아래</strong> 체계적으로 배치하여, 학습 과정과 결과물을 종합적으로 보여주는 디지털 작품집입니다.</p>
+</blockquote>
+<p>단순히 “만든 것들을 모아놓은 폴더”가 아닙니다. 포트폴리오에는 다음 세 가지가 반드시 담겨야 합니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>구성 요소</th><th>역할</th><th>비유</th></tr></thead><tbody><tr><td><strong>탐구 과정</strong></td><td>”왜 이것을 만들었는가”를 보여줌</td><td>뮤지컬의 시놉시스(줄거리)</td></tr><tr><td><strong>창작 결과물</strong></td><td>”무엇을 만들었는가”를 보여줌</td><td>뮤지컬의 공연 자체</td></tr><tr><td><strong>성찰</strong></td><td>”이 과정에서 나는 어떻게 변했는가”를 보여줌</td><td>공연 후 배우의 커튼콜 인사</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인">3. 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3. 예시로 확인”</span></a></div>
+<p>아래는 이번 수업에서 완성해야 할 포트폴리오의 전체 구성을 한눈에 보여주는 구조입니다:</p>
+<pre class="mermaid">graph TB
+    A["🎨 포트폴리오 커버 페이지&#x3C;br/>모둠명 · 주제 · 핵심 메시지"] --> B["📖 탐구 과정 요약&#x3C;br/>왜 이 주제를 선택했는가"]
+    B --> C["📊 프로소디 분석 결과&#x3C;br/>피치 그래프 · 방언 특성 비교"]
+    C --> D["🎵 AI 음원 · 영상&#x3C;br/>방언 커버곡 링크 또는 QR코드"]
+    D --> E["📱 카드뉴스&#x3C;br/>언어 다양성 메시지 발신"]
+    E --> F["✍️ 성찰 에세이&#x3C;br/>나의 언어관 변화 기록"]
+    
+    style A fill:#9C27B0,color:#fff,stroke:#7B1FA2
+    style B fill:#2196F3,color:#fff,stroke:#1565C0
+    style C fill:#4CAF50,color:#fff,stroke:#2E7D32
+    style D fill:#FF9800,color:#fff,stroke:#E65100
+    style E fill:#F44336,color:#fff,stroke:#C62828
+    style F fill:#9C27B0,color:#fff,stroke:#7B1FA2
+</pre>
+<p>이 여섯 가지 요소가 <strong>하나의 흐름</strong>으로 연결될 때, 여러분의 포트폴리오는 단순한 과제물이 아니라 <strong>“언어 다양성을 세상에 발신하는 작품”</strong>이 됩니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-2-메타인지-성찰--나의-언어관-변화-에세이">핵심 개념 2: 메타인지 성찰 — 나의 언어관 변화 에세이</h3><a class="sl-anchor-link" href="#핵심-개념-2-메타인지-성찰--나의-언어관-변화-에세이"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 2: 메타인지 성찰 — 나의 언어관 변화 에세이”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작-성찰-에세이는-마치-여행-전후의-나-사진을-비교하는-것과-같아요">1. 비유로 시작: “성찰 에세이는 마치 여행 전후의 ‘나’ 사진을 비교하는 것과 같아요”</h4><a class="sl-anchor-link" href="#1-비유로-시작-성찰-에세이는-마치-여행-전후의-나-사진을-비교하는-것과-같아요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1. 비유로 시작: “성찰 에세이는 마치 여행 전후의 ‘나’ 사진을 비교하는 것과 같아요””</span></a></div>
+<p>여행을 다녀오면, 사진을 보며 “이때는 이런 생각이었는데, 지금은 달라졌네”라고 느낀 적 있나요? 성찰 에세이는 바로 그런 작업입니다. <strong>수업을 시작하기 전의 ‘나’</strong>와 <strong>지금의 ‘나’</strong>를 나란히 놓고, 무엇이 변했는지를 스스로 발견하는 글쓰기예요.</p>
+<p>이것을 교육학에서는 <strong>메타인지(metacognition)</strong>라고 부릅니다. ‘내가 무엇을 알고 있는지’, ‘내 생각이 어떻게 변했는지’를 <strong>한 발 물러서 관찰하는 능력</strong>이죠.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의-1">2. 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2. 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>메타인지 성찰 에세이</strong>란, 학습 과정에서 자신의 사고방식·가치관·태도가 어떻게 변화했는지를 <strong>이전 기록과 비교하며 분석적으로 서술</strong>하는 글입니다. 단순한 감상문(“재미있었다”)이 아니라, 변화의 <strong>원인과 과정</strong>을 구체적으로 기술합니다.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>구분</th><th>단순 감상문</th><th>메타인지 성찰 에세이</th></tr></thead><tbody><tr><td>초점</td><td>”무엇이 재미있었나"</td><td>"내 생각이 어떻게, 왜 변했나”</td></tr><tr><td>깊이</td><td>표면적 인상 기록</td><td>변화의 원인·과정·결과 분석</td></tr><tr><td>근거</td><td>막연한 느낌</td><td>1차시 초기 기록지와의 구체적 비교</td></tr><tr><td>결과</td><td>활동 요약</td><td>미래 행동 방향 제시</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인-1">3. 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3. 예시로 확인”</span></a></div>
+<p>아래 두 문단을 비교해 보세요. 같은 학생이 쓴 글이지만, 성찰의 깊이가 완전히 다릅니다.</p>
+<blockquote>
+<p><strong>❌ 단순 감상문 예시</strong>
+“이번 수업에서 사투리로 노래를 만들어 봤는데 재미있었다. AI 도구도 신기했다. 사투리가 중요하다는 것을 알게 되었다.”</p>
+</blockquote>
+<blockquote>
+<p><strong>✅ 메타인지 성찰 에세이 예시</strong>
+“1차시에 작성한 언어관 기록지에서 나는 ‘사투리는 시골에서 쓰는 말이고, 방송에서는 표준어를 써야 한다’고 적었다. 그런데 4차시에서 경상도 방언의 피치 곡선을 분석했을 때, 표준어보다 훨씬 독특한 음악적 리듬이 있다는 것을 직접 눈으로 확인했다. 특히 Suno AI에 방언 프롬프트를 입력했을 때, AI가 방언을 제대로 구현하지 못하는 것을 보고 ‘왜 AI도 표준어 중심일까?‘라는 의문이 생겼다. 이 경험을 통해 나는 <strong>표준어만이 ‘올바른’ 말이라는 생각이 사회적으로 만들어진 편견</strong>일 수 있다는 것을 깨달았다. 앞으로 나는 SNS에서 방언이 조롱의 대상이 될 때, 그것이 언어 권력의 문제임을 인식하고 목소리를 낼 수 있는 사람이 되고 싶다.”</p>
+</blockquote>
+<p>차이가 느껴지시나요? 두 번째 글은 <strong>구체적 경험(피치 곡선 분석, AI 한계 발견)</strong>을 근거로, <strong>이전 인식(1차시 기록지)</strong>과 <strong>현재 인식</strong>의 변화를 분석하고, <strong>미래 행동 방향</strong>까지 제시하고 있습니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기--활동">🔨 따라하기 / 활동</h2><a class="sl-anchor-link" href="#-따라하기--활동"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기 / 활동”</span></a></div>
+<p>이제 실제로 포트폴리오를 완성하고, 발표회를 준비하는 실습을 진행합니다. 총 5단계로 구성되어 있으며, 전체 50분 안에 완료합니다.</p>
+<p><img src="/images/chapter12_img1.png" alt="Canva 포트폴리오 편집 화면 예시, 커버 페이지에 &#x27;세상의 모든 목소리&#x27; 제목이 있고 좌측에 페이지 목록(탐구과정, 프로소디 분석, 음원영상, 카드뉴스, 성찰에세이)이 나열된 화면 캡처 스타일"></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="전체-일정-안내-50분">전체 일정 안내 (50분)</h3><a class="sl-anchor-link" href="#전체-일정-안내-50분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “전체 일정 안내 (50분)”</span></a></div>
+<p>시작하기 전에, 오늘의 시간 배분을 확인하세요:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>단계</th><th>활동 내용</th><th>시간</th></tr></thead><tbody><tr><td>Step 1</td><td>포트폴리오 구성 요소 점검</td><td>5분</td></tr><tr><td>Step 2</td><td>Canva로 포트폴리오 통합</td><td>15분</td></tr><tr><td>Step 3</td><td>나의 언어관 변화 성찰 에세이 작성</td><td>12분</td></tr><tr><td>Step 4</td><td>발표회 시나리오 구성 및 역할 분담</td><td>8분</td></tr><tr><td>Step 5</td><td>모둠 리허설 및 최종 점검</td><td>10분</td></tr></tbody></table>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-포트폴리오-구성-요소-점검-5분">Step 1: 포트폴리오 구성 요소 점검 (5분) 🔍</h3><a class="sl-anchor-link" href="#step-1-포트폴리오-구성-요소-점검-5분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 포트폴리오 구성 요소 점검 (5분) 🔍”</span></a></div>
+<p>포트폴리오를 조립하기 전에, 먼저 <strong>모든 재료가 준비되어 있는지</strong> 확인해야 합니다. 마치 요리를 시작하기 전에 재료를 미리 꺼내놓는 <strong>미장플라스(mise en place)</strong>처럼요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="점검-체크리스트">점검 체크리스트</h4><a class="sl-anchor-link" href="#점검-체크리스트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “점검 체크리스트”</span></a></div>
+<p>모둠원들과 함께 아래 표를 하나씩 확인하면서, 각 항목의 상태를 체크하세요.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>순번</th><th>구성 요소</th><th>설명</th><th>완료 여부</th><th>담당 모둠원</th><th>파일 위치</th></tr></thead><tbody><tr><td>①</td><td><strong>커버 페이지 정보</strong></td><td>모둠명, 프로젝트 제목, 핵심 메시지 1문장, 모둠원 이름</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>②</td><td><strong>탐구 과정 요약</strong></td><td>왜 이 주제를 선택했는지, 어떤 과정을 거쳤는지 (200-300자)</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>③</td><td><strong>프로소디 분석 결과</strong></td><td>방언 피치 그래프 이미지, 표준어와의 비교 분석 내용</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>④</td><td><strong>AI 음원 파일</strong></td><td>Suno AI로 생성한 방언 커버곡 음원 (mp3 또는 링크)</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>⑤</td><td><strong>영상 파일</strong></td><td>CapCut으로 편집한 소개 영상 (mp4 또는 링크)</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>⑥</td><td><strong>카드뉴스</strong></td><td>Canva로 제작한 카드뉴스 (최소 5장)</td><td>☐</td><td>_________</td><td>_________</td></tr><tr><td>⑦</td><td><strong>성찰 에세이</strong></td><td>나의 언어관 변화 성찰 에세이 (이번 시간에 작성)</td><td>☐</td><td>개인별</td><td>_________</td></tr></tbody></table>
+<blockquote>
+<p>💡 <strong>Tip</strong>: 만약 빠진 요소가 있다면, 당황하지 마세요! 오늘 수업 중에 보완할 수 있습니다. 빠진 항목 옆에 ⚠️ 표시를 해두고, Step 2에서 우선적으로 작업하세요.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="파일-정리-규칙">파일 정리 규칙</h4><a class="sl-anchor-link" href="#파일-정리-규칙"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “파일 정리 규칙”</span></a></div>
+<p>모든 파일은 아래 이름 규칙에 맞게 정리하면, 나중에 Canva에 삽입할 때 훨씬 편합니다:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/ec.v4551.css"><script type="module" src="/rhythm-and-data-v2/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">[모둠번호]_[자료유형]_[방언명]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">예: 3모둠_음원_경상도.mp3</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">예: 3모둠_피치분석_경상도.png</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">예: 3모둠_카드뉴스_언어다양성.pdf</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[모둠번호]_[자료유형]_[방언명]예: 3모둠_음원_경상도.mp3예: 3모둠_피치분석_경상도.png예: 3모둠_카드뉴스_언어다양성.pdf"><div></div></button></div></figure></div>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-canva로-포트폴리오-통합-15분">Step 2: Canva로 포트폴리오 통합 (15분) 🎨</h3><a class="sl-anchor-link" href="#step-2-canva로-포트폴리오-통합-15분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: Canva로 포트폴리오 통합 (15분) 🎨”</span></a></div>
+<p>이제 본격적으로 Canva에서 포트폴리오를 조립합니다. Canva는 무료로 사용할 수 있는 디자인 도구로, 이미 카드뉴스 제작에서 사용해 본 경험이 있죠? 오늘은 <strong>포트폴리오 프레젠테이션 템플릿</strong>을 활용합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-1-canva-포트폴리오-템플릿-열기">2-1. Canva 포트폴리오 템플릿 열기</h4><a class="sl-anchor-link" href="#2-1-canva-포트폴리오-템플릿-열기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2-1. Canva 포트폴리오 템플릿 열기”</span></a></div>
+<ol>
+<li><strong>Canva</strong> (canva.com)에 접속하여 로그인합니다.</li>
+<li>상단 검색창에 <strong>“포트폴리오 프레젠테이션”</strong>을 검색합니다.</li>
+<li>한소희 선생님이 사전에 공유한 <strong>팀 템플릿 링크</strong>를 클릭합니다.
+<ul>
+<li>만약 링크가 없다면, 깔끔한 무료 템플릿 중 하나를 선택하세요.</li>
+</ul>
+</li>
+<li><strong>“이 템플릿 사용하기”</strong>를 클릭하면 편집 화면이 열립니다.</li>
+</ol>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-2-페이지별-구성-가이드">2-2. 페이지별 구성 가이드</h4><a class="sl-anchor-link" href="#2-2-페이지별-구성-가이드"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2-2. 페이지별 구성 가이드”</span></a></div>
+<p>포트폴리오는 총 <strong>6개 페이지</strong>로 구성합니다. 각 페이지에 무엇을 넣어야 하는지 구체적으로 안내합니다.</p>
+<hr>
+<p><strong>📄 페이지 1: 커버 페이지</strong></p>
+<p>커버 페이지는 포트폴리오의 <strong>첫인상</strong>입니다. 뮤지컬로 치면 무대의 포스터와 같아요.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>들어갈 내용</th><th>예시</th></tr></thead><tbody><tr><td>프로젝트 제목</td><td>”바다가 부른 노래 — 제주 방언 뮤지컬 커버곡”</td></tr><tr><td>모둠명</td><td>”목소리 수집가들”</td></tr><tr><td>핵심 메시지 (1문장)</td><td>“세상의 모든 목소리는 아름답다”</td></tr><tr><td>모둠원 이름</td><td>김○○, 이○○, 박○○, 최○○, 정○○</td></tr><tr><td>날짜</td><td>2026년 ○월 ○일</td></tr></tbody></table>
+<blockquote>
+<p>🎨 <strong>디자인 팁</strong>: 커버에 방언 커버곡의 대표 가사 한 줄을 큰 글씨로 넣으면 임팩트가 강해져요. 예를 들어 제주 방언으로 개사한 가사 “혼저 옵서예, 이 노래에”를 배경에 크게 배치하는 거죠.</p>
+</blockquote>
+<hr>
+<p><strong>📄 페이지 2: 탐구 과정 요약</strong></p>
+<p>이 페이지는 “우리가 왜, 어떻게 이 프로젝트를 진행했는지”를 보여줍니다.</p>
+<p>포함해야 할 내용:</p>
+<ul>
+<li><strong>핵심 질문</strong>: “왜 뮤지컬은 표준어로만 공연될까?”</li>
+<li><strong>탐구 여정 타임라인</strong>: 어떤 순서로 활동했는지 간략하게</li>
+<li><strong>우리 모둠이 선택한 방언과 그 이유</strong></li>
+</ul>
+<p>Canva에서 <strong>타임라인 그래픽 요소</strong>를 활용하면 시각적으로 깔끔하게 정리할 수 있습니다:</p>
+<pre class="mermaid">graph LR
+    A["1단계&#x3C;br/>언어 권력 탐구"] --> B["2단계&#x3C;br/>프로소디 분석"]
+    B --> C["3단계&#x3C;br/>세계 영어 비교"]
+    C --> D["4단계&#x3C;br/>AI 음원 제작"]
+    D --> E["5단계&#x3C;br/>포트폴리오 완성"]
+    
+    style A fill:#2196F3,color:#fff,stroke:#1565C0
+    style B fill:#4CAF50,color:#fff,stroke:#2E7D32
+    style C fill:#FF9800,color:#fff,stroke:#E65100
+    style D fill:#F44336,color:#fff,stroke:#C62828
+    style E fill:#9C27B0,color:#fff,stroke:#7B1FA2
+</pre>
+<blockquote>
+<p>✏️ <strong>작성 가이드</strong>: 200-300자로 요약하세요. 아래 문장 틀을 활용해도 좋습니다.</p>
+<ul>
+<li>“우리 모둠은 ’○○ 방언’을 선택했다. 그 이유는 ______________ 때문이다.”</li>
+<li>“탐구 과정에서 가장 인상 깊었던 발견은 ______________ 였다.”</li>
+<li>“이 포트폴리오를 통해 전달하고 싶은 메시지는 ______________ 이다.”</li>
+</ul>
+</blockquote>
+<hr>
+<p><strong>📄 페이지 3: 프로소디 분석 결과</strong></p>
+<p>이 페이지는 여러분의 <strong>학문적 탐구 역량</strong>을 보여주는 핵심 페이지입니다.</p>
+<p>포함해야 할 내용:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>구체적 내용</th></tr></thead><tbody><tr><td>피치 그래프 이미지</td><td>Audacity/Praat에서 캡처한 방언 음성의 피치 곡선</td></tr><tr><td>표준어 vs. 방언 비교</td><td>같은 문장을 표준어와 방언으로 발음했을 때의 차이점</td></tr><tr><td>핵심 발견</td><td>”○○ 방언은 문장 끝에서 피치가 ___하는 특성이 있다”</td></tr><tr><td>개사에 반영한 점</td><td>”이 프로소디 특성을 개사에 어떻게 반영했는지” 설명</td></tr></tbody></table>
+<p><strong>삽입 방법</strong>: Canva 편집 화면에서 좌측 메뉴의 <strong>“업로드”</strong> 버튼을 클릭하고, 피치 그래프 이미지 파일을 드래그하여 올려놓으세요. 이미지 크기를 조절하고, 옆에 설명 텍스트를 배치합니다.</p>
+<hr>
+<p><strong>📄 페이지 4: AI 음원 · 영상</strong></p>
+<p>디지털 포트폴리오의 강점은 <strong>음원과 영상을 직접 링크로 연결</strong>할 수 있다는 점입니다.</p>
+<p>포함해야 할 내용:</p>
+<ul>
+<li><strong>음원 QR코드</strong>: Suno AI 생성 음원의 공유 링크를 QR코드로 변환</li>
+<li><strong>영상 QR코드</strong>: CapCut으로 편집한 영상의 공유 링크를 QR코드로 변환</li>
+<li><strong>개사 가사 전문</strong>: 방언 개사 가사를 텍스트로 배치</li>
+<li><strong>AI 활용 과정 설명</strong>: 어떤 프롬프트를 사용했는지, 몇 번 수정했는지</li>
+</ul>
+<p><strong>QR코드 만드는 법</strong>:</p>
+<ol>
+<li><a href="https://www.qr-code-generator.com">QR코드 생성 사이트</a>에 접속합니다.</li>
+<li>음원/영상의 공유 링크를 붙여넣습니다.</li>
+<li>생성된 QR코드 이미지를 다운로드합니다.</li>
+<li>Canva에 업로드하여 배치합니다.</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Tip</strong>: QR코드 옆에 <strong>“스마트폰으로 스캔하면 음원을 들을 수 있어요!”</strong>라는 안내 문구를 넣으면, 발표회에서 청중이 즉시 음원을 감상할 수 있습니다.</p>
+</blockquote>
+<hr>
+<p><strong>📄 페이지 5: 카드뉴스</strong></p>
+<p>이미 이전 차시에서 제작한 카드뉴스를 이 페이지에 삽입합니다.</p>
+<ul>
+<li>Canva에서 이전에 만든 카드뉴스 디자인을 열고, <strong>“페이지 복사”</strong>를 통해 현재 포트폴리오에 삽입합니다.</li>
+<li>또는 카드뉴스를 <strong>이미지로 내보내기(Export)</strong> 한 후, 포트폴리오에 이미지로 삽입합니다.</li>
+<li>카드뉴스가 여러 장이라면, <strong>핵심 3-5장만 선별</strong>하여 포트폴리오에 넣고, 나머지는 QR코드 링크로 연결하세요.</li>
+</ul>
+<hr>
+<p><strong>📄 페이지 6: 성찰 에세이</strong></p>
+<p>이 페이지는 Step 3에서 작성할 <strong>‘나의 언어관 변화 성찰 에세이’</strong>를 담는 공간입니다. 일단 페이지를 만들어 두고, Step 3 이후에 내용을 채워 넣을 거예요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-3-포트폴리오-통합-시-주의사항">2-3. 포트폴리오 통합 시 주의사항</h4><a class="sl-anchor-link" href="#2-3-포트폴리오-통합-시-주의사항"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2-3. 포트폴리오 통합 시 주의사항”</span></a></div>
+<div class="svg-diagram">
+<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px">
+  <defs>
+    <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"></path>
+    </marker>
+  </defs>
+  <!-- 통일성 박스 -->
+  <rect x="10" y="30" width="200" height="140" rx="12" fill="#2196F3" opacity="0.12" stroke="#2196F3" stroke-width="2"></rect>
+  <text x="110" y="60" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#1565C0" font-weight="bold">🎨 시각적 통일성</text>
+  <text x="110" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">색상 2-3개로 통일</text>
+  <text x="110" y="105" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">폰트 종류 2개 이내</text>
+  <text x="110" y="125" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">레이아웃 일관성 유지</text>
+  <text x="110" y="150" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">이미지 크기 비율 통일</text>
+  <!-- 화살표 -->
+  <line x1="220" y1="100" x2="250" y2="100" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <!-- 내용 일관성 박스 -->
+  <rect x="255" y="30" width="200" height="140" rx="12" fill="#4CAF50" opacity="0.12" stroke="#4CAF50" stroke-width="2"></rect>
+  <text x="355" y="60" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#2E7D32" font-weight="bold">📝 내용 일관성</text>
+  <text x="355" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">핵심 메시지 반복 강조</text>
+  <text x="355" y="105" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">페이지 간 흐름 연결</text>
+  <text x="355" y="125" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">탐구→창작→성찰 순서</text>
+  <text x="355" y="150" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">불필요한 자료 과감히 빼기</text>
+  <!-- 화살표 -->
+  <line x1="465" y1="100" x2="495" y2="100" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <!-- 기술적 완성도 박스 -->
+  <rect x="500" y="30" width="190" height="140" rx="12" fill="#FF9800" opacity="0.12" stroke="#FF9800" stroke-width="2"></rect>
+  <text x="595" y="60" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#E65100" font-weight="bold">⚙️ 기술적 완성도</text>
+  <text x="595" y="85" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">QR코드 작동 확인</text>
+  <text x="595" y="105" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">이미지 해상도 점검</text>
+  <text x="595" y="125" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">오탈자 교정</text>
+  <text x="595" y="150" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#333">링크 접근 권한 확인</text>
+</svg>
+</div>
+<p><strong>가장 흔한 실수 TOP 3</strong>:</p>
+<ol>
+<li><strong>QR코드가 작동하지 않는 경우</strong> → 파일 공유 설정을 “링크가 있는 모든 사람”으로 변경했는지 반드시 확인하세요!</li>
+<li><strong>페이지 간 연결이 끊기는 경우</strong> → 각 페이지 하단에 “다음 페이지에서는 ○○을 확인하세요”라는 안내 문구를 넣으면 자연스럽게 연결됩니다.</li>
+<li><strong>정보가 너무 많아 복잡해지는 경우</strong> → “한 페이지에 핵심 메시지 1개”를 원칙으로, 과감하게 덜어내세요.</li>
+</ol>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-나의-언어관-변화-성찰-에세이-작성-12분-️">Step 3: 나의 언어관 변화 성찰 에세이 작성 (12분) ✍️</h3><a class="sl-anchor-link" href="#step-3-나의-언어관-변화-성찰-에세이-작성-12분-️"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 나의 언어관 변화 성찰 에세이 작성 (12분) ✍️”</span></a></div>
+<p>이제 포트폴리오의 마지막 퍼즐 — <strong>성찰 에세이</strong>를 작성합니다. 이 에세이는 개인별로 작성하며, 완성 후 포트폴리오 마지막 페이지에 삽입합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-1-1차시-초기-언어관-기록지-꺼내기">3-1. 1차시 초기 언어관 기록지 꺼내기</h4><a class="sl-anchor-link" href="#3-1-1차시-초기-언어관-기록지-꺼내기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3-1. 1차시 초기 언어관 기록지 꺼내기”</span></a></div>
+<p>먼저, 이 수업의 <strong>1차시에 작성했던 언어관 기록지</strong>를 꺼내세요. 그때 여러분은 다음과 같은 질문에 답했습니다:</p>
+<ul>
+<li>“사투리(방언)에 대해 어떻게 생각하는가?”</li>
+<li>“표준어와 방언 중 어느 것이 더 ‘올바른’ 말인가?”</li>
+<li>“‘좋은 영어 발음’은 어떤 발음인가?”</li>
+</ul>
+<blockquote>
+<p>📌 <strong>1차시 기록지가 없다면?</strong> 당시에 자신이 가지고 있던 생각을 최대한 기억해서 적어보세요. “그때 나는 ○○라고 생각했던 것 같다”라고 시작하면 됩니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-2-성찰-에세이-작성-가이드">3-2. 성찰 에세이 작성 가이드</h4><a class="sl-anchor-link" href="#3-2-성찰-에세이-작성-가이드"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3-2. 성찰 에세이 작성 가이드”</span></a></div>
+<p>아래의 <strong>4단락 구조</strong>를 따라 작성하면, 자연스럽게 깊이 있는 성찰 에세이가 완성됩니다.</p>
+<p><img src="/images/chapter12_img2.png" alt="성찰 에세이 4단락 구조를 보여주는 시각자료. 1단락(수업 전 나의 언어관)-파란색, 2단락(변화의 계기)-초록색, 3단락(현재의 언어관)-주황색, 4단락(앞으로의 다짐)-보라색이 화살표로 연결된 구조"></p>
+<hr>
+<p><strong>🔵 1단락: 수업 전 나의 언어관</strong> (3-4문장)</p>
+<p>1차시 기록지를 참고하여, 수업을 시작하기 전 자신이 가졌던 언어에 대한 생각을 솔직하게 씁니다.</p>
+<blockquote>
+<p>문장 틀: “이 수업을 시작하기 전, 나는 사투리/방언에 대해 <strong><strong><strong><strong><strong><strong>라고 생각했다. 구체적으로, 나는 '</strong></strong></strong></strong></strong></strong>'라고 기록지에 적었다. 영어 발음에 대해서도 ____________라는 인식을 가지고 있었다.”</p>
+</blockquote>
+<hr>
+<p><strong>🟢 2단락: 변화의 계기가 된 경험</strong> (4-5문장)</p>
+<p>수업 과정에서 <strong>가장 강하게 내 생각을 흔들었던 순간</strong>을 구체적으로 묘사합니다. 언제, 어떤 활동에서, 무엇을 보거나 들었을 때 “어, 내 생각이 틀렸을 수도 있겠다”고 느꼈는지 적습니다.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter11/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span> </span> </a> <a href="/rhythm-and-data-v2/chapter13/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

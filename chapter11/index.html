@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter11/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter11/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-카드뉴스의-매체-특성--한-장에-하나-눈이-먼저-읽는다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 카드뉴스의 매체 특성 — “한 장에 하나, 눈이 먼저 읽는다”</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-정보-출처의-신뢰성-판단--그-데이터-믿어도-되나요" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 정보 출처의 신뢰성 판단 — “그 데이터, 믿어도 되나요?“</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-카드뉴스-제작-5단계" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: 카드뉴스 제작 5단계</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-메시지-설계--무엇을-말할-것인가-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 메시지 설계 — “무엇을 말할 것인가?” (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-데이터-선별--이-데이터-쓸-수-있는가-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 데이터 선별 — “이 데이터, 쓸 수 있는가?” (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-canva에서-카드뉴스-구성하기-15분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: Canva에서 카드뉴스 구성하기 (15분)</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-카드뉴스의-매체-특성--한-장에-하나-눈이-먼저-읽는다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 카드뉴스의 매체 특성 — “한 장에 하나, 눈이 먼저 읽는다”</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-정보-출처의-신뢰성-판단--그-데이터-믿어도-되나요" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 정보 출처의 신뢰성 판단 — “그 데이터, 믿어도 되나요?“</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-카드뉴스-제작-5단계" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: 카드뉴스 제작 5단계</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-메시지-설계--무엇을-말할-것인가-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 메시지 설계 — “무엇을 말할 것인가?” (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-데이터-선별--이-데이터-쓸-수-있는가-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 데이터 선별 — “이 데이터, 쓸 수 있는가?” (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-canva에서-카드뉴스-구성하기-15분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: Canva에서 카드뉴스 구성하기 (15분)</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <blockquote>
+<p><strong>Part 4</strong>: AI로 창작하다 — 방언 커버곡과 멀티미디어 제작
+⏱️ 예상 학습 시간: 50분 (1차시) | 14차시 중 11차시</p>
+</blockquote>
+<hr>
+<p>여러분, 지금까지 정말 긴 여정을 함께 걸어왔습니다. 방언의 사회적 위상을 탐구하고, 세계 영어의 다양한 억양을 비교 분석했으며, 프로소디를 음악적으로 재해석하고, AI로 방언 커버곡까지 만들었죠. 이제 마지막 퍼즐 한 조각이 남았습니다.</p>
+<p><strong>“이 모든 것을 어떻게 세상에 전달할 것인가?”</strong></p>
+<p>아무리 좋은 연구 결과와 멋진 음원이 있어도, 사람들에게 전달되지 않으면 세상은 변하지 않습니다. 이번 차시에서는 여러분이 탐구한 데이터, 분석한 결과, 만든 음원을 하나의 <strong>카드뉴스</strong>로 엮어 세상에 발신하는 방법을 배웁니다. 단순히 예쁜 이미지를 만드는 게 아닙니다. <strong>신뢰할 수 있는 정보를 선별하고, 매체의 특성을 이해하며, 청중의 마음을 움직이는 메시지를 디자인하는 것</strong> — 이것이 오늘의 핵심입니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <strong>카드뉴스의 매체 특성</strong>(한 장에 핵심 메시지 하나, 시각적 위계, SNS 공유 최적화)을 이해하고, Canva를 활용해 6-8장 구성의 카드뉴스를 제작할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>정보 출처의 신뢰성을 판단하는 3가지 기준</strong>(출처 명시, 데이터 최신성, 편향 여부)을 적용하여 카드뉴스에 포함할 데이터를 선별할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> 소통 맥락(SNS 공유, 학교 전시)과 매체 특성을 고려하여 효과적인 <strong>시각적 표현 전략</strong>을 구현할 수 있다</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<p>이번 차시의 핵심 개념은 <strong>두 가지</strong>입니다. 하나는 카드뉴스라는 <strong>매체의 특성</strong>, 다른 하나는 그 안에 담을 정보의 <strong>신뢰성 판단 기준</strong>입니다. 이 두 가지를 제대로 이해해야, “예쁘기만 한 카드뉴스”가 아니라 “신뢰할 수 있고 설득력 있는 카드뉴스”를 만들 수 있습니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-1-카드뉴스의-매체-특성--한-장에-하나-눈이-먼저-읽는다">핵심 개념 1: 카드뉴스의 매체 특성 — “한 장에 하나, 눈이 먼저 읽는다”</h3><a class="sl-anchor-link" href="#핵심-개념-1-카드뉴스의-매체-특성--한-장에-하나-눈이-먼저-읽는다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 1: 카드뉴스의 매체 특성 — “한 장에 하나, 눈이 먼저 읽는다””</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작해볼게요">1) 비유로 시작해볼게요</h4><a class="sl-anchor-link" href="#1-비유로-시작해볼게요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1) 비유로 시작해볼게요”</span></a></div>
+<p>카드뉴스는 마치 <strong>엘리베이터 피치(elevator pitch)</strong>와 같아요. 엘리베이터를 타고 올라가는 30초 동안 상대방에게 핵심 메시지를 전달해야 하는 상황을 상상해보세요. 긴 보고서를 읽어줄 시간은 없습니다. 핵심만, 한눈에, 빠르게 — 이것이 카드뉴스의 본질입니다.</p>
+<p>SNS 피드에서 사람들이 한 장의 이미지에 머무는 시간은 평균 <strong>1.7초</strong>에 불과합니다. 그 짧은 순간에 시선을 붙잡고, 메시지를 전달하고, 다음 장을 넘기게 만들어야 합니다. 보고서나 에세이와는 완전히 다른 규칙이 작동하는 매체인 거죠.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의">2) 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2) 정확한 정의”</span></a></div>
+<p><strong>카드뉴스</strong>란, 정보·메시지를 <strong>이미지 기반의 연속된 슬라이드</strong> 형식으로 구성하여 SNS 등 디지털 매체에서 공유하기 위해 제작하는 시각 콘텐츠입니다. 전통적인 텍스트 중심 뉴스와 달리, <strong>시각적 요소가 먼저 눈에 들어오고 텍스트가 이를 보완하는 구조</strong>를 갖습니다.</p>
+<p>카드뉴스의 매체 특성을 세 가지 핵심 원칙으로 정리하면 다음과 같습니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>원칙</th><th>의미</th><th>왜 중요한가?</th></tr></thead><tbody><tr><td><strong>1장 1메시지 원칙</strong></td><td>한 장의 슬라이드에는 핵심 메시지가 하나만 담겨야 한다</td><td>정보 과부하를 방지하고, 독자가 핵심을 즉시 파악할 수 있게 한다</td></tr><tr><td><strong>시각적 위계(Visual Hierarchy)</strong></td><td>제목 → 핵심 수치/이미지 → 보조 텍스트 순서로 눈의 이동 경로를 설계한다</td><td>독자의 시선을 의도한 순서대로 유도하여 메시지 전달력을 높인다</td></tr><tr><td><strong>SNS 공유 최적화</strong></td><td>정사각형(1:1) 또는 세로형(4:5) 비율, 강렬한 첫 장, 공유 유도 마지막 장</td><td>인스타그램·카카오톡 등 실제 유통 환경에 맞는 포맷이어야 도달률이 높아진다</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인">3) 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3) 예시로 확인”</span></a></div>
+<p>아래의 두 가지 구성을 비교해보세요.</p>
+<p><strong>❌ 안 좋은 예시 — 한 장에 너무 많은 정보</strong></p>
+<blockquote>
+<p>슬라이드 1: “한국 방언 사용 인구가 20년간 40% 감소했습니다. 국립국어원에 따르면 표준어 중심의 미디어 환경이 주요 원인이며, 특히 제주 방언은 UNESCO 소멸 위기 언어로 지정되었습니다. 세계적으로도 2주에 1개 언어가 소멸하고 있으며, 우리 모둠은 이 문제를 AI 커버곡으로…”</p>
+</blockquote>
+<p>→ 글자가 빼곡하고, 핵심이 어디에 있는지 모르겠죠? 독자는 1.7초 만에 이탈합니다.</p>
+<p><strong>✅ 좋은 예시 — 1장 1메시지 적용</strong></p>
+<blockquote>
+<p>슬라이드 1: [큰 숫자] <strong>40%</strong> / [보조 텍스트] “20년간 한국 방언 사용 인구 감소율” / [출처] 국립국어원, 2023</p>
+<p>슬라이드 2: [이미지: 지도 위 제주도 강조] <strong>UNESCO 소멸 위기 언어</strong> / [보조 텍스트] “제주 방언, 세계가 주목하는 우리의 유산”</p>
+<p>슬라이드 3: [아이콘: 헤드폰] <strong>그래서 우리가 만들었습니다</strong> / [보조 텍스트] “AI와 음악으로 되살린 방언 커버곡을 들어보세요” / [QR코드]</p>
+</blockquote>
+<p>→ 각 장의 메시지가 명확하고, 시선이 자연스럽게 핵심으로 향합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="시각적-위계를-더-자세히-이해해봅시다">시각적 위계를 더 자세히 이해해봅시다</h4><a class="sl-anchor-link" href="#시각적-위계를-더-자세히-이해해봅시다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “시각적 위계를 더 자세히 이해해봅시다”</span></a></div>
+<p>시각적 위계란 “독자의 눈이 어디를 먼저 보고, 어디로 이동하는지”를 설계하는 것입니다. 이는 글꼴 크기, 색상 대비, 여백의 배치로 만들어집니다.</p>
+<pre class="mermaid">graph TD
+    A["👁️ 눈이 가장 먼저 보는 것&#x3C;br/>&#x3C;b>제목 / 핵심 수치&#x3C;/b>&#x3C;br/>가장 큰 글씨, 강한 색상"] 
+    --> B["📊 두 번째로 보는 것&#x3C;br/>&#x3C;b>그래프 / 이미지 / 아이콘&#x3C;/b>&#x3C;br/>시각적 요소가 텍스트보다 먼저 인식됨"]
+    --> C["📝 세 번째로 보는 것&#x3C;br/>&#x3C;b>보조 설명 텍스트&#x3C;/b>&#x3C;br/>작은 글씨, 부드러운 색상"]
+    --> D["🔗 마지막으로 보는 것&#x3C;br/>&#x3C;b>출처 / 로고 / CTA&#x3C;/b>&#x3C;br/>가장 작은 글씨, 하단 배치"]
+    
+    style A fill:#FF9800,color:#fff,stroke:#E65100
+    style B fill:#2196F3,color:#fff,stroke:#1565C0
+    style C fill:#4CAF50,color:#fff,stroke:#2E7D32
+    style D fill:#9E9E9E,color:#fff,stroke:#616161
+</pre>
+<blockquote>
+<p>💡 <strong>기억하세요!</strong> 카드뉴스에서 “읽는다”는 것은 책을 읽는 것과 다릅니다. 독자는 <strong>스캔(scan)</strong>합니다. 큰 것 → 색이 강한 것 → 이미지 → 작은 글씨 순서로 눈이 움직여요. 이 순서를 설계하는 것이 시각적 위계입니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="카드뉴스-vs-다른-매체-비교">카드뉴스 vs. 다른 매체 비교</h4><a class="sl-anchor-link" href="#카드뉴스-vs-다른-매체-비교"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “카드뉴스 vs. 다른 매체 비교”</span></a></div>
+<p>카드뉴스의 특성을 더 명확히 이해하기 위해 다른 매체와 비교해봅시다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>특성</th><th>카드뉴스</th><th>보고서/에세이</th><th>영상</th></tr></thead><tbody><tr><td><strong>정보 밀도</strong></td><td>낮음 (1장 1메시지)</td><td>높음 (단락별 다중 정보)</td><td>중간 (시간 흐름에 따라 전개)</td></tr><tr><td><strong>독자의 주도권</strong></td><td>높음 (넘기는 속도를 독자가 결정)</td><td>높음 (읽는 속도 자율)</td><td>낮음 (재생 속도 고정)</td></tr><tr><td><strong>시각 의존도</strong></td><td>매우 높음</td><td>낮음</td><td>매우 높음</td></tr><tr><td><strong>공유 용이성</strong></td><td>매우 높음 (SNS 최적화)</td><td>낮음</td><td>중간 (링크 공유)</td></tr><tr><td><strong>제작 난이도</strong></td><td>중간</td><td>낮음</td><td>높음</td></tr><tr><td><strong>최적 소통 맥락</strong></td><td>SNS, 메신저, 학교 전시</td><td>학술 발표, 과제 제출</td><td>유튜브, 수업 시청</td></tr></tbody></table>
+<p>이 비교를 통해 알 수 있는 것은, 카드뉴스는 <strong>“많이 담는 매체가 아니라, 핵심을 강렬하게 전달하는 매체”</strong>라는 점입니다. 여러분의 탐구 결과를 모두 담으려고 하면 실패합니다. <strong>가장 강력한 메시지를 골라서, 가장 인상적인 방식으로 전달하는 것</strong>이 핵심이에요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-2-정보-출처의-신뢰성-판단--그-데이터-믿어도-되나요">핵심 개념 2: 정보 출처의 신뢰성 판단 — “그 데이터, 믿어도 되나요?“</h3><a class="sl-anchor-link" href="#핵심-개념-2-정보-출처의-신뢰성-판단--그-데이터-믿어도-되나요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 2: 정보 출처의 신뢰성 판단 — “그 데이터, 믿어도 되나요?“”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작해볼게요-1">1) 비유로 시작해볼게요</h4><a class="sl-anchor-link" href="#1-비유로-시작해볼게요-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1) 비유로 시작해볼게요”</span></a></div>
+<p>카드뉴스에 “한국 방언 사용 인구가 40% 감소했다”라는 데이터를 넣는다고 해봅시다. 이 숫자가 국립국어원 공식 보고서에서 나왔다면 신뢰할 수 있겠죠. 그런데 만약 출처를 알 수 없는 블로그 포스팅에서 가져왔다면요? 아니면 1990년대 데이터를 2026년인 것처럼 쓴다면요?</p>
+<p>정보 출처의 신뢰성을 판단하는 것은 마치 <strong>식품의 유통기한과 성분표를 확인하는 것</strong>과 같습니다. 아무리 맛있어 보이는 음식도, 유통기한이 지났거나 성분이 불분명하면 먹지 않잖아요? 데이터도 마찬가지입니다. 카드뉴스에 들어가는 모든 정보는 <strong>“이거 먹어도(써도) 되나?”</strong>를 반드시 검증해야 합니다.</p>
+<p>이것이 바로 <strong>미디어 리터러시(Media Literacy)</strong>의 핵심입니다. 정보를 소비할 때뿐만 아니라, <strong>정보를 생산할 때도</strong> 신뢰성을 확보할 책임이 있습니다. 여러분은 지금 정보의 소비자가 아니라 <strong>생산자</strong>이기 때문에, 이 책임이 더 큽니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의-1">2) 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2) 정확한 정의”</span></a></div>
+<p><strong>정보 출처의 신뢰성 판단</strong>이란, 특정 정보가 사실에 기반하고 있는지, 편향되지 않았는지, 현재 상황을 반영하는지를 체계적으로 검토하는 비판적 사고 과정입니다.</p>
+<p>이를 위한 <strong>3가지 핵심 기준</strong>을 소개합니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>기준</th><th>핵심 질문</th><th>확인 방법</th></tr></thead><tbody><tr><td><strong>① 출처 명시성</strong></td><td>이 데이터는 어디에서 나왔는가? 원본 출처를 추적할 수 있는가?</td><td>기관명, 보고서명, 저자명, URL 등이 명확히 밝혀져 있는지 확인</td></tr><tr><td><strong>② 데이터 최신성</strong></td><td>이 데이터는 언제 수집/발표되었는가? 현재 상황을 반영하는가?</td><td>발행 연도를 확인하고, 해당 분야에서 최신 데이터가 별도로 존재하는지 검토</td></tr><tr><td><strong>③ 편향 여부</strong></td><td>이 정보를 발표한 주체에게 특정 방향으로 결론을 유도할 동기가 있는가?</td><td>정보 제공자의 입장·이해관계를 파악하고, 반대 관점의 데이터도 함께 검토</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인--실제-데이터로-신뢰성-판단-연습">3) 예시로 확인 — 실제 데이터로 신뢰성 판단 연습</h4><a class="sl-anchor-link" href="#3-예시로-확인--실제-데이터로-신뢰성-판단-연습"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3) 예시로 확인 — 실제 데이터로 신뢰성 판단 연습”</span></a></div>
+<p>여러분이 카드뉴스에 사용할 수 있는 데이터들을 가지고 실제로 신뢰성을 판단해봅시다.</p>
+<p><strong>데이터 A</strong>: “한국 방언 사용 인구가 20년간 약 40% 감소” — 국립국어원 「지역어 조사 보고서」(2023)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>기준</th><th>판단</th><th>이유</th></tr></thead><tbody><tr><td>출처 명시성</td><td>✅ 신뢰</td><td>국립국어원은 정부 산하 공식 기관이며, 보고서명과 연도가 명확함</td></tr><tr><td>데이터 최신성</td><td>✅ 신뢰</td><td>2023년 발표 자료로 현재 상황을 비교적 잘 반영함</td></tr><tr><td>편향 여부</td><td>⚠️ 주의</td><td>국립국어원은 표준어 보급 기관이기도 하므로, 방언에 대한 중립적 관점인지 확인 필요. 다만 통계 데이터 자체는 조사 결과이므로 신뢰할 수 있음</td></tr><tr><td><strong>종합 판단</strong></td><td><strong>사용 가능</strong></td><td>출처와 최신성이 확보되었고, 통계 데이터의 객관성이 인정됨</td></tr></tbody></table>
+<p><strong>데이터 B</strong>: “사투리 쓰는 사람이 크게 줄었다” — 개인 블로그 (2019년 포스팅, 출처 미기재)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>기준</th><th>판단</th><th>이유</th></tr></thead><tbody><tr><td>출처 명시성</td><td>❌ 불신뢰</td><td>원본 데이터의 출처가 밝혀져 있지 않음. “크게 줄었다”의 근거 불명확</td></tr><tr><td>데이터 최신성</td><td>⚠️ 주의</td><td>2019년 포스팅으로 다소 오래됨</td></tr><tr><td>편향 여부</td><td>❌ 불신뢰</td><td>개인 의견과 사실이 혼재되어 있을 가능성 높음</td></tr><tr><td><strong>종합 판단</strong></td><td><strong>사용 불가</strong></td><td>원본 출처를 추적할 수 없고, 데이터의 정확성을 검증할 수 없음</td></tr></tbody></table>
+<p><strong>데이터 C</strong>: “영어 모국어 화자보다 제2언어 화자가 3배 이상” — David Crystal, <em>English as a Global Language</em> (2003)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>기준</th><th>판단</th><th>이유</th></tr></thead><tbody><tr><td>출처 명시성</td><td>✅ 신뢰</td><td>세계적 언어학자의 학술 저서, 출판사(Cambridge University Press)도 명확</td></tr><tr><td>데이터 최신성</td><td>⚠️ 주의</td><td>2003년 출판으로 20년 이상 경과. 하지만 이후 연구에서도 이 추세가 유지·강화되고 있으므로, “2003년 기준”을 명시하면 사용 가능</td></tr><tr><td>편향 여부</td><td>✅ 신뢰</td><td>학술 저서로 동료 검토를 거친 연구 결과</td></tr><tr><td><strong>종합 판단</strong></td><td><strong>조건부 사용 가능</strong></td><td>”Crystal(2003)에 따르면”으로 출처와 연도를 명시하고, 최신 데이터로 보완하여 사용</td></tr></tbody></table>
+<blockquote>
+<p>🔑 <strong>핵심 포인트</strong>: 데이터의 신뢰성은 “예/아니오”의 이분법이 아닙니다. <strong>조건부로 사용 가능한 경우</strong>가 많아요. 중요한 것은 <strong>출처를 반드시 밝히고, 한계를 인정하는 것</strong>입니다. “~에 따르면”, “~년 기준”이라는 표현이 여러분의 카드뉴스를 신뢰할 수 있게 만들어줍니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="신뢰성-판단-3단계-흐름도">신뢰성 판단 3단계 흐름도</h4><a class="sl-anchor-link" href="#신뢰성-판단-3단계-흐름도"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “신뢰성 판단 3단계 흐름도”</span></a></div>
+<pre class="mermaid">flowchart TD
+    START["🔍 데이터를 발견했다!"] --> Q1{"① 출처가 명확한가?&#x3C;br/>기관명, 보고서명, 저자, URL"}
+    Q1 -->|"아니오"| REJECT["❌ 사용하지 않는다&#x3C;br/>또는 원본 출처를 추적한다"]
+    Q1 -->|"예"| Q2{"② 최신 데이터인가?&#x3C;br/>발행 5년 이내 권장"}
+    Q2 -->|"아니오"| CONDITIONAL1["⚠️ 조건부 사용&#x3C;br/>'~년 기준'을 반드시 명시"]
+    Q2 -->|"예"| Q3{"③ 편향 가능성은?&#x3C;br/>정보 제공자의 이해관계 확인"}
+    Q3 -->|"편향 우려 있음"| CONDITIONAL2["⚠️ 조건부 사용&#x3C;br/>반대 관점 데이터를 함께 제시"]
+    Q3 -->|"편향 없음"| ACCEPT["✅ 사용 가능&#x3C;br/>출처를 반드시 카드뉴스에 표기"]
+    CONDITIONAL1 --> ACCEPT
+    CONDITIONAL2 --> ACCEPT
+    
+    style START fill:#9C27B0,color:#fff
+    style ACCEPT fill:#4CAF50,color:#fff
+    style REJECT fill:#F44336,color:#fff
+    style CONDITIONAL1 fill:#FF9800,color:#fff
+    style CONDITIONAL2 fill:#FF9800,color:#fff
+</pre>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기-카드뉴스-제작-5단계">🔨 따라하기: 카드뉴스 제작 5단계</h2><a class="sl-anchor-link" href="#-따라하기-카드뉴스-제작-5단계"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기: 카드뉴스 제작 5단계”</span></a></div>
+<p>이제 실제로 카드뉴스를 만들어봅시다! 여러분의 모둠이 수업 전반에서 탐구한 내용을 <strong>6-8장의 카드뉴스</strong>로 구성하는 전체 과정을 5단계로 안내합니다.</p>
+<p><img src="/images/chapter11_img1.png" alt="Canva 카드뉴스 편집 화면 예시 — 인스타그램 정사각형 포맷, 좌측에 템플릿 목록, 중앙에 &#x27;40%&#x27; 큰 숫자가 있는 슬라이드 편집 화면, 우측에 색상/폰트 설정 패널"></p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-메시지-설계--무엇을-말할-것인가-10분">Step 1: 메시지 설계 — “무엇을 말할 것인가?” (10분)</h3><a class="sl-anchor-link" href="#step-1-메시지-설계--무엇을-말할-것인가-10분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 메시지 설계 — “무엇을 말할 것인가?” (10분)”</span></a></div>
+<p>카드뉴스를 만들기 전에, <strong>디자인이 아니라 메시지부터 설계</strong>해야 합니다. 이 단계를 건너뛰고 바로 Canva를 열면, 예쁘기만 하고 메시지가 없는 카드뉴스가 됩니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-필수-포함-항목-체크리스트">📋 필수 포함 항목 체크리스트</h4><a class="sl-anchor-link" href="#-필수-포함-항목-체크리스트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📋 필수 포함 항목 체크리스트”</span></a></div>
+<p>여러분의 카드뉴스에는 다음 항목들이 반드시 포함되어야 합니다. 이것은 김하윤 T가 배포하는 카드뉴스 구성 템플릿의 핵심이에요.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>순서</th><th>슬라이드 역할</th><th>필수 포함 내용</th><th>해당 수업 활동</th></tr></thead><tbody><tr><td>1장</td><td><strong>표지 (Hook)</strong></td><td>핵심 질문 또는 도발적 문장 + 모둠명</td><td>활동 1 — 핵심 질문</td></tr><tr><td>2장</td><td><strong>문제 제기</strong></td><td>방언 소멸 통계 (수치 + 출처)</td><td>활동 1 — 언어 권력 탐구</td></tr><tr><td>3장</td><td><strong>세계적 맥락</strong></td><td>세계 영어 삼동심원 분석 결과</td><td>활동 3 — 세계 영어 비교</td></tr><tr><td>4장</td><td><strong>음악적 발견</strong></td><td>프로소디 비교 그래프 (표준어 vs. 방언)</td><td>활동 2 — 프로소디 분석</td></tr><tr><td>5장</td><td><strong>우리의 창작</strong></td><td>AI 커버곡 소개 + QR코드</td><td>활동 4 — AI 음원 제작</td></tr><tr><td>6장</td><td><strong>과정 공유</strong></td><td>제작 과정 하이라이트 (사진/스크린샷)</td><td>전 활동</td></tr><tr><td>7장</td><td><strong>메시지 전달</strong></td><td>언어 다양성에 대한 모둠의 핵심 메시지</td><td>수업 전체 성찰</td></tr><tr><td>8장</td><td><strong>마무리 (CTA)</strong></td><td>출처 목록 + “공유해주세요” 유도</td><td>전 활동</td></tr></tbody></table>
+<blockquote>
+<p>💡 <strong>CTA(Call To Action)</strong>란 “독자에게 다음 행동을 유도하는 문구”를 말합니다. “이 카드뉴스를 공유해주세요”, “QR코드로 방언 커버곡을 들어보세요” 같은 문구가 CTA예요. 마지막 장에 CTA가 없으면 독자는 그냥 넘기고 잊어버립니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="메시지-스토리보드-작성하기">메시지 스토리보드 작성하기</h4><a class="sl-anchor-link" href="#메시지-스토리보드-작성하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “메시지 스토리보드 작성하기”</span></a></div>
+<p>노트나 워크시트에 다음 형식으로 각 장의 핵심 메시지를 <strong>한 줄씩</strong> 먼저 적어보세요.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/ec.v4551.css"><script type="module" src="/rhythm-and-data-v2/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1장: "왜 뮤지컬은 표준어로만 공연될까?"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">2장: "20년간 방언 사용 인구 40% 감소 (국립국어원, 2023)"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">3장: "영어도 하나가 아니다 — Kachru의 삼동심원 모델"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">4장: "경상도 방언의 피치 곡선은 멜로디가 된다"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">5장: "AI와 사투리가 만나 새로운 노래가 태어났다"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">6장: "우리는 이렇게 만들었다 — 탐구에서 창작까지"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">7장: "모든 목소리는 가치 있다"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">8장: "이 이야기를 퍼뜨려주세요 + 출처 목록"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="1장: &#x22;왜 뮤지컬은 표준어로만 공연될까?&#x22;2장: &#x22;20년간 방언 사용 인구 40% 감소 (국립국어원, 2023)&#x22;3장: &#x22;영어도 하나가 아니다 — Kachru의 삼동심원 모델&#x22;4장: &#x22;경상도 방언의 피치 곡선은 멜로디가 된다&#x22;5장: &#x22;AI와 사투리가 만나 새로운 노래가 태어났다&#x22;6장: &#x22;우리는 이렇게 만들었다 — 탐구에서 창작까지&#x22;7장: &#x22;모든 목소리는 가치 있다&#x22;8장: &#x22;이 이야기를 퍼뜨려주세요 + 출처 목록&#x22;"><div></div></button></div></figure></div>
+<p>각 줄이 해당 슬라이드의 <strong>핵심 메시지</strong> 역할을 합니다. 이 한 줄이 명확해야 디자인도 명확해집니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-데이터-선별--이-데이터-쓸-수-있는가-8분">Step 2: 데이터 선별 — “이 데이터, 쓸 수 있는가?” (8분)</h3><a class="sl-anchor-link" href="#step-2-데이터-선별--이-데이터-쓸-수-있는가-8분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 데이터 선별 — “이 데이터, 쓸 수 있는가?” (8분)”</span></a></div>
+<p>이제 앞서 배운 <strong>신뢰성 판단 3기준</strong>을 실제로 적용할 시간입니다. 여러분의 모둠이 수업에서 수집한 데이터를 아래 표에 정리해보세요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="데이터-신뢰성-검토표-모둠용">데이터 신뢰성 검토표 (모둠용)</h4><a class="sl-anchor-link" href="#데이터-신뢰성-검토표-모둠용"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “데이터 신뢰성 검토표 (모둠용)”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>사용할 데이터</th><th>출처 명시 ✅/❌</th><th>최신성 (발행연도)</th><th>편향 여부</th><th>최종 판단</th></tr></thead><tbody><tr><td>방언 사용 인구 40% 감소</td><td>✅ 국립국어원 2023</td><td>2023년 — 최신</td><td>통계 자체는 중립</td><td>✅ 사용</td></tr><tr><td>영어 제2언어 화자 3배 이상</td><td>✅ Crystal 2003</td><td>2003년 — 오래됨</td><td>학술 연구, 중립</td><td>⚠️ 연도 명시 후 사용</td></tr><tr><td>삼동심원 모델 분류</td><td>✅ Kachru 학술 모델</td><td>1985년 원형, 이후 지속 인용</td><td>학술 모델, 일부 비판 존재</td><td>⚠️ 모델의 한계도 언급 후 사용</td></tr><tr><td>우리 모둠 프로소디 분석 그래프</td><td>✅ 직접 분석 결과</td><td>현재 데이터</td><td>분석 방법의 한계 인정 필요</td><td>✅ “우리 모둠 분석 결과” 명시 후 사용</td></tr><tr><td>AI 커버곡 음원</td><td>✅ 직접 제작</td><td>현재</td><td>해당 없음</td><td>✅ 사용</td></tr></tbody></table>
+<blockquote>
+<p>⚠️ <strong>중요!</strong> 여러분이 직접 분석한 데이터(프로소디 그래프, 개사 과정 등)도 출처가 필요합니다. 이 경우 출처는 <strong>“본 모둠 분석(2026)”</strong> 또는 <strong>“○○고등학교 ○모둠 프로소디 분석 결과”</strong>로 표기합니다. 자신이 만든 데이터라도 출처를 밝히는 것이 미디어 리터러시의 기본입니다.</p>
+</blockquote>
+<p>한소희 T가 강조하는 핵심 원칙이 있습니다:</p>
+<blockquote>
+<p><strong>“출처 없는 데이터는 소문과 같다.”</strong>
+카드뉴스에 숫자가 나오면, 반드시 그 아래 또는 마지막 장에 출처를 밝히세요. 이것이 여러분의 카드뉴스를 “개인 의견”이 아닌 “신뢰할 수 있는 정보”로 만들어줍니다.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-canva에서-카드뉴스-구성하기-15분">Step 3: Canva에서 카드뉴스 구성하기 (15분)</h3><a class="sl-anchor-link" href="#step-3-canva에서-카드뉴스-구성하기-15분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: Canva에서 카드뉴스 구성하기 (15분)”</span></a></div>
+<p>이제 Canva를 열고 실제 제작에 들어갑니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="canva-시작하기--기본-설정">Canva 시작하기 — 기본 설정</h4><a class="sl-anchor-link" href="#canva-시작하기--기본-설정"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Canva 시작하기 — 기본 설정”</span></a></div>
+<ol>
+<li><strong>Canva 접속</strong>: <a href="https://canva.com">canva.com</a>에 접속하여 로그인합니다 (학교 계정 또는 무료 계정)</li>
+<li><strong>새 디자인 만들기</strong>: “Instagram 게시물(정사각형)” 또는 “사용자 지정 크기 1080×1080px” 선택</li>
+<li><strong>페이지 추가</strong>: 하단의 ”+” 버튼으로 6-8장의 슬라이드를 미리 생성합니다</li>
+</ol>
+<div class="sl-heading-wrapper level-h4"><h4 id="디자인-원칙-적용하기">디자인 원칙 적용하기</h4><a class="sl-anchor-link" href="#디자인-원칙-적용하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “디자인 원칙 적용하기”</span></a></div>
+<p><strong>원칙 ①: 색상 통일 — 3색 이내</strong></p>
+<p>카드뉴스 전체에서 사용하는 색상을 <strong>3가지 이내</strong>로 제한하세요. 색이 너무 많으면 시각적으로 산만해집니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>색상 역할</th><th>사용 위치</th><th>예시</th></tr></thead><tbody><tr><td><strong>주 색상 (Primary)</strong></td><td>제목, 핵심 수치, 강조 요소</td><td>진한 파랑 (#1565C0)</td></tr><tr><td><strong>보조 색상 (Secondary)</strong></td><td>배경 악센트, 아이콘</td><td>밝은 주황 (#FF9800)</td></tr><tr><td><strong>배경 색상 (Background)</strong></td><td>슬라이드 배경</td><td>흰색 또는 밝은 회색 (#F5F5F5)</td></tr></tbody></table>
+<p><strong>원칙 ②: 글꼴 위계 — 2종류면 충분</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>글꼴 역할</th><th>크기</th><th>스타일</th><th>사용 위치</th></tr></thead><tbody><tr><td><strong>제목용 글꼴</strong></td><td>36-48pt</td><td>볼드(굵게)</td><td>핵심 메시지, 핵심 수치</td></tr><tr><td><strong>본문용 글꼴</strong></td><td>14-18pt</td><td>레귤러(보통)</td><td>보조 설명, 출처 표기</td></tr></tbody></table>
+<blockquote>
+<p>💡 <strong>Canva 팁</strong>: Canva에서 한국어 글꼴은 “나눔스퀘어”, “프리텐다드”, “Noto Sans KR”이 깔끔하고 가독성이 좋습니다. 손글씨 글꼴은 표지에만 제한적으로 사용하세요.</p>
+</blockquote>
+<p><strong>원칙 ③: 여백은 친구다</strong></p>
+<p>초보자가 가장 많이 하는 실수는 <strong>빈 공간이 무서워서 꽉꽉 채우는 것</strong>입니다. 하지만 여백(White Space)은 독자의 눈이 쉬어가는 공간이자, 핵심 요소를 더 돋보이게 하는 장치입니다.</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <!-- 나쁜 예시 -->
+  <rect x="10" y="10" width="270" height="260" rx="12" fill="#FFEBEE" stroke="#F44336" stroke-width="2"></rect>
+  <text x="145" y="40" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#F44336" font-weight="bold">❌ 여백 없는 디자인</text>
+  <rect x="20" y="55" width="250" height="20" rx="4" fill="#EF9A9A"></rect>
+  <rect x="20" y="80" width="250" height="15" rx="4" fill="#EF9A9A"></rect></svg></div> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter10/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span> </span> </a> <a href="/rhythm-and-data-v2/chapter12/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

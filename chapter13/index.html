@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>'세상의 모든 목소리 展' — 멀티미디어 포트폴리오 발표회 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter13/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="'세상의 모든 목소리 展' — 멀티미디어 포트폴리오 발표회"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter13/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-발표presentation와-발신broadcasting의-차이" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 발표(Presentation)와 발신(Broadcasting)의 차이</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-건설적-피드백의-구조--3c-모델" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 건설적 피드백의 구조 — 3C 모델</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-세상의-모든-목소리-展-발표회-실전-가이드" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: ‘세상의 모든 목소리 展’ 발표회 실전 가이드</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#전체-타임라인-50분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">전체 타임라인 (50분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-오프닝--발표회의-문을-열다-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 오프닝 — 발표회의 문을 열다 (5분) 🚪</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-모둠별-발표--5분-발표--3분-질의응답-32분-️" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 모둠별 발표 — 5분 발표 + 3분 질의응답 (32분) 🎙️</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-발표presentation와-발신broadcasting의-차이" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 발표(Presentation)와 발신(Broadcasting)의 차이</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-건설적-피드백의-구조--3c-모델" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 건설적 피드백의 구조 — 3C 모델</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기-세상의-모든-목소리-展-발표회-실전-가이드" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기: ‘세상의 모든 목소리 展’ 발표회 실전 가이드</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#전체-타임라인-50분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">전체 타임라인 (50분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-오프닝--발표회의-문을-열다-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 오프닝 — 발표회의 문을 열다 (5분) 🚪</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-모둠별-발표--5분-발표--3분-질의응답-32분-️" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 모둠별 발표 — 5분 발표 + 3분 질의응답 (32분) 🎙️</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p><strong>Part 5: 세상에 발신하다 — 발표회와 성찰</strong></p>
+<blockquote>
+<p><em>“만든 것은 서랍 안에 넣으면 작품이 되지만, 사람 앞에 내놓으면 메시지가 된다.”</em>
+이 장에서 여러분은 그동안 만들어 온 방언 커버곡, 카드뉴스, 영상을 실제 청중 앞에서 발표하고, 서로의 작업에 피드백을 주고받는 경험을 합니다. 혼자 읽는 교재지만, 마치 발표회장의 한가운데에 서 있는 것처럼 생생하게 안내해 드릴게요. 🎤</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 모둠별 멀티미디어 포트폴리오(음원·영상·카드뉴스)를 실제 청중 앞에서 구조화하여 발표하고, 언어 다양성의 가치를 설득력 있게 전달할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 동료 평가표를 활용하여 다른 모둠의 발표에 대해 구체적이고 건설적인 피드백을 작성할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 청중의 반응과 피드백을 수용하며, 자신의 작업에 대한 자긍심과 언어 주체로서의 문화 시민 의식을 형성할 수 있다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<p>이번 차시에는 크게 두 가지 핵심 개념을 다룹니다. 첫째, <strong>발표와 발신의 차이</strong>. 둘째, <strong>건설적 피드백의 구조</strong>. 이 두 가지만 제대로 이해하면, 발표회가 단순한 ‘순서 돌기’가 아니라 진짜 소통의 장으로 바뀝니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-1-발표presentation와-발신broadcasting의-차이">핵심 개념 1: 발표(Presentation)와 발신(Broadcasting)의 차이</h3><a class="sl-anchor-link" href="#핵심-개념-1-발표presentation와-발신broadcasting의-차이"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 1: 발표(Presentation)와 발신(Broadcasting)의 차이”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작">1. 비유로 시작</h4><a class="sl-anchor-link" href="#1-비유로-시작"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1. 비유로 시작”</span></a></div>
+<blockquote>
+<p>발표는 <strong>교실 안에서 선생님께 숙제를 보여드리는 것</strong>이고, 발신은 <strong>거리에서 마이크를 잡고 사람들에게 말을 거는 것</strong>과 같아요.</p>
+</blockquote>
+<p>숙제를 보여드릴 때, 여러분은 “이만큼 했습니다”라고 결과를 증명합니다. 하지만 거리에서 마이크를 잡으면 달라집니다. “이게 왜 중요한지 들어주세요”라고 <strong>메시지를 전달</strong>하게 됩니다. 같은 내용을 말해도, 그 목적과 긴장감이 완전히 다르죠.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의">2. 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2. 정확한 정의”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">구분</th><th align="center">발표 (Presentation)</th><th align="center">발신 (Broadcasting)</th></tr></thead><tbody><tr><td align="center"><strong>핵심 목적</strong></td><td align="center">학습 결과를 보여주고 평가받기</td><td align="center">메시지를 전달하고 청중의 인식을 바꾸기</td></tr><tr><td align="center"><strong>청중</strong></td><td align="center">교사, 같은 반 학생 (고정)</td><td align="center">교사 + 학생 + 외부 청중 (확장 가능)</td></tr><tr><td align="center"><strong>소통 방향</strong></td><td align="center">일방향 (나 → 청중)</td><td align="center">쌍방향 (나 ↔ 청중, 질의응답 포함)</td></tr><tr><td align="center"><strong>성공 기준</strong></td><td align="center">”잘 정리했다"</td><td align="center">"청중이 공감했다, 생각이 바뀌었다”</td></tr><tr><td align="center"><strong>감정적 경험</strong></td><td align="center">긴장 → 안도</td><td align="center">긴장 → 공감 → 자긍심</td></tr></tbody></table>
+<p>여러분이 이번 발표회에서 할 것은 <strong>발표가 아니라 발신</strong>입니다. ‘세상의 모든 목소리 展’이라는 이름에 ‘展(전시회 전)‘이 들어간 이유가 바로 이것이에요. 여러분의 포트폴리오는 숙제가 아니라, 언어 다양성의 가치를 세상에 보내는 <strong>문화적 메시지</strong>입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인">3. 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3. 예시로 확인”</span></a></div>
+<p>앞선 차시에서 한 모둠이 제주 방언으로 개사한 뮤지컬 넘버를 발표회에서 재생했을 때, 실제로 이런 일이 벌어졌습니다:</p>
+<blockquote>
+<p>🎵 제주 방언 커버곡이 스피커에서 흘러나오자, 처음에는 청중이 조용했습니다. 익숙하지 않은 멜로디와 가사에 귀를 기울이던 청중은, 후렴구가 시작되자 자발적으로 박수를 치기 시작했습니다. 발표를 마친 학생은 이렇게 말했어요: <em>“처음엔 방언으로 노래가 되나 싶었는데, 오히려 더 감성 있는 것 같다.”</em></p>
+</blockquote>
+<p>이 순간이 바로 <strong>발표가 발신으로 전환된 순간</strong>입니다. 학생은 결과를 보여준 것이 아니라, ‘방언으로도 노래가 된다’는 메시지를 전달한 것이고, 청중은 그 메시지에 공감으로 응답한 것이죠.</p>
+<pre class="mermaid">flowchart LR
+    A["🎒 발표&#x3C;br/>(Presentation)&#x3C;br/>결과를 보여준다"] -->|"청중의 공감이&#x3C;br/>더해지면"| B["📡 발신&#x3C;br/>(Broadcasting)&#x3C;br/>메시지를 전달한다"]
+    B -->|"청중이&#x3C;br/>응답하면"| C["🤝 소통&#x3C;br/>(Communication)&#x3C;br/>인식이 바뀐다"]
+    
+    style A fill:#E3F2FD,stroke:#2196F3,color:#1565C0
+    style B fill:#E8F5E9,stroke:#4CAF50,color:#2E7D32
+    style C fill:#FFF3E0,stroke:#FF9800,color:#E65100
+</pre>
+<blockquote>
+<p>💡 <strong>핵심 포인트</strong>: 여러분이 만든 음원, 영상, 카드뉴스는 단순한 과제물이 아닙니다. 방언 소멸 위기를 알리고, 언어 다양성의 가치를 증명하는 <strong>사회적 메시지</strong>예요. 발표회는 그 메시지를 세상에 내보내는 첫 번째 창구입니다.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-2-건설적-피드백의-구조--3c-모델">핵심 개념 2: 건설적 피드백의 구조 — 3C 모델</h3><a class="sl-anchor-link" href="#핵심-개념-2-건설적-피드백의-구조--3c-모델"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 2: 건설적 피드백의 구조 — 3C 모델”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작-1">1. 비유로 시작</h4><a class="sl-anchor-link" href="#1-비유로-시작-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1. 비유로 시작”</span></a></div>
+<blockquote>
+<p>건설적 피드백은 <strong>거울이 아니라 네비게이션</strong>과 같아요.</p>
+</blockquote>
+<p>거울은 있는 그대로 비춰줍니다. “여기 점이 있네.” 그게 끝이에요. 하지만 네비게이션은 다릅니다. 현재 위치를 알려주고(“여기 계시군요”), 목적지까지 가는 길을 안내합니다(“이 길로 가시면 더 빨라요”). 좋은 피드백은 거울처럼 단점만 비추는 게 아니라, 네비게이션처럼 <strong>어디로 가면 더 좋아질 수 있는지</strong>를 알려주는 것입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의-3c-피드백-모델">2. 정확한 정의: 3C 피드백 모델</h4><a class="sl-anchor-link" href="#2-정확한-정의-3c-피드백-모델"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2. 정확한 정의: 3C 피드백 모델”</span></a></div>
+<p>건설적 피드백에는 세 가지 요소가 필요합니다. 영어 단어의 첫 글자를 따서 <strong>3C 모델</strong>이라고 부를게요.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">요소</th><th align="center">영어</th><th align="left">의미</th><th align="left">예시</th></tr></thead><tbody><tr><td align="center"><strong>C₁</strong></td><td align="center">Commend (칭찬)</td><td align="left">잘한 점을 <strong>구체적으로</strong> 짚어준다</td><td align="left">”제주 방언의 ‘-수다’ 어미가 멜로디와 잘 맞아서 후렴구가 인상 깊었어요”</td></tr><tr><td align="center"><strong>C₂</strong></td><td align="center">Comment (의견)</td><td align="left">개선할 수 있는 부분을 <strong>건설적으로</strong> 제안한다</td><td align="left">”카드뉴스의 데이터 출처가 더 명확하면 설득력이 높아질 것 같아요”</td></tr><tr><td align="center"><strong>C₃</strong></td><td align="center">Connect (연결)</td><td align="left">자신의 경험이나 감정과 <strong>연결</strong>한다</td><td align="left">”저도 경상도 사투리를 쓰는데, 이 노래를 들으니 할머니가 생각났어요”</td></tr></tbody></table>
+<p><img src="/images/chapter13_img1.png" alt="3C 피드백 모델을 보여주는 인포그래픽 — Commend(초록 하트), Comment(파랑 말풍선), Connect(주황 사람 연결 아이콘)가 원형으로 연결된 다이어그램"></p>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인-좋은-피드백-vs-아쉬운-피드백">3. 예시로 확인: 좋은 피드백 vs. 아쉬운 피드백</h4><a class="sl-anchor-link" href="#3-예시로-확인-좋은-피드백-vs-아쉬운-피드백"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3. 예시로 확인: 좋은 피드백 vs. 아쉬운 피드백”</span></a></div>
+<p>실제 발표회에서 나올 수 있는 피드백을 비교해 볼까요?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">상황</th><th align="left">❌ 아쉬운 피드백</th><th align="left">✅ 좋은 피드백 (3C 적용)</th></tr></thead><tbody><tr><td align="left">음원 감상 후</td><td align="left">”좋았어요.”</td><td align="left"><strong>C₁</strong> “경상도 억양의 높낮이 변화가 멜로디에 자연스럽게 녹아들어서 놀랐어요.” <strong>C₂</strong> “음원 뒤에 표준어 버전과 방언 버전을 나란히 들을 수 있으면 차이가 더 명확할 것 같아요.” <strong>C₃</strong> “저는 전라도가 고향인데, 다음엔 전라도 방언 커버곡도 듣고 싶어졌어요.”</td></tr><tr><td align="left">카드뉴스 감상 후</td><td align="left">”디자인이 예뻤어요.”</td><td align="left"><strong>C₁</strong> “방언 소멸 40% 통계를 그래프로 시각화한 부분이 한눈에 들어왔어요.” <strong>C₂</strong> “QR코드가 세 번째 슬라이드에 있었는데, 첫 슬라이드에 배치하면 접근성이 좋아질 것 같아요.” <strong>C₃</strong> “이 카드뉴스를 SNS에 공유하고 싶다는 생각이 들었어요.”</td></tr><tr><td align="left">발표 태도 관련</td><td align="left">”떨리는 것 같았어요.”</td><td align="left"><strong>C₁</strong> “방언으로 직접 한 문장을 말해준 부분에서 진정성이 느껴졌어요.” <strong>C₂</strong> “청중과 눈을 맞추는 시간이 조금 더 있으면 전달력이 올라갈 것 같아요.” <strong>C₃</strong> “발표를 듣고 나니 언어 다양성에 대한 제 생각이 바뀌었어요.”</td></tr></tbody></table>
+<blockquote>
+<p>🔑 <strong>기억할 것</strong>: “좋았어요”만으로는 상대방이 <strong>뭘</strong> 잘했는지 모릅니다. “아쉬웠어요”만으로는 <strong>어떻게</strong> 고쳐야 할지 모릅니다. 3C를 기억하세요 — <strong>칭찬은 구체적으로, 의견은 건설적으로, 마지막엔 자기 경험과 연결</strong>하기.</p>
+</blockquote>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <defs>
+    <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"></path>
+    </marker>
+  </defs>
+  <!-- C1: Commend -->
+  <circle cx="100" cy="100" r="60" fill="#4CAF50" opacity="0.15" stroke="#4CAF50" stroke-width="2"></circle>
+  <text x="100" y="85" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#2E7D32" font-weight="bold">C₁ Commend</text>
+  <text x="100" y="105" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#2E7D32">칭찬</text>
+  <text x="100" y="122" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">"구체적으로 잘한 점"</text>
+  <!-- Arrow 1→2 -->
+  <line x1="165" y1="85" x2="230" y2="85" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <!-- C2: Comment -->
+  <circle cx="300" cy="100" r="60" fill="#2196F3" opacity="0.15" stroke="#2196F3" stroke-width="2"></circle>
+  <text x="300" y="85" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1565C0" font-weight="bold">C₂ Comment</text>
+  <text x="300" y="105" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1565C0">의견</text>
+  <text x="300" y="122" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">"건설적 개선 제안"</text>
+  <!-- Arrow 2→3 -->
+  <line x1="365" y1="85" x2="430" y2="85" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <!-- C3: Connect -->
+  <circle cx="500" cy="100" r="60" fill="#FF9800" opacity="0.15" stroke="#FF9800" stroke-width="2"></circle>
+  <text x="500" y="85" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#E65100" font-weight="bold">C₃ Connect</text>
+  <text x="500" y="105" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#E65100">연결</text>
+  <text x="500" y="122" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#555">"나의 경험과 연결"</text>
+  <!-- 하단 통합 메시지 -->
+  <rect x="50" y="170" width="500" height="25" rx="12" fill="#9C27B0" opacity="0.1" stroke="#9C27B0"></rect>
+  <text x="300" y="187" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#6A1B9A">세 가지가 모이면 → 건설적 피드백이 됩니다 💬</text>
+</svg>
+</div>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기-세상의-모든-목소리-展-발표회-실전-가이드">🔨 따라하기: ‘세상의 모든 목소리 展’ 발표회 실전 가이드</h2><a class="sl-anchor-link" href="#-따라하기-세상의-모든-목소리-展-발표회-실전-가이드"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기: ‘세상의 모든 목소리 展’ 발표회 실전 가이드”</span></a></div>
+<p>이제 실제 발표회가 어떻게 진행되는지, 50분 안에 할 일을 단계별로 따라가 봅시다. 이 가이드는 발표하는 모둠과 청중 모둠 <strong>양쪽</strong> 모두를 위한 것입니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="전체-타임라인-50분">전체 타임라인 (50분)</h3><a class="sl-anchor-link" href="#전체-타임라인-50분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “전체 타임라인 (50분)”</span></a></div>
+<p>시작하기 전에 전체 그림을 먼저 봅시다.</p>
+<pre class="mermaid">gantt
+    title 🎤 '세상의 모든 목소리 展' 50분 타임라인
+    dateFormat  mm
+    axisFormat %M분
+    
+    section 준비
+    오프닝 · 동료평가표 배부    :a1, 00, 5m
+    
+    section 발표
+    모둠 A 발표 + Q&#x26;A            :a2, after a1, 8m
+    모둠 B 발표 + Q&#x26;A            :a3, after a2, 8m
+    모둠 C 발표 + Q&#x26;A            :a4, after a3, 8m
+    모둠 D 발표 + Q&#x26;A            :a5, after a4, 8m
+    
+    section 마무리
+    전문 코멘트 · 투표            :a6, after a5, 5m
+    성찰 에세이 작성              :a7, after a6, 8m
+</pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">단계</th><th align="center">시간</th><th align="left">내용</th><th align="left">누가 무엇을 하나</th></tr></thead><tbody><tr><td align="center"><strong>Step 1</strong></td><td align="center">0-5분</td><td align="left">오프닝 &#x26; 동료 평가표 배부</td><td align="left">사회자가 발표회를 열고, 동료 평가표를 나눠줌</td></tr><tr><td align="center"><strong>Step 2</strong></td><td align="center">5-37분</td><td align="left">모둠별 발표 (5분) + 질의응답 (3분) × 4모둠</td><td align="left">발표 모둠은 포트폴리오를 소개, 청중은 경청 후 질문</td></tr><tr><td align="center"><strong>Step 3</strong></td><td align="center">37-42분</td><td align="left">전문 코멘트 &#x26; 청중 투표</td><td align="left">교사(전문가)가 음악·언어·매체 측면에서 코멘트</td></tr><tr><td align="center"><strong>Step 4</strong></td><td align="center">42-50분</td><td align="left">성찰 에세이 작성 &#x26; 클로징</td><td align="left">모든 학생이 ‘나의 언어관 변화’를 글로 정리</td></tr></tbody></table>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-오프닝--발표회의-문을-열다-5분">Step 1: 오프닝 — 발표회의 문을 열다 (5분) 🚪</h3><a class="sl-anchor-link" href="#step-1-오프닝--발표회의-문을-열다-5분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 오프닝 — 발표회의 문을 열다 (5분) 🚪”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="사회자의-역할">사회자의 역할</h4><a class="sl-anchor-link" href="#사회자의-역할"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “사회자의 역할”</span></a></div>
+<p>발표회의 사회는 김하윤 선생님이 맡지만, 여러분도 사회자의 오프닝 멘트를 알아두면 좋습니다. 발표회의 분위기를 세팅하는 첫 마디가 중요하거든요.</p>
+<blockquote>
+<p><strong>오프닝 멘트 예시</strong>
+“안녕하세요, ‘세상의 모든 목소리 展’에 오신 것을 환영합니다. 오늘 이 자리는 단순한 발표회가 아닙니다. 지난 12차시 동안 우리가 탐구하고, 분석하고, 창작해 온 <strong>방언과 세계 영어의 목소리</strong>를 세상에 처음으로 내보내는 날입니다. 각 모둠은 5분 발표와 3분 질의응답을 진행합니다. 여러분은 청중이자 동료 평가자입니다. 서로의 작업에 귀를 기울여 주세요.”</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="동료-평가표-받기">동료 평가표 받기</h4><a class="sl-anchor-link" href="#동료-평가표-받기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “동료 평가표 받기”</span></a></div>
+<p>사회자 오프닝과 함께 한소희 선생님이 <strong>동료 평가표</strong>를 배부합니다. 이 평가표가 바로 여러분이 피드백을 기록하는 도구입니다.</p>
+<p>동료 평가표는 아래와 같은 구조입니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">평가 항목</th><th align="left">평가 기준</th><th align="center">⭐⭐⭐⭐⭐</th><th align="left">3C 피드백 작성란</th></tr></thead><tbody><tr><td align="left"><strong>① 비판적 분석 깊이</strong></td><td align="left">방언·세계 영어에 대한 사회적 편견을 비판적으로 분석했는가? 근거가 구체적인가?</td><td align="center">○○○○○</td><td align="left">C₁(칭찬): / C₂(의견): / C₃(연결):</td></tr><tr><td align="left"><strong>② 창작물 완성도</strong></td><td align="left">음원·영상·카드뉴스의 품질이 높은가? 프로소디가 멜로디에 잘 반영되었는가?</td><td align="center">○○○○○</td><td align="left">C₁: / C₂: / C₃:</td></tr><tr><td align="left"><strong>③ 메시지 전달력</strong></td><td align="left">언어 다양성의 가치가 청중에게 효과적으로 전달되었는가?</td><td align="center">○○○○○</td><td align="left">C₁: / C₂: / C₃:</td></tr></tbody></table>
+<blockquote>
+<p>📝 <strong>Tip</strong>: 평가표를 받자마자 세 항목의 기준을 한 번 읽어두세요. “무엇을 들어야 하는지” 미리 알면, 청중으로서의 집중력이 완전히 달라집니다.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-모둠별-발표--5분-발표--3분-질의응답-32분-️">Step 2: 모둠별 발표 — 5분 발표 + 3분 질의응답 (32분) 🎙️</h3><a class="sl-anchor-link" href="#step-2-모둠별-발표--5분-발표--3분-질의응답-32분-️"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 모둠별 발표 — 5분 발표 + 3분 질의응답 (32분) 🎙️”</span></a></div>
+<p>이 단계가 발표회의 핵심입니다. 4개 모둠이 각각 8분씩 (5분 발표 + 3분 질의응답) 진행합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="발표하는-모둠을-위한-가이드-5분-발표의-황금-구조">발표하는 모둠을 위한 가이드: 5분 발표의 황금 구조</h4><a class="sl-anchor-link" href="#발표하는-모둠을-위한-가이드-5분-발표의-황금-구조"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “발표하는 모둠을 위한 가이드: 5분 발표의 황금 구조”</span></a></div>
+<p>5분은 짧습니다. 하지만 구조가 있으면 5분 안에 강력한 메시지를 전달할 수 있어요. 아래 <strong>5분 발표 황금 구조</strong>를 따라가 보세요.</p>
+<pre class="mermaid">flowchart TD
+    A["⏱️ 0:00~0:30&#x3C;br/>&#x3C;b>Hook — 걸어라!&#x3C;/b>&#x3C;br/>방언 한 문장으로&#x3C;br/>청중의 귀를 사로잡기"] --> B["⏱️ 0:30~1:30&#x3C;br/>&#x3C;b>Why — 왜 이 방언?&#x3C;/b>&#x3C;br/>선택 방언의 특성과&#x3C;br/>탐구 동기 설명"]
+    B --> C["⏱️ 1:30~3:00&#x3C;br/>&#x3C;b>Show — 보여줘!&#x3C;/b>&#x3C;br/>음원 재생 + 카드뉴스&#x3C;br/>핵심 슬라이드 3장"]
+    C --> D["⏱️ 3:00~4:30&#x3C;br/>&#x3C;b>Insight — 발견!&#x3C;/b>&#x3C;br/>프로소디 분석 결과 +&#x3C;br/>핵심 탐구 메시지"]
+    D --> E["⏱️ 4:30~5:00&#x3C;br/>&#x3C;b>Call — 한마디!&#x3C;/b>&#x3C;br/>청중에게 던지는&#x3C;br/>마무리 한 문장"]
+    
+    style A fill:#F44336,color:#fff,stroke:#D32F2F
+    style B fill:#FF9800,color:#fff,stroke:#E65100
+    style C fill:#4CAF50,color:#fff,stroke:#2E7D32
+    style D fill:#2196F3,color:#fff,stroke:#1565C0
+    style E fill:#9C27B0,color:#fff,stroke:#7B1FA2
+</pre>
+<p>각 단계를 좀 더 구체적으로 살펴볼까요?</p>
+<p><strong>① Hook — 걸어라! (30초)</strong></p>
+<p>발표의 첫 30초가 청중의 집중을 결정합니다. 가장 효과적인 방법은 <strong>방언으로 직접 한 문장을 말하는 것</strong>입니다.</p>
+<blockquote>
+<p><strong>예시</strong>: “안녕하십니까, 우리 모둠은 경상도 방언으로 뮤지컬을 불러봤습니다… 아입니꺼? (놀랍지 않습니까?)” 👋</p>
+<p><strong>예시</strong>: (제주 방언) “혼저 옵서예~ (어서 오세요~) 저희가 제주의 목소리를 노래에 담았습니다.”</p>
+</blockquote>
+<p>왜 이게 효과적일까요? 청중이 익숙하지 않은 언어의 리듬을 갑자기 듣게 되면, <strong>인지적 불균형</strong>이 발생합니다. “어? 뭐라고 했지?” 이 순간, 청중의 귀가 열립니다.</p>
+<p><strong>② Why — 왜 이 방언? (1분)</strong></p>
+<p>왜 이 방언을 선택했는지, 어떤 탐구를 했는지 간략히 설명합니다.</p>
+<blockquote>
+<p><strong>예시</strong>: “저희는 전라도 방언을 선택했습니다. 국립국어원 자료에 따르면 전라도 방언 사용 인구는 20년간 45% 감소했습니다. 하지만 전라도 방언에는 고유한 ‘억양의 곡선’이 있어요. 이 곡선이 음악이 된다면 어떨까? 그게 저희의 출발점이었습니다.”</p>
+</blockquote>
+<p><strong>③ Show — 보여줘! (1분 30초)</strong></p>
+<p>이 단계에서 <strong>음원을 재생</strong>하고, <strong>카드뉴스 핵심 슬라이드 2-3장</strong>을 보여줍니다. 말로 설명하기보다 작품 자체가 말하게 하세요.</p>
+<blockquote>
+<p><strong>실전 팁</strong>:</p>
+<ul>
+<li>음원은 <strong>30초~1분</strong> 정도만 재생하세요 (전체곡은 QR코드로 공유)</li>
+<li>음원이 흘러나올 때 가사를 자막으로 띄워놓으면 청중 몰입도가 높아져요</li>
+<li>카드뉴스는 3장 이하로 핵심만 보여주세요</li>
+</ul>
+</blockquote>
+<p><strong>④ Insight — 발견! (1분 30초)</strong></p>
+<p>프로소디 분석 결과, AI 도구 활용 과정에서 배운 점, 탐구의 핵심 메시지를 공유합니다.</p>
+<blockquote>
+<p><strong>예시</strong>: “Suno AI에 ‘경상도 방언’이라고 프롬프트를 넣었더니, 표준어에 가까운 음원이 나왔어요. 왜일까요? AI는 표준어 데이터로 훈련되었으니까요. 그래서 저희가 직접 경상도 어미(-다카이, -아이가)를 프롬프트에 넣었더니, 비로소 경상도의 리듬이 살아났습니다. <strong>AI조차도 언어의 다양성을 놓치고 있었다는 걸, 저희가 직접 증명한 겁니다.</strong>”</p>
+</blockquote>
+<p>이 발견이야말로 단순한 ‘과제 결과’가 아니라, 언어 다양성에 대한 <strong>비판적 탐구의 결실</strong>이에요.</p>
+<p><strong>⑤ Call — 한마디! (30초)</strong></p>
+<p>청중에게 던지는 마무리 한 문장. 이 한 문장이 발신의 핵심입니다.</p>
+<blockquote>
+<p><strong>예시</strong>: “모든 방언에는 그 땅의 리듬이 있습니다. 그 리듬을 잃는 것은 노래 하나를 잃는 것이 아니라, 한 세상의 목소리를 잃는 것입니다.”</p>
+<p><strong>예시</strong>: “우리는 오늘 증명했습니다 — 사투리는 노래가 됩니다. 그리고 그 노래는 아름답습니다.”</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="청중을-위한-가이드-경청과-질의응답">청중을 위한 가이드: 경청과 질의응답</h4><a class="sl-anchor-link" href="#청중을-위한-가이드-경청과-질의응답"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “청중을 위한 가이드: 경청과 질의응답”</span></a></div>
+<p>발표를 듣는 여러분도 수동적인 관객이 아닙니다. <strong>적극적 청중(Active Audience)</strong>이 되어야 해요.</p>
+<p><strong>경청할 때 체크할 3가지</strong></p>
+<p>동료 평가표의 세 항목을 떠올리며 듣습니다:</p>
+<ol>
+<li>🔍 <strong>비판적 분석 깊이</strong>: “이 모둠은 방언/세계 영어에 대해 어떤 분석을 했지?”</li>
+<li>🎨 <strong>창작물 완성도</strong>: “음원·영상·카드뉴스의 품질은 어떤가? 프로소디가 음악에 녹아있나?”</li>
+<li>📡 <strong>메시지 전달력</strong>: “언어 다양성에 대한 메시지가 나한테 와닿았나?”</li>
+</ol>
+<p><strong>질의응답(3분)에서의 좋은 질문 공식</strong></p>
+<p>질의응답은 단순한 궁금증 해소가 아니라, 발표 모둠의 사고를 <strong>확장</strong>시키는 기회입니다. 좋은 질문의 공식이 있어요:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">질문 유형</th><th align="left">공식</th><th align="left">예시</th></tr></thead><tbody><tr><td align="left"><strong>탐구 확장</strong></td><td align="left">”만약 ~했다면 결과가 어떻게 달라졌을까요?"</td><td align="left">"만약 제주 방언이 아니라 충청도 방언으로 했다면, 프로소디 분석 결과가 달라졌을까요?”</td></tr><tr><td align="left"><strong>연결 질문</strong></td><td align="left">”이 발견과 ~은/는 어떤 관련이 있을까요?"</td><td align="left">"AI가 표준어 중심으로 훈련되었다는 발견은, 세계 영어에서도 같은 문제가 있지 않을까요?”</td></tr><tr><td align="left"><strong>가치 질문</strong></td><td align="left">”이 작업이 ~에 어떤 의미가 있다고 생각하나요?"</td><td align="left">"이 방언 커버곡이 실제로 방언 보전에 기여할 수 있을까요?”</td></tr></tbody></table>
+<blockquote>
+<p>🙋 <strong>Tip</strong>: “좋은 질문을 못 하면 어쩌지?” 걱정하지 마세요. 발표를 듣다가 “어?” 했던 순간이 있다면, 그게 바로 질문의 씨앗입니다. “~부분이 인상 깊었는데, 좀 더 설명해 주실 수 있나요?”만으로도 훌륭한 질문이에요.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="발표와-질의응답의-실전-시뮬레이션">발표와 질의응답의 실전 시뮬레이션</h4><a class="sl-anchor-link" href="#발표와-질의응답의-실전-시뮬레이션"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “발표와 질의응답의 실전 시뮬레이션”</span></a></div>
+<p>구체적인 상황을 하나 시뮬레이션해 볼게요. 이런 흐름으로 진행된다고 상상해 보세요.</p>
+<hr>
+<p><strong>[모둠 A 발표 — 경상도 방언 뮤지컬 커버곡]</strong></p>
+<blockquote>
+<p><strong>🎤 발표자 1</strong>: (경상도 사투리로) “머하노, 다 앉아있는 기가? 안녕하십니꺼!” (청중 웃음)</p>
+<p><strong>🎤 발표자 2</strong>: “저희 모둠은 경상도 방언으로 뮤지컬 넘버 ‘서시’를 개사했습니다. 경상도 방언은 표준어에 비해 피치 곡선의 굴곡이 적다는 특성이 있어요. Audacity로 분석했더니, 이렇게 나타납니다.”
+<em>(화면에 표준어 vs. 경상도 방언 피치 비교 그래프 제시)</em></p>
+<p><strong>🎤 발표자 3</strong>: “이제 저희가 만든 음원을 들어보실까요?”
+<em>(Suno AI로 제작한 경상도 방언 커버곡 45초 재생)</em></p>
+<p><strong>🎤 발표자 1</strong>: “프롬프트에 ‘-다카이’, ‘-아이가’ 같은 경상도 어미를 직접 넣어야 AI가 방언을 이해했습니다. 이건 AI의 언어 편향성을 보여주는 사례이기도 합니다.”</p>
+<p><strong>🎤 발표자 2</strong>: “경상도 말은 ‘무뚝뚝하다’, ‘거칠다’고 많이들 생각합니다. 하지만 경상도의 리듬이 노래가 되었을 때, 그건 무뚝뚝함이 아니라 담백한 아름다움이었습니다. <strong>모든 억양에는 고유한 멜로디가 있습니다.</strong>”</p>
+</blockquote>
+<p><em>(5분 종료, 3분 질의응답 시작)</em></p>
+<blockquote>
+<p><strong>🙋 청중 학생</strong>: “프로소디 분석에서 경상도 방언의 피치가 낮다고 하셨는데, 그러면 노래에서도 저음 위주로 편곡해야 더 자연스럽지 않을까요?”</p>
+<p><strong>🎤 발표자 3</strong>: “좋은 질문이에요! 사실 처음에 그렇게 시도했는데, 저음만으로는 뮤지컬의 극적 느낌이 살지 않았어요. 그래서 높낮이 변화가 적은 부분은 랩 느낌으로, 감정이 폭발하는 부분은 표준어에 가까운 멜로디로 가는 타협점을 찾았습니다.”</p>
+</blockquote> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter12/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span> </span> </a> <a href="/rhythm-and-data-v2/chapter14/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

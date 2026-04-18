@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter08/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter08/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-ai-음악-프롬프트의-구조" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: AI 음악 프롬프트의 구조</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-ai의-방언-처리와-표준어-편향" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: AI의 방언 처리와 표준어 편향</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#오늘의-실험실-규칙" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">오늘의 실험실 규칙 🧪</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-suno-ai-첫-만남--기본-조작법-익히기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: Suno AI 첫 만남 — 기본 조작법 익히기 (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-elevenlabs-첫-만남--ai-음성-생성-체험-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: ElevenLabs 첫 만남 — AI 음성 생성 체험 (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-방언-프롬프트-첫-실험--일단-넣어보자-12분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 방언 프롬프트 첫 실험 — “일단 넣어보자!” (12분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4-프롬프트-수정-실험--좀-더-구체적으로-12분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 프롬프트 수정 실험 — “좀 더 구체적으로!” (12분)</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-ai-음악-프롬프트의-구조" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: AI 음악 프롬프트의 구조</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-ai의-방언-처리와-표준어-편향" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: AI의 방언 처리와 표준어 편향</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#오늘의-실험실-규칙" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">오늘의 실험실 규칙 🧪</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-suno-ai-첫-만남--기본-조작법-익히기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: Suno AI 첫 만남 — 기본 조작법 익히기 (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-elevenlabs-첫-만남--ai-음성-생성-체험-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: ElevenLabs 첫 만남 — AI 음성 생성 체험 (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-방언-프롬프트-첫-실험--일단-넣어보자-12분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 방언 프롬프트 첫 실험 — “일단 넣어보자!” (12분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4-프롬프트-수정-실험--좀-더-구체적으로-12분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 프롬프트 수정 실험 — “좀 더 구체적으로!” (12분)</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p><strong>Part 4: AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</strong></p>
+<blockquote>
+<p><em>“도구를 처음 만지는 순간이 가장 중요해요. 완벽한 결과가 아니라, 자유로운 실험이 목표인 시간입니다.”</em></p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<p>지난 시간까지 우리는 방언의 문화적 가치를 탐구하고, 프로소디를 분석하며, 사투리로 뮤지컬 넘버를 개사했습니다. 이제 그 가사에 <strong>생명을 불어넣을 차례</strong>입니다. AI 도구를 직접 만져보고, 프롬프트를 실험하며, “AI가 방언을 어떻게 이해하는지(혹은 이해하지 못하는지)” 몸으로 체험하는 시간이에요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Suno AI와 ElevenLabs의 기본 기능을 이해하고, 한글 사용 매뉴얼을 참고하여 음원·음성을 생성할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> AI 음악 생성 프롬프트의 핵심 요소(장르, 분위기, BPM, 언어 특성)를 파악하고 실험적으로 작성할 수 있다</li>
+<li class="task-list-item"><input type="checkbox" disabled> AI 도구가 방언을 처리하는 방식의 한계를 직접 체험하고, 프롬프트 수정을 통한 개선 전략을 탐색할 수 있다</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<p>이번 차시에서 집중할 핵심 개념은 딱 <strong>두 가지</strong>입니다. 하나는 AI에게 “이런 음악 만들어줘”라고 말하는 방법, 다른 하나는 AI가 우리말 방언을 다룰 때 어떤 일이 벌어지는지에 대한 이야기입니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-1-ai-음악-프롬프트의-구조">핵심 개념 1: AI 음악 프롬프트의 구조</h3><a class="sl-anchor-link" href="#핵심-개념-1-ai-음악-프롬프트의-구조"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 1: AI 음악 프롬프트의 구조”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-비유로-시작해볼게요">🎵 비유로 시작해볼게요</h4><a class="sl-anchor-link" href="#-비유로-시작해볼게요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎵 비유로 시작해볼게요”</span></a></div>
+<blockquote>
+<p>AI 음악 프롬프트는 마치 <strong>카페에서 음료를 주문하는 것</strong>과 같아요.</p>
+</blockquote>
+<p>“커피 주세요”라고만 하면, 아메리카노가 나올 수도 있고 라떼가 나올 수도 있겠죠? 하지만 “아이스 카페라떼, 연하게, 오트밀크로, 시럽 빼고요”라고 말하면, 내가 원하는 바로 그 음료가 나옵니다.</p>
+<p>AI 음악 생성도 똑같습니다. “노래 만들어줘”라고만 하면 AI는 어떤 노래를 만들어야 할지 막막해해요. 하지만 <strong>장르, 분위기, 속도, 악기, 언어 특성</strong>을 구체적으로 알려주면? AI는 훨씬 더 우리가 원하는 방향의 음악을 만들어냅니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<p><strong>AI 음악 프롬프트(Prompt)</strong>란, AI 음악 생성 도구에 입력하는 <strong>텍스트 형태의 지시문</strong>으로, 원하는 음악의 장르, 분위기, 템포, 악기 편성, 보컬 스타일, 가사 내용, 언어 특성 등을 구체적으로 기술하여 AI가 의도에 맞는 음원을 생성하도록 안내하는 것입니다.</p>
+<p>쉽게 말하면, <strong>AI에게 보내는 음악 주문서</strong>예요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-프롬프트의-핵심-구성-요소">🧩 프롬프트의 핵심 구성 요소</h4><a class="sl-anchor-link" href="#-프롬프트의-핵심-구성-요소"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🧩 프롬프트의 핵심 구성 요소”</span></a></div>
+<p>AI 음악 프롬프트는 크게 다섯 가지 요소로 구성됩니다. 각 요소를 하나씩 살펴볼게요.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>요소</th><th>설명</th><th>예시</th></tr></thead><tbody><tr><td><strong>장르(Genre)</strong></td><td>어떤 음악 스타일인지</td><td>Pop, Musical, Ballad, Hip-hop, Trot, Jazz</td></tr><tr><td><strong>분위기(Mood)</strong></td><td>음악이 전달하는 감정과 느낌</td><td>밝고 경쾌한(bright and cheerful), 서정적인(lyrical), 웅장한(epic)</td></tr><tr><td><strong>템포/BPM</strong></td><td>음악의 빠르기</td><td>BPM 80(느린), BPM 120(중간), BPM 140(빠른)</td></tr><tr><td><strong>악기/편성</strong></td><td>어떤 악기가 사용되는지</td><td>피아노, 어쿠스틱 기타, 오케스트라, 전자음</td></tr><tr><td><strong>보컬/언어 특성</strong></td><td>노래하는 목소리와 언어의 특징</td><td>여성 보컬, 한국어, 경상도 방언 억양, 뮤지컬 창법</td></tr></tbody></table>
+<blockquote>
+<p>💡 <strong>핵심 포인트</strong>: 이 다섯 가지 요소를 얼마나 구체적으로 쓰느냐에 따라 AI 결과물의 품질이 크게 달라집니다. “구체적일수록 좋다”가 AI 프롬프트의 황금률이에요.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="-예시로-확인해볼까요">🔍 예시로 확인해볼까요?</h4><a class="sl-anchor-link" href="#-예시로-확인해볼까요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔍 예시로 확인해볼까요?”</span></a></div>
+<p>같은 곡을 만들려고 할 때, 프롬프트의 구체성에 따라 결과가 어떻게 달라지는지 비교해봅시다.</p>
+<p><strong>❌ 모호한 프롬프트:</strong></p>
+<div class="expressive-code"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/ec.v4551.css"><script type="module" src="/rhythm-and-data-v2/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">한국어 노래 만들어줘</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="한국어 노래 만들어줘"><div></div></button></div></figure></div>
+<p>→ AI: “어떤 장르? 어떤 분위기? 빠르게? 느리게? 남자? 여자?” 🤷 AI가 모든 걸 랜덤으로 결정합니다.</p>
+<p><strong>⭕ 구체적인 프롬프트:</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean musical style, bright and cheerful mood, BPM 120,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">female vocal, piano and strings accompaniment,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">lyrics about hometown memories</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean musical style, bright and cheerful mood, BPM 120,female vocal, piano and strings accompaniment,lyrics about hometown memories"><div></div></button></div></figure></div>
+<p>→ AI: “아, 뮤지컬 스타일에 밝은 분위기, 중간 템포, 여성 보컬, 피아노와 현악기, 고향 추억 가사구나!” 🎵 의도에 훨씬 가까운 결과가 나옵니다.</p>
+<p><strong>🌟 방언 특성까지 추가한 프롬프트:</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean musical style, bright and cheerful mood, BPM 120,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">female vocal, piano and strings accompaniment,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Gyeongsang dialect lyrics with characteristic sentence endings</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">like "-다 카이", "-아이가", "-노",</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">intonation with less pitch variation typical of Gyeongsang region</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean musical style, bright and cheerful mood, BPM 120,female vocal, piano and strings accompaniment,Gyeongsang dialect lyrics with characteristic sentence endingslike &#x22;-다 카이&#x22;, &#x22;-아이가&#x22;, &#x22;-노&#x22;,intonation with less pitch variation typical of Gyeongsang region"><div></div></button></div></figure></div>
+<p>→ AI: “방언의 구체적인 어미와 억양 특성까지 알려줬구나!” 🎯 방언 느낌이 좀 더 반영된 결과물이 나옵니다.</p>
+<p>이 세 가지 프롬프트의 차이를 다이어그램으로 정리하면 이렇습니다:</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px">
+  <defs>
+    <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"></path>
+    </marker>
+  </defs>
+  <!-- Level 1 -->
+  <rect x="10" y="20" width="200" height="60" rx="10" fill="#F44336" opacity="0.15" stroke="#F44336" stroke-width="2"></rect>
+  <text x="110" y="42" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#C62828" font-weight="bold">🔴 모호한 프롬프트</text>
+  <text x="110" y="62" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#C62828">"한국어 노래 만들어줘"</text>
+  <line x1="210" y1="50" x2="280" y2="50" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <rect x="280" y="20" width="400" height="60" rx="10" fill="#F44336" opacity="0.08" stroke="#F44336" stroke-dasharray="5 5"></rect>
+  <text x="480" y="42" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#C62828">결과: AI가 모든 요소를 랜덤 결정</text>
+  <text x="480" y="62" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#999">→ 의도와 전혀 다른 곡이 나올 확률 높음</text>
+  <!-- Level 2 -->
+  <rect x="10" y="120" width="200" height="60" rx="10" fill="#FF9800" opacity="0.15" stroke="#FF9800" stroke-width="2"></rect>
+  <text x="110" y="142" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#E65100" font-weight="bold">🟡 구체적 프롬프트</text>
+  <text x="110" y="162" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#E65100">장르+분위기+BPM+보컬</text>
+  <line x1="210" y1="150" x2="280" y2="150" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <rect x="280" y="120" width="400" height="60" rx="10" fill="#FF9800" opacity="0.08" stroke="#FF9800" stroke-dasharray="5 5"></rect>
+  <text x="480" y="142" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#E65100">결과: 의도에 가까운 음악 생성</text>
+  <text x="480" y="162" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#999">→ 장르와 분위기는 맞지만 방언은 미반영</text>
+  <!-- Level 3 -->
+  <rect x="10" y="220" width="200" height="80" rx="10" fill="#4CAF50" opacity="0.15" stroke="#4CAF50" stroke-width="2"></rect>
+  <text x="110" y="245" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#2E7D32" font-weight="bold">🟢 방언 특성 포함</text>
+  <text x="110" y="265" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#2E7D32">장르+분위기+BPM+보컬</text>
+  <text x="110" y="285" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#2E7D32">+방언 어미+억양 특성</text>
+  <line x1="210" y1="260" x2="280" y2="260" stroke="#666" stroke-width="2" marker-end="url(#arrow1)"></line>
+  <rect x="280" y="220" width="400" height="80" rx="10" fill="#4CAF50" opacity="0.08" stroke="#4CAF50" stroke-dasharray="5 5"></rect>
+  <text x="480" y="245" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#2E7D32">결과: 방언 느낌이 반영된 음악 생성</text>
+  <text x="480" y="265" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#999">→ 완벽하진 않지만, 구체적 수정의 출발점</text>
+  <text x="480" y="285" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#4CAF50" font-weight="bold">✨ 프롬프트가 구체적일수록 결과가 좋아진다!</text>
+</svg>
+</div>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-2-ai의-방언-처리와-표준어-편향">핵심 개념 2: AI의 방언 처리와 표준어 편향</h3><a class="sl-anchor-link" href="#핵심-개념-2-ai의-방언-처리와-표준어-편향"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 2: AI의 방언 처리와 표준어 편향”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="️-비유로-시작해볼게요">🗣️ 비유로 시작해볼게요</h4><a class="sl-anchor-link" href="#️-비유로-시작해볼게요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🗣️ 비유로 시작해볼게요”</span></a></div>
+<blockquote>
+<p>AI의 방언 처리는 마치 <strong>서울에서만 살아온 사람이 제주도 할머니의 말씀을 알아듣는 것</strong>과 같아요.</p>
+</blockquote>
+<p>서울에서 태어나 서울에서만 자란 사람에게 “혼저옵서예(어서 오세요)“라고 말하면, 의미를 정확히 이해하기 어렵겠죠? 그 사람이 나쁜 게 아니라, <strong>그냥 그 말을 들어본 적이 없기 때문</strong>입니다.</p>
+<p>AI도 마찬가지예요. 현재 대부분의 AI 음악·음성 생성 도구는 <strong>표준어(서울말)와 영어 데이터</strong>를 중심으로 훈련(학습)되었습니다. 경상도 방언, 전라도 방언, 제주도 방언의 독특한 억양·어미·리듬을 충분히 학습하지 못한 거예요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의-1">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<p><strong>AI의 표준어 편향(Standard Language Bias)</strong>이란, AI 모델이 훈련 데이터에서 표준어(또는 주류 언어 변이형)가 압도적으로 많이 포함되어 있어, 방언·지역어·비표준 변이형을 정확하게 이해하거나 생성하지 못하는 현상을 말합니다.</p>
+<p>이것은 AI가 “방언을 싫어해서”가 아니라, <strong>학습한 데이터에 방언이 충분히 포함되지 않았기 때문</strong>에 발생하는 구조적인 문제입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-왜-이런-일이-벌어질까">🔍 왜 이런 일이 벌어질까?</h4><a class="sl-anchor-link" href="#-왜-이런-일이-벌어질까"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔍 왜 이런 일이 벌어질까?”</span></a></div>
+<p>이 질문은 단순한 기술 문제가 아니라, 우리 사회가 언어를 어떻게 다루어왔는지와 깊이 연결됩니다.</p>
+<pre class="mermaid">flowchart TD
+    A["🌐 인터넷의 텍스트 데이터&#x3C;br/>대부분 표준어/공식 언어로 작성"] --> B["🤖 AI 훈련 데이터&#x3C;br/>표준어 데이터가 압도적으로 많음"]
+    B --> C["📊 AI 모델 학습&#x3C;br/>표준어 패턴을 '정상'으로 인식"]
+    C --> D["🎵 음악/음성 생성&#x3C;br/>표준어 기반 결과물 생산"]
+    D --> E["😮 방언 입력 시&#x3C;br/>제대로 반영하지 못함"]
+    
+    F["📱 미디어·교육·공문서&#x3C;br/>표준어 중심 운영"] --> A
+    G["🗣️ 방언 사용 인구 감소&#x3C;br/>디지털 방언 데이터 부족"] --> A
+    
+    style A fill:#2196F3,fill-opacity:0.15,stroke:#2196F3
+    style B fill:#2196F3,fill-opacity:0.15,stroke:#2196F3
+    style C fill:#FF9800,fill-opacity:0.15,stroke:#FF9800
+    style D fill:#FF9800,fill-opacity:0.15,stroke:#FF9800
+    style E fill:#F44336,fill-opacity:0.15,stroke:#F44336
+    style F fill:#9C27B0,fill-opacity:0.15,stroke:#9C27B0
+    style G fill:#9C27B0,fill-opacity:0.15,stroke:#9C27B0
+</pre>
+<blockquote>
+<p>🤔 <strong>생각해볼 질문</strong>: “AI는 왜 표준어 데이터로 훈련되었을까?”</p>
+<p>이 질문을 뒤집으면 이렇게 됩니다: “우리 사회는 왜 방언을 디지털 데이터로 남기지 않았을까?” AI의 편향은 기술의 문제이기도 하지만, 동시에 <strong>사회가 어떤 언어를 ‘기록할 가치가 있는 것’으로 여겨왔는지</strong>를 보여주는 거울이기도 합니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="️-그러면-어떻게-대처할까">🛠️ 그러면 어떻게 대처할까?</h4><a class="sl-anchor-link" href="#️-그러면-어떻게-대처할까"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🛠️ 그러면 어떻게 대처할까?”</span></a></div>
+<p>AI가 방언을 잘 모른다고 포기할 필요는 없어요! 우리가 할 수 있는 전략이 있습니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>전략</th><th>구체적 방법</th><th>효과</th></tr></thead><tbody><tr><td><strong>프롬프트에 방언 특성 명시</strong></td><td>방언 어미(-다카이, -잉, -허쥬), 억양 특성(높낮이 변화 패턴)을 직접 기술</td><td>AI가 참고할 수 있는 구체적 단서 제공</td></tr><tr><td><strong>가사에 방언을 직접 포함</strong></td><td>개사한 방언 가사를 직접 입력</td><td>표준어 가사 대신 방언 어휘가 반영됨</td></tr><tr><td><strong>반복 실험(Iteration)</strong></td><td>결과물을 듣고, 프롬프트를 수정하고, 다시 생성하기를 반복</td><td>점진적으로 의도에 가까운 결과물 도출</td></tr><tr><td><strong>AI + 사람의 협업</strong></td><td>AI 결과물을 베이스로 하고, 직접 녹음·편집으로 보완</td><td>AI의 한계를 인간 창의성으로 극복</td></tr></tbody></table>
+<p>이 전략들을 이제 직접 실습에서 체험해볼 거예요! 🚀</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기--활동">🔨 따라하기 / 활동</h2><a class="sl-anchor-link" href="#-따라하기--활동"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기 / 활동”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="오늘의-실험실-규칙">오늘의 실험실 규칙 🧪</h3><a class="sl-anchor-link" href="#오늘의-실험실-규칙"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “오늘의 실험실 규칙 🧪”</span></a></div>
+<p>오늘은 <strong>‘프롬프트 실험실’</strong> 시간입니다. 실험실에서 가장 중요한 건 뭘까요? 바로 <strong>실패해도 괜찮다</strong>는 거예요.</p>
+<ul>
+<li>✅ 이상한 결과가 나오면 → “왜 이렇게 나왔지?” 분석하기</li>
+<li>✅ 방언이 안 반영되면 → 프롬프트를 바꿔서 다시 시도하기</li>
+<li>✅ 웃긴 결과가 나오면 → 마음껏 웃고, 왜 웃긴지 생각하기</li>
+<li>❌ “난 못해” → 오늘은 이 말 금지! 😄</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-suno-ai-첫-만남--기본-조작법-익히기-10분">Step 1: Suno AI 첫 만남 — 기본 조작법 익히기 (10분)</h3><a class="sl-anchor-link" href="#step-1-suno-ai-첫-만남--기본-조작법-익히기-10분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: Suno AI 첫 만남 — 기본 조작법 익히기 (10분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="suno-ai가-뭐예요">Suno AI가 뭐예요?</h4><a class="sl-anchor-link" href="#suno-ai가-뭐예요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Suno AI가 뭐예요?”</span></a></div>
+<p><strong>Suno AI</strong>는 텍스트 프롬프트를 입력하면 <strong>음악을 자동으로 생성</strong>해주는 AI 도구입니다. 가사와 음악 스타일을 글로 설명하면, AI가 보컬, 멜로디, 반주까지 포함된 완성된 곡을 만들어줍니다.</p>
+<blockquote>
+<p>🎵 한마디로, <strong>“글로 쓰면 노래가 나오는 마법 도구”</strong>예요.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="접속-및-기본-설정">접속 및 기본 설정</h4><a class="sl-anchor-link" href="#접속-및-기본-설정"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “접속 및 기본 설정”</span></a></div>
+<p>한소희 선생님이 배포한 <strong>한글 사용 매뉴얼(QR코드)</strong>을 스캔해서 열어주세요. 아래는 핵심 절차만 요약한 것입니다.</p>
+<p><strong>① 접속하기</strong></p>
+<ul>
+<li>웹 브라우저에서 <a href="https://suno.com">suno.com</a>에 접속합니다</li>
+<li>Google 계정 또는 이메일로 로그인합니다</li>
+<li>무료 플랜으로도 하루에 일정 횟수 생성이 가능합니다</li>
+</ul>
+<p><strong>② 화면 구성 이해하기</strong></p>
+<p>Suno AI의 메인 화면은 크게 세 영역으로 나뉩니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>영역</th><th>위치</th><th>기능</th></tr></thead><tbody><tr><td><strong>프롬프트 입력창</strong></td><td>화면 중앙</td><td>원하는 음악 스타일, 분위기, 가사 등을 입력</td></tr><tr><td><strong>스타일 설정</strong></td><td>입력창 아래</td><td>장르, 분위기 등을 태그 형식으로 선택/입력</td></tr><tr><td><strong>생성 결과 목록</strong></td><td>화면 하단/우측</td><td>생성된 음원을 재생·다운로드·수정</td></tr></tbody></table>
+<p><strong>③ 생성 모드 선택하기</strong></p>
+<p>Suno AI에는 두 가지 주요 모드가 있습니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>모드</th><th>설명</th><th>우리가 쓸 모드</th></tr></thead><tbody><tr><td><strong>기본 모드(Simple)</strong></td><td>프롬프트만 입력하면 AI가 가사+멜로디 모두 자동 생성</td><td>처음 체험할 때 사용</td></tr><tr><td><strong>커스텀 모드(Custom)</strong></td><td>가사를 직접 입력하고, 스타일 프롬프트로 음악만 생성</td><td>⭐ 방언 개사 가사를 넣을 때 사용</td></tr></tbody></table>
+<blockquote>
+<p>💡 <strong>우리의 목표</strong>: 이전 시간에 개사한 방언 가사를 <strong>커스텀 모드</strong>에 직접 넣고, 스타일 프롬프트로 음악 분위기를 지정하는 것!</p>
+</blockquote>
+<p>하지만 먼저, 기본 모드로 Suno AI가 어떻게 작동하는지 감을 잡아봅시다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="첫-번째-체험-기본-모드로-음악-생성해보기">첫 번째 체험: 기본 모드로 음악 생성해보기</h4><a class="sl-anchor-link" href="#첫-번째-체험-기본-모드로-음악-생성해보기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “첫 번째 체험: 기본 모드로 음악 생성해보기”</span></a></div>
+<p>아래 프롬프트를 그대로 복사해서 Suno AI에 입력해보세요. 아직 방언은 넣지 않아도 됩니다. 먼저 도구에 익숙해지는 게 목표예요.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean pop, bright and cheerful, female vocal, BPM 120,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">a song about beautiful spring day</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean pop, bright and cheerful, female vocal, BPM 120,a song about beautiful spring day"><div></div></button></div></figure></div>
+<ul>
+<li><strong>Create(생성)</strong> 버튼을 누르고 기다립니다 (보통 30초~1분)</li>
+<li>생성된 곡을 재생해봅니다 🎧</li>
+<li>“오, 이런 느낌이구나!”를 느끼면 성공!</li>
+</ul>
+<blockquote>
+<p>🎉 <strong>축하합니다!</strong> 방금 여러분의 첫 AI 음악을 만들었어요. 결과가 어떻든, 프롬프트를 입력하고 생성 버튼을 누른 것 자체가 중요한 첫걸음입니다.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-elevenlabs-첫-만남--ai-음성-생성-체험-8분">Step 2: ElevenLabs 첫 만남 — AI 음성 생성 체험 (8분)</h3><a class="sl-anchor-link" href="#step-2-elevenlabs-첫-만남--ai-음성-생성-체험-8분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: ElevenLabs 첫 만남 — AI 음성 생성 체험 (8분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="elevenlabs는-뭐예요">ElevenLabs는 뭐예요?</h4><a class="sl-anchor-link" href="#elevenlabs는-뭐예요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “ElevenLabs는 뭐예요?”</span></a></div>
+<p><strong>ElevenLabs</strong>는 텍스트를 입력하면 <strong>사람의 목소리처럼 읽어주는 AI 음성 생성 도구</strong>입니다. 다양한 목소리 스타일, 억양, 감정을 선택할 수 있어요.</p>
+<blockquote>
+<p>🗣️ 한마디로, <strong>“글을 쓰면 사람이 말하는 것 같은 음성이 나오는 도구”</strong>예요.</p>
+</blockquote>
+<p>우리 프로젝트에서 ElevenLabs는 이렇게 활용됩니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>활용 방법</th><th>구체적 예시</th></tr></thead><tbody><tr><td>방언 가사 낭독 생성</td><td>개사한 방언 가사를 AI 음성으로 들어보기</td></tr><tr><td>내레이션 제작</td><td>포트폴리오 소개 영상의 나레이션 만들기</td></tr><tr><td>억양 비교 실험</td><td>같은 문장을 다른 음성 설정으로 생성하여 비교</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="접속-및-기본-체험">접속 및 기본 체험</h4><a class="sl-anchor-link" href="#접속-및-기본-체험"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “접속 및 기본 체험”</span></a></div>
+<p><strong>① 접속하기</strong></p>
+<ul>
+<li><a href="https://elevenlabs.io">elevenlabs.io</a>에 접속합니다</li>
+<li>회원 가입 후 로그인합니다</li>
+<li>무료 플랜으로 매월 일정 글자 수까지 생성 가능합니다</li>
+</ul>
+<p><strong>② 첫 번째 체험: 한국어 텍스트로 음성 생성</strong></p>
+<p>아래 텍스트를 복사해서 ElevenLabs에 입력해보세요:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">안녕하세요, 저는 언어 다양성 프로젝트를 진행하고 있는 학생입니다.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">오늘은 경상도 사투리로 개사한 뮤지컬 넘버를 소개해 드리겠습니다.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="안녕하세요, 저는 언어 다양성 프로젝트를 진행하고 있는 학생입니다.오늘은 경상도 사투리로 개사한 뮤지컬 넘버를 소개해 드리겠습니다."><div></div></button></div></figure></div>
+<ul>
+<li>음성 스타일을 하나 선택합니다 (기본 제공 목소리 중 아무거나)</li>
+<li><strong>Generate(생성)</strong> 버튼을 누릅니다</li>
+<li>생성된 음성을 재생하며 들어봅니다 🎧</li>
+</ul>
+<p><strong>③ 방언 텍스트 실험</strong></p>
+<p>이번에는 방언 텍스트를 넣어볼까요?</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">안녕하십니꺼, 와 이리 반갑노.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">오늘 우리가 경상도 사투리로 노래를 만들었다 아이가.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">한번 들어보이소.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="안녕하십니꺼, 와 이리 반갑노.오늘 우리가 경상도 사투리로 노래를 만들었다 아이가.한번 들어보이소."><div></div></button></div></figure></div>
+<ul>
+<li>같은 음성 스타일로 생성합니다</li>
+<li>표준어 버전과 방언 버전을 비교하며 들어봅니다</li>
+<li><strong>AI가 방언을 어떻게 읽는지</strong> 관찰합니다</li>
+</ul>
+<blockquote>
+<p>❓ <strong>관찰 포인트</strong>: AI가 방언 텍스트를 읽을 때, 억양이 실제 경상도 사투리처럼 들리나요? 아니면 표준어 억양으로 방언 단어만 읽는 것 같나요?</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-방언-프롬프트-첫-실험--일단-넣어보자-12분">Step 3: 방언 프롬프트 첫 실험 — “일단 넣어보자!” (12분)</h3><a class="sl-anchor-link" href="#step-3-방언-프롬프트-첫-실험--일단-넣어보자-12분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 방언 프롬프트 첫 실험 — “일단 넣어보자!” (12분)”</span></a></div>
+<p>자, 이제 본격적인 실험입니다! 🧪</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="기본-프롬프트로-시작하기">기본 프롬프트로 시작하기</h4><a class="sl-anchor-link" href="#기본-프롬프트로-시작하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “기본 프롬프트로 시작하기”</span></a></div>
+<p>선생님들이 준비한 <strong>기본 프롬프트 예시</strong>를 Suno AI의 커스텀 모드에 입력해봅시다.</p>
+<p><strong>스타일 프롬프트 (Style of Music 란에 입력):</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean musical style, Gyeongsang dialect, bright and cheerful mood,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">BPM 120, female vocal, piano and orchestra</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean musical style, Gyeongsang dialect, bright and cheerful mood,BPM 120, female vocal, piano and orchestra"><div></div></button></div></figure></div>
+<p><strong>가사 (Lyrics 란에 입력):</strong></p>
+<p>이전 차시에서 모둠별로 개사한 방언 가사를 입력합니다. 아직 개사가 완성되지 않은 모둠은 아래 예시 가사를 사용해보세요:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">[Verse]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">고향 하늘 아래 서이가</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">바람이 분다 카이</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">니 목소리가 들린다 아이가</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">그때 그 시절로 돌아가고 싶다</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">[Chorus]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">우리 동네 골목길</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">다시 걸어보고 싶다 카이</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">엄마 목소리 들리는 것 같다</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">고향이 그립다 아이가</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[Verse]고향 하늘 아래 서이가바람이 분다 카이니 목소리가 들린다 아이가그때 그 시절로 돌아가고 싶다[Chorus]우리 동네 골목길다시 걸어보고 싶다 카이엄마 목소리 들리는 것 같다고향이 그립다 아이가"><div></div></button></div></figure></div>
+<blockquote>
+<p>🎵 <strong>생성 버튼을 누르세요!</strong> 결과물이 나올 때까지 30초~1분 정도 걸립니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="첫-결과물-관찰하기">첫 결과물 관찰하기</h4><a class="sl-anchor-link" href="#첫-결과물-관찰하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “첫 결과물 관찰하기”</span></a></div>
+<p>생성된 곡을 들으면서, 아래 <strong>관찰 기록표</strong>를 작성해보세요. 머릿속으로만 생각하지 말고, 실제로 적어보는 게 중요합니다!</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>관찰 항목</th><th>내 관찰 결과 (직접 적어보세요)</th></tr></thead><tbody><tr><td>음악 스타일(장르, 분위기)은 프롬프트와 일치하나요?</td><td></td></tr><tr><td>BPM(빠르기)은 적절한가요?</td><td></td></tr><tr><td>방언 가사가 제대로 불리고 있나요?</td><td></td></tr><tr><td>방언의 억양(높낮이)이 실제 사투리처럼 느껴지나요?</td><td></td></tr><tr><td>방언 어미(-다 카이, -아이가)가 자연스럽게 발음되나요?</td><td></td></tr><tr><td>전체적으로 100점 만점에 몇 점?</td><td></td></tr></tbody></table>
+<p><img src="/images/chapter08_img1.png" alt="Suno AI 커스텀 모드 화면 캡처 - 왼쪽에 스타일 프롬프트 입력란, 오른쪽에 가사 입력란이 있는 인터페이스. 예시 텍스트가 입력된 상태"></p>
+<blockquote>
+<p>💬 <strong>많은 모둠에서 이런 반응이 나올 거예요:</strong>
+“음악은 괜찮은데… 방언 느낌이 별로 안 나요.”
+“표준어로 부르는 것 같은데요?”
+“억양이 이상해요.”</p>
+<p>👉 <strong>바로 그것이 오늘 수업의 핵심 발견입니다!</strong> AI가 방언을 제대로 처리하지 못하는 것을 직접 체험한 거예요.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4-프롬프트-수정-실험--좀-더-구체적으로-12분">Step 4: 프롬프트 수정 실험 — “좀 더 구체적으로!” (12분)</h3><a class="sl-anchor-link" href="#step-4-프롬프트-수정-실험--좀-더-구체적으로-12분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 4: 프롬프트 수정 실험 — “좀 더 구체적으로!” (12분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="왜-방언이-잘-안-됐을까">왜 방언이 잘 안 됐을까?</h4><a class="sl-anchor-link" href="#왜-방언이-잘-안-됐을까"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “왜 방언이 잘 안 됐을까?”</span></a></div>
+<p>Step 3에서 관찰한 결과를 모둠끼리 공유해봅시다. 대부분의 모둠에서 발견하게 되는 현상은 다음과 같습니다:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>현상</th><th>원인 분석</th></tr></thead><tbody><tr><td>방언 가사를 표준어 억양으로 부른다</td><td>AI가 경상도 억양의 피치 패턴을 학습하지 못했기 때문</td></tr><tr><td>방언 어미(-다 카이)를 어색하게 발음한다</td><td>AI의 한국어 발음 모델이 표준어 기반이기 때문</td></tr><tr><td>전체적으로 “사투리 분위기”가 안 난다</td><td>프롬프트에서 방언의 음악적 특성을 충분히 기술하지 않았기 때문</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="프롬프트-개선-전략">프롬프트 개선 전략</h4><a class="sl-anchor-link" href="#프롬프트-개선-전략"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “프롬프트 개선 전략”</span></a></div>
+<p>자, 이제 프롬프트를 <strong>더 구체적으로</strong> 수정해서 다시 실험해봅시다!</p>
+<p>아래는 프롬프트를 개선하는 세 가지 전략입니다. 모둠별로 <strong>하나 이상의 전략</strong>을 적용해서 새 프롬프트를 만들어보세요.</p>
+<p><strong>전략 ①: 방언 어미를 프롬프트에 명시하기</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean musical style, lyrics in Gyeongsang dialect</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">with characteristic endings: "-다 카이" (declarative),</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">"-아이가" (question), "-노" (casual question), "-입니더" (polite),</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">bright mood, BPM 120, female vocal</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean musical style, lyrics in Gyeongsang dialectwith characteristic endings: &#x22;-다 카이&#x22; (declarative),&#x22;-아이가&#x22; (question), &#x22;-노&#x22; (casual question), &#x22;-입니더&#x22; (polite),bright mood, BPM 120, female vocal"><div></div></button></div></figure></div>
+<p><strong>전략 ②: 억양 특성을 음악적 용어로 설명하기</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean musical style, Gyeongsang dialect vocal,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">pitch pattern with less variation than standard Korean,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">strong and direct vocal tone, bright and energetic mood,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">BPM 120, piano accompaniment</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean musical style, Gyeongsang dialect vocal,pitch pattern with less variation than standard Korean,strong and direct vocal tone, bright and energetic mood,BPM 120, piano accompaniment"><div></div></button></div></figure></div>
+<p><strong>전략 ③: 참고할 음악 스타일을 함께 제시하기</strong></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Korean trot-musical fusion style, nostalgic hometown feeling,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">vocal style similar to regional folk songs of southeastern Korea,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">warm and cheerful mood, BPM 120,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">traditional Korean instruments mixed with piano</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Korean trot-musical fusion style, nostalgic hometown feeling,vocal style similar to regional folk songs of southeastern Korea,warm and cheerful mood, BPM 120,traditional Korean instruments mixed with piano"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="반복-실험하기">반복 실험하기</h4><a class="sl-anchor-link" href="#반복-실험하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “반복 실험하기”</span></a></div>
+<p>이제 수정한 프롬프트로 다시 생성해봅시다!</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">수정 프롬프트 입력 → 생성 → 결과 청취 → 관찰 기록 → 다시 수정</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="수정 프롬프트 입력 → 생성 → 결과 청취 → 관찰 기록 → 다시 수정"><div></div></button></div></figure></div>
+<p>이 과정을 <strong>최소 2-3번</strong> 반복하세요. 매번 프롬프트를 조금씩 바꾸면서 결과가 어떻게 달라지는지 비교하는 것이 핵심입니다.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter07/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span> </span> </a> <a href="/rhythm-and-data-v2/chapter09/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

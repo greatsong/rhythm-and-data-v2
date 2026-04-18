@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter01/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter01/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#part-1-질문의-시작--언어-권력-해부하기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Part 1: 질문의 시작 — 언어 권력 해부하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-1-언어-권력-linguistic-power" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 1: 언어 권력 (Linguistic Power)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-2-언어-다양성-linguistic-diversity" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 2: 언어 다양성 (Linguistic Diversity)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#두-개념의-관계-언어-권력--언어-다양성" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">두 개념의 관계: 언어 권력 × 언어 다양성</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1--문제-상황-속으로--데이터와-마주하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 🎬 문제 상황 속으로 — 데이터와 마주하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2--나의-첫-반응-기록하기--순간-포착-활동" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 💭 나의 첫 반응 기록하기 — ‘순간 포착’ 활동</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3--당연함에-물음표-던지기--비판적-질문-만들기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 🔍 ‘당연함’에 물음표 던지기 — 비판적 질문 만들기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4--나의-초기-언어관-기록지-작성하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 📝 ‘나의 초기 언어관 기록지’ 작성하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-5-️-14차시-전체-로드맵-미리보기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 5: 🗺️ 14차시 전체 로드맵 미리보기</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-주의할-점" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">⚠️ 주의할 점</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#1--방언은-열등하다도-아니고-표준어가-나쁘다도-아닙니다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">1. ❌ “방언은 열등하다”도 아니고, “표준어가 나쁘다”도 아닙니다</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#part-1-질문의-시작--언어-권력-해부하기" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Part 1: 질문의 시작 — 언어 권력 해부하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-1-언어-권력-linguistic-power" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 1: 언어 권력 (Linguistic Power)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#개념-2-언어-다양성-linguistic-diversity" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">개념 2: 언어 다양성 (Linguistic Diversity)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#두-개념의-관계-언어-권력--언어-다양성" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">두 개념의 관계: 언어 권력 × 언어 다양성</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1--문제-상황-속으로--데이터와-마주하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 🎬 문제 상황 속으로 — 데이터와 마주하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2--나의-첫-반응-기록하기--순간-포착-활동" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 💭 나의 첫 반응 기록하기 — ‘순간 포착’ 활동</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3--당연함에-물음표-던지기--비판적-질문-만들기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: 🔍 ‘당연함’에 물음표 던지기 — 비판적 질문 만들기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4--나의-초기-언어관-기록지-작성하기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 📝 ‘나의 초기 언어관 기록지’ 작성하기</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-5-️-14차시-전체-로드맵-미리보기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 5: 🗺️ 14차시 전체 로드맵 미리보기</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#️-주의할-점" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">⚠️ 주의할 점</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#1--방언은-열등하다도-아니고-표준어가-나쁘다도-아닙니다" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">1. ❌ “방언은 열등하다”도 아니고, “표준어가 나쁘다”도 아닙니다</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h2"><h2 id="part-1-질문의-시작--언어-권력-해부하기">Part 1: 질문의 시작 — 언어 권력 해부하기</h2><a class="sl-anchor-link" href="#part-1-질문의-시작--언어-권력-해부하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Part 1: 질문의 시작 — 언어 권력 해부하기”</span></a></div>
+<hr>
+<blockquote>
+<p><em>“여러분, 뮤지컬 무대 위에서 ‘경상도 사투리’나 ‘제주 방언’을 들어본 적 있나요?”</em></p>
+<p>아마 대부분 고개를 갸웃할 거예요. 한국 창작 뮤지컬의 <strong>99% 이상</strong>이 표준어로 공연된다는 사실, 알고 계셨나요? 오늘 우리는 이 ‘당연하게 느껴지는 것’에 물음표를 던지는 것에서 시작합니다. 왜 무대 위의 목소리는 하나의 말투로만 울려 퍼지는 걸까요? 그리고 그것이 왜 중요한 문제일까요?</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<p>이번 차시를 마치면 여러분은 다음을 할 수 있게 됩니다:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 핵심 질문 ‘왜 뮤지컬은 표준어로만 공연될까?‘에 대해 <strong>자신의 초기 언어관을 인식하고 표현</strong>할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 방언 소멸 통계(국립국어원)와 뮤지컬 공연 언어 데이터를 읽고 <strong>핵심 정보를 추출</strong>할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 14차시 수업 전체 로드맵과 최종 산출물(AI 융합 멀티미디어 포트폴리오)의 <strong>방향을 이해</strong>할 수 있다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<p>이번 차시에서는 딱 <strong>두 가지 핵심 개념</strong>에 집중합니다. 이 두 개념이 앞으로 14차시 전체를 관통하는 렌즈가 될 거예요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="개념-1-언어-권력-linguistic-power">개념 1: 언어 권력 (Linguistic Power)</h3><a class="sl-anchor-link" href="#개념-1-언어-권력-linguistic-power"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “개념 1: 언어 권력 (Linguistic Power)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-비유로-시작해-볼까요">🌊 비유로 시작해 볼까요?</h4><a class="sl-anchor-link" href="#-비유로-시작해-볼까요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🌊 비유로 시작해 볼까요?”</span></a></div>
+<p>“언어 권력은 마치 <strong>보이지 않는 물의 흐름</strong>과 같아요.”</p>
+<p>수영장에서 물이 한쪽으로 흐르고 있다고 상상해 보세요. 물의 흐름을 타고 수영하는 사람은 편안하고 빠르게 나아갑니다. 그런데 그 흐름을 거슬러 수영하는 사람은? 훨씬 더 많은 힘을 써야 하고, 때로는 “왜 저렇게 이상하게 수영해?”라는 시선을 받기도 하죠.</p>
+<p>언어도 마찬가지입니다. 어떤 언어(또는 말투)가 사회에서 ‘정상’이나 ‘세련됨’의 기준이 되면, 그 언어를 사용하는 사람은 물 흐름을 타는 것처럼 자연스럽게 기회를 얻습니다. 반면 다른 말투를 쓰는 사람은 물을 거슬러야 하는 처지가 되죠. 이것이 바로 <strong>언어 권력</strong>입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>언어 권력(Linguistic Power)</strong>이란, 특정 언어 또는 언어 변이형(방언, 억양 등)이 사회적으로 더 높은 지위를 부여받고, 그 언어를 사용하는 사람이 교육·취업·문화 등의 영역에서 유리한 위치를 차지하게 되는 <strong>사회적 힘의 구조</strong>를 말합니다.</p>
+</blockquote>
+<p>쉽게 말하면, “어떤 말이 ‘맞는 말’이고, 어떤 말이 ‘틀린 말’인지를 <strong>누가, 왜</strong> 정하는가?”에 대한 이야기입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-예시로-확인해-봅시다">💡 예시로 확인해 봅시다</h4><a class="sl-anchor-link" href="#-예시로-확인해-봅시다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “💡 예시로 확인해 봅시다”</span></a></div>
+<p>언어 권력이 작동하는 구체적인 장면들을 살펴볼까요?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>상황</th><th>언어 권력이 작동하는 방식</th><th>결과</th></tr></thead><tbody><tr><td>뉴스 앵커의 말투</td><td>뉴스 앵커는 반드시 표준어를 사용해야 하며, 사투리를 쓰면 ‘전문성이 떨어진다’고 평가받음</td><td>표준어 = 공적 영역의 유일한 정당한 언어라는 인식 강화</td></tr><tr><td>취업 면접</td><td>”면접에서 사투리를 쓰면 감점”이라는 암묵적 규칙</td><td>방언 사용자가 자신의 말투를 ‘교정’해야 한다는 압박</td></tr><tr><td>드라마·뮤지컬</td><td>주인공은 표준어, 코믹 캐릭터나 시골 배경 인물만 방언 사용</td><td>방언 = ‘웃음 코드’라는 고정관념 형성</td></tr><tr><td>학교 교육</td><td>”올바른 국어 사용”이 표준어 사용과 동일시됨</td><td>방언을 사용하는 학생이 언어적 열등감을 느낄 수 있음</td></tr></tbody></table>
+<p>여러분도 이런 경험이 있지 않나요? 사투리를 쓰면 친구들이 웃거나, TV에서 방언이 나오면 ‘귀엽다’ ‘웃기다’라는 반응이 나오는 것. 이것이 바로 언어 권력이 우리의 일상에 스며들어 있는 모습입니다.</p>
+<blockquote>
+<p>🔑 <strong>핵심 포인트</strong>: 언어 권력은 특정 말을 ‘맞다/틀리다’로 나누는 것이 아닙니다. <strong>누가, 어떤 기준으로, 왜</strong> 그렇게 나누었는지를 질문하는 것이 핵심입니다.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="개념-2-언어-다양성-linguistic-diversity">개념 2: 언어 다양성 (Linguistic Diversity)</h3><a class="sl-anchor-link" href="#개념-2-언어-다양성-linguistic-diversity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “개념 2: 언어 다양성 (Linguistic Diversity)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="-비유로-시작해-볼까요-1">🌈 비유로 시작해 볼까요?</h4><a class="sl-anchor-link" href="#-비유로-시작해-볼까요-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🌈 비유로 시작해 볼까요?”</span></a></div>
+<p>“언어 다양성은 마치 <strong>생태계의 생물 다양성</strong>과 같아요.”</p>
+<p>열대우림에는 수만 종의 생물이 살고 있습니다. 어떤 사람은 “그 많은 벌레와 식물이 다 필요한가? 유용한 몇 종만 남기면 되지 않나?”라고 생각할 수 있어요. 하지만 생태학자들은 하나의 종이 사라지면 <strong>먹이사슬 전체가 흔들린다</strong>는 것을 알고 있죠.</p>
+<p>언어도 마찬가지입니다. 하나의 방언이 사라지면, 그 방언에만 담겨 있던 독특한 표현, 세상을 바라보는 고유한 시각, 수백 년간 축적된 문화적 기억이 함께 사라집니다. “표준어 하나만 있으면 충분하지 않나?”라는 생각은, “벼 한 종만 심으면 되지 않나?”라는 생각만큼이나 위험할 수 있어요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-정확한-정의-1">📖 정확한 정의</h4><a class="sl-anchor-link" href="#-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📖 정확한 정의”</span></a></div>
+<blockquote>
+<p><strong>언어 다양성(Linguistic Diversity)</strong>이란, 한 사회 또는 전 세계에 다양한 언어·방언·억양·화법이 공존하는 현상을 말합니다. 이는 단순히 ‘여러 언어가 있다’는 사실을 넘어, 각 언어 변이형이 고유한 <strong>문화적 가치와 세계관</strong>을 담고 있다는 인식을 포함합니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="-예시로-확인해-봅시다-1">💡 예시로 확인해 봅시다</h4><a class="sl-anchor-link" href="#-예시로-확인해-봅시다-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “💡 예시로 확인해 봅시다”</span></a></div>
+<p>언어 다양성이 왜 소중한지, 구체적인 사례로 살펴볼게요.</p>
+<p><strong>사례 1: 제주 방언 — 사라져가는 언어, 사라져가는 세계</strong></p>
+<p>제주 방언에는 표준어로 번역하기 어려운 독특한 단어들이 많습니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>제주 방언</th><th>의미</th><th>표준어로 대체 가능한가?</th></tr></thead><tbody><tr><td>곤밥</td><td>쌀밥 (보리밥과 구분하여 귀한 밥이라는 뉘앙스 포함)</td><td>‘쌀밥’이라는 단어로는 ‘귀하다’는 감정까지 전달하기 어려움</td></tr><tr><td>놀멍 쉬멍 먹으멍</td><td>놀면서 쉬면서 먹으면서 (여유로운 삶의 태도가 문법 구조에 녹아 있음)</td><td>표준어 ‘~하면서’와 구조는 비슷하나, 제주 특유의 느긋한 리듬감은 전달 불가</td></tr><tr><td>하르방</td><td>할아버지 (돌하르방에서 보듯, 제주의 문화적 상징과 연결된 호칭)</td><td>‘할아버지’라는 단어에는 돌하르방의 문화적 맥락이 없음</td></tr></tbody></table>
+<p>이 단어들이 사라진다면? 그건 단어 몇 개가 사라지는 게 아니라, <strong>제주 사람들이 세상을 바라보던 방식</strong> 자체가 사라지는 거예요.</p>
+<p><strong>사례 2: 세계 영어 — 하나의 영어가 아니라 여러 영어들</strong></p>
+<p>여러분은 ‘영어’라고 하면 어떤 발음이 떠오르나요? 아마 미국식이나 영국식 영어를 떠올릴 거예요. 그런데 놀라운 사실이 있습니다.</p>
+<blockquote>
+<p>📊 <strong>데이터로 보기</strong>: 전 세계 영어 화자 약 15억 명 중, 영어를 모국어로 쓰는 사람은 약 3.8억 명입니다. 나머지 약 <strong>11억 명은 영어를 제2언어 또는 외국어로 사용</strong>합니다. 즉, 모국어 화자보다 비모국어 화자가 <strong>3배 이상</strong> 많습니다.
+— David Crystal, <em>English as a Global Language</em> (Cambridge University Press)</p>
+</blockquote>
+<p>인도 영어, 싱가포르 영어, 나이지리아 영어, 필리핀 영어… 이 모든 ‘영어들’은 각각의 문화적 맥락과 역사를 담고 있습니다. 그런데 우리는 왜 유독 미국/영국 영어만 ‘제대로 된 영어’라고 생각하게 되었을까요? 여기에도 <strong>언어 권력</strong>이 작동하고 있는 겁니다.</p>
+<p><img src="/images/chapter01_img1.png" alt="카흐루(Kachru)의 세계 영어 삼동심원 모델을 보여주는 다이어그램 — Inner Circle(영국·미국·호주 등 영어 모국어 국가), Outer Circle(인도·싱가포르·나이지리아 등 영어를 공용어로 사용하는 국가), Expanding Circle(한국·일본·중국 등 영어를 외국어로 학습하는 국가)이 동심원 형태로 표현됨"></p>
+<blockquote>
+<p>🔑 <strong>핵심 포인트</strong>: 언어 다양성은 보존해야 할 ‘문화 유산’인 동시에, 우리가 지금 이 순간에도 살아가고 있는 ‘현실’입니다. 방언을 쓰는 할머니의 이야기, K-팝 아이돌의 영어 발음, 유학생 친구의 한국어 억양 — 이 모든 것이 언어 다양성의 일부예요.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="두-개념의-관계-언어-권력--언어-다양성">두 개념의 관계: 언어 권력 × 언어 다양성</h3><a class="sl-anchor-link" href="#두-개념의-관계-언어-권력--언어-다양성"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “두 개념의 관계: 언어 권력 × 언어 다양성”</span></a></div>
+<p>이 두 개념은 서로 <strong>팽팽한 긴장 관계</strong>에 있습니다.</p>
+<pre class="mermaid">graph LR
+    A["🏛️ 언어 권력&#x3C;br/>특정 언어를 '표준'으로&#x3C;br/>다른 언어를 '비표준'으로"] -->|억압| B["🌈 언어 다양성&#x3C;br/>다양한 방언·억양·화법이&#x3C;br/>공존하는 상태"]
+    B -->|도전| A
+    A -->|결과| C["📉 방언 소멸&#x3C;br/>20년간 40% 감소"]
+    B -->|가치| D["🎭 문화적 풍요&#x3C;br/>고유한 세계관·표현·정체성"]
+    
+    style A fill:#F44336,color:#fff,stroke:#D32F2F
+    style B fill:#4CAF50,color:#fff,stroke:#388E3C
+    style C fill:#FF9800,color:#fff,stroke:#F57C00
+    style D fill:#2196F3,color:#fff,stroke:#1976D2
+</pre>
+<p>언어 권력이 강해질수록 언어 다양성은 줄어들고, 언어 다양성의 가치를 인식할수록 언어 권력에 비판적 질문을 던질 수 있게 됩니다. 이 관계를 이해하는 것이 우리 수업의 <strong>출발점</strong>이에요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기--활동">🔨 따라하기 / 활동</h2><a class="sl-anchor-link" href="#-따라하기--활동"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기 / 활동”</span></a></div>
+<p>자, 이제 개념을 배웠으니 직접 <strong>체험</strong>해 볼 시간입니다. 혼자서도 할 수 있는 활동이니, 종이와 펜을 준비해 주세요. (디지털 메모도 괜찮아요!)</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1--문제-상황-속으로--데이터와-마주하기">Step 1: 🎬 문제 상황 속으로 — 데이터와 마주하기</h3><a class="sl-anchor-link" href="#step-1--문제-상황-속으로--데이터와-마주하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 🎬 문제 상황 속으로 — 데이터와 마주하기”</span></a></div>
+<p>먼저, 아래의 데이터를 천천히 읽어보세요. 이 데이터들이 여러분에게 어떤 느낌을 주는지, 어떤 생각이 드는지에 주목하면서요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="-데이터-카드-a-한국-뮤지컬-공연-언어-현황">📊 데이터 카드 A: 한국 뮤지컬 공연 언어 현황</h4><a class="sl-anchor-link" href="#-데이터-카드-a-한국-뮤지컬-공연-언어-현황"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📊 데이터 카드 A: 한국 뮤지컬 공연 언어 현황”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>수치</th></tr></thead><tbody><tr><td>한국 창작 뮤지컬 중 표준어 공연 비율</td><td><strong>99% 이상</strong></td></tr><tr><td>방언이 주요 언어로 사용된 창작 뮤지컬</td><td><strong>거의 없음</strong></td></tr><tr><td>방언이 등장하는 경우</td><td>코믹 장면, 특정 캐릭터의 ‘특징’ 표현 등 제한적</td></tr></tbody></table>
+<p><em>출처: 예술경영지원센터 「2023 공연예술실태조사」 기반 분석</em></p>
+<p>생각해 볼 것: 드라마나 영화에서는 사투리가 종종 등장하는데, 왜 뮤지컬에서는 거의 표준어만 사용될까요?</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="-데이터-카드-b-한국-방언-사용-인구-변화">📊 데이터 카드 B: 한국 방언 사용 인구 변화</h4><a class="sl-anchor-link" href="#-데이터-카드-b-한국-방언-사용-인구-변화"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📊 데이터 카드 B: 한국 방언 사용 인구 변화”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>수치</th></tr></thead><tbody><tr><td>지역 방언 사용 인구 감소율 (최근 20년)</td><td><strong>약 40% 감소</strong></td></tr><tr><td>제주 방언의 UNESCO 분류</td><td><strong>소멸 위기 언어 (critically endangered)</strong></td></tr><tr><td>젊은 세대(10-20대)의 방언 사용 능력</td><td>이해는 가능하나 <strong>적극적 사용은 감소</strong></td></tr></tbody></table>
+<p><em>출처: 국립국어원 「지역어 조사 보고서」(2023), 문화체육관광부 「언어문화 실태조사」(2022)</em></p>
+<p>생각해 볼 것: 20년 만에 방언 사용 인구가 40%나 줄었다면, 20년 후에는 어떻게 될까요?</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="-데이터-카드-c-세계-영어-화자-분포">📊 데이터 카드 C: 세계 영어 화자 분포</h4><a class="sl-anchor-link" href="#-데이터-카드-c-세계-영어-화자-분포"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📊 데이터 카드 C: 세계 영어 화자 분포”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>수치</th></tr></thead><tbody><tr><td>전 세계 영어 화자 수 (추정)</td><td><strong>약 15억 명</strong></td></tr><tr><td>영어 모국어 화자</td><td><strong>약 3.8억 명</strong> (전체의 약 25%)</td></tr><tr><td>영어 제2언어/외국어 화자</td><td><strong>약 11억 명</strong> (전체의 약 75%)</td></tr><tr><td>모국어 화자 대비 비모국어 화자 비율</td><td><strong>약 1 : 3</strong></td></tr></tbody></table>
+<p><em>출처: David Crystal, English as a Global Language (Cambridge University Press)</em></p>
+<p>생각해 볼 것: 영어를 ‘모국어’로 쓰는 사람보다 ‘배워서 쓰는 사람’이 3배나 많은데, 왜 우리는 미국/영국식 발음만 ‘올바른 영어’라고 배울까요?</p>
+<hr>
+<p>이 세 개의 데이터 카드를 읽으면서 어떤 느낌이 들었나요? <strong>놀랐나요? 당연하다고 느꼈나요? 뭔가 불편했나요?</strong> 그 느낌 자체가 중요합니다. 잠시 멈추고, 자신의 반응을 관찰해 보세요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2--나의-첫-반응-기록하기--순간-포착-활동">Step 2: 💭 나의 첫 반응 기록하기 — ‘순간 포착’ 활동</h3><a class="sl-anchor-link" href="#step-2--나의-첫-반응-기록하기--순간-포착-활동"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 💭 나의 첫 반응 기록하기 — ‘순간 포착’ 활동”</span></a></div>
+<p>이제 데이터를 보고 떠오른 생각을 <strong>즉시</strong> 기록합니다. 잘 쓰려고 하지 마세요. 머릿속에 떠오르는 대로, 솔직하게 적는 것이 핵심입니다.</p>
+<p>아래 질문에 답해 보세요. 종이에 적어도 좋고, 스마트폰 메모장에 적어도 좋아요.</p>
+<hr>
+<p><strong>💬 질문 1</strong>: “뮤지컬이 표준어로만 공연된다”는 사실을 듣고, 가장 먼저 든 생각은?</p>
+<p><em>(예시 반응들 — 여러분의 답은 이것과 달라도 전혀 괜찮아요!)</em></p>
+<blockquote>
+<p>“당연한 거 아니야? 관객이 다 알아들어야 하니까.”</p>
+<p>“생각해 보니 왜 그런지 한 번도 궁금해하지 않았네.”</p>
+<p>“사투리로 뮤지컬하면 웃기지 않을까?”</p>
+<p>“외국에는 방언 뮤지컬이 있다는 거 신기하다.”</p>
+</blockquote>
+<hr>
+<p><strong>💬 질문 2</strong>: “표준어”와 “사투리”라는 단어를 들으면 각각 어떤 이미지가 떠오르나요?</p>
+<p>아래 표를 채워 보세요. (빈칸을 자유롭게 채우면 됩니다)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>표준어를 들으면 떠오르는 것</th><th>사투리를 들으면 떠오르는 것</th></tr></thead><tbody><tr><td>떠오르는 장소</td><td>(예: 서울, 뉴스 스튜디오)</td><td>(예: 시골, 시장)</td></tr><tr><td>떠오르는 인물</td><td>(예: 아나운서, 선생님)</td><td>(예: 할머니, 개그맨)</td></tr><tr><td>떠오르는 감정/분위기</td><td>(예: 공식적인, 깔끔한)</td><td>(예: 따뜻한, 우스운)</td></tr><tr><td>떠오르는 상황</td><td>(예: 발표, 면접)</td><td>(예: 명절, 시골 방문)</td></tr></tbody></table>
+<hr>
+<p><strong>💬 질문 3</strong>: 위의 표를 채운 후, 스스로에게 물어보세요.</p>
+<blockquote>
+<p>“나는 왜 표준어에는 ‘공식적’, ‘깔끔한’이라는 이미지를, 사투리에는 ‘따뜻한’, ‘우스운’이라는 이미지를 연결했을까?”</p>
+</blockquote>
+<p>이 이미지들은 <strong>누가 만들어 준 걸까요?</strong> 원래부터 그런 걸까요, 아니면 TV, 학교, 미디어를 통해 학습된 걸까요?</p>
+<blockquote>
+<p>💡 <strong>잠깐!</strong> 여기서 ‘틀린 답’은 없어요. “사투리가 촌스럽다”고 느꼈다면, 그것도 솔직한 반응이고 중요한 데이터예요. 우리는 그 느낌이 어디서 왔는지를 탐구하는 거지, 그 느낌 자체를 비난하는 게 아닙니다. 😊</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3--당연함에-물음표-던지기--비판적-질문-만들기">Step 3: 🔍 ‘당연함’에 물음표 던지기 — 비판적 질문 만들기</h3><a class="sl-anchor-link" href="#step-3--당연함에-물음표-던지기--비판적-질문-만들기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: 🔍 ‘당연함’에 물음표 던지기 — 비판적 질문 만들기”</span></a></div>
+<p>이번 단계에서는 여러분이 <strong>직접</strong> 질문을 만들어 봅니다. 좋은 탐구는 좋은 질문에서 시작되니까요.</p>
+<p>아래에 몇 가지 ‘당연하게 여겨지는 것들’을 나열했어요. 각각에 대해 <strong>“정말 그런가?”</strong> 또는 <strong>“왜 그런가?”</strong>라는 질문을 만들어 보세요.</p>
+<hr>
+<p><strong>당연한 것 ①</strong>: “뮤지컬은 관객이 다 이해해야 하니까 표준어로 해야 한다.”</p>
+<p>→ 나의 질문: _______________</p>
+<p><em>(힌트: 스코틀랜드에서는 스코틀랜드 방언으로 뮤지컬을 하는데, 관객이 이해하지 못할까요? 왜 한국에서는 같은 일이 불가능하다고 생각할까요?)</em></p>
+<hr>
+<p><strong>당연한 것 ②</strong>: “표준어가 사투리보다 더 정확하고 세련된 언어다.”</p>
+<p>→ 나의 질문: _______________</p>
+<p><em>(힌트: ‘정확하다’, ‘세련되다’는 누가 정한 기준일까요? 언어학적으로 방언이 표준어보다 문법이 불완전하다는 증거가 있을까요?)</em></p>
+<hr>
+<p><strong>당연한 것 ③</strong>: “영어를 잘한다 = 미국/영국 사람처럼 발음한다.”</p>
+<p>→ 나의 질문: _______________</p>
+<p><em>(힌트: 영어를 모국어로 쓰는 사람보다 제2언어로 쓰는 사람이 3배 많다면, ‘잘하는 영어’의 기준은 누구의 기준일까요?)</em></p>
+<hr>
+<p>질문을 만드는 것이 어렵게 느껴질 수 있어요. 그래도 괜찮습니다. <strong>질문의 완성도보다 질문하려는 시도 자체가 중요해요.</strong> 이 질문들은 앞으로 14차시에 걸쳐 함께 탐구해 나갈 거니까요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4--나의-초기-언어관-기록지-작성하기">Step 4: 📝 ‘나의 초기 언어관 기록지’ 작성하기</h3><a class="sl-anchor-link" href="#step-4--나의-초기-언어관-기록지-작성하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 4: 📝 ‘나의 초기 언어관 기록지’ 작성하기”</span></a></div>
+<p>이제 가장 중요한 단계입니다. 아래 기록지를 작성해 주세요. 이 기록지는 <strong>14차시 수업이 끝난 후에 다시 꺼내서 비교</strong>할 거예요. 지금의 나와 나중의 나, 얼마나 달라졌는지 확인하는 귀한 자료가 됩니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="-나의-초기-언어관-기록지">📋 나의 초기 언어관 기록지</h4><a class="sl-anchor-link" href="#-나의-초기-언어관-기록지"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📋 나의 초기 언어관 기록지”</span></a></div>
+<p><strong>작성일</strong>: _____________     <strong>이름</strong>: _____________</p>
+<hr>
+<p><strong>1. 나에게 ‘좋은 말’이란?</strong> (자유롭게 서술)</p>
+<blockquote>
+<hr>
+<hr>
+</blockquote>
+<hr>
+<p><strong>2. 아래 문장에 대한 나의 동의 정도를 표시해 주세요.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>문장</th><th>매우 동의</th><th>동의</th><th>보통</th><th>비동의</th><th>매우 비동의</th></tr></thead><tbody><tr><td>”표준어는 사투리보다 더 올바른 언어다”</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>“사투리는 문화유산으로 보존할 가치가 있다”</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>“뮤지컬은 표준어로 공연하는 것이 당연하다”</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>“영어를 잘한다 = 원어민처럼 발음한다”</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>“모든 언어/방언은 동등한 가치를 가진다”</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td></tr></tbody></table>
+<hr>
+<p><strong>3. ‘뮤지컬은 왜 표준어로만 공연될까?‘에 대한 나의 현재 답변</strong> (3줄 이내)</p>
+<blockquote>
+<hr>
+<hr>
+<hr>
+</blockquote>
+<hr>
+<p><strong>4. 이 수업을 통해 내가 탐구하고 싶은 질문 1가지</strong></p>
+<blockquote>
+<hr>
+</blockquote>
+<hr>
+<blockquote>
+<p>📌 <strong>이 기록지를 잘 보관하세요!</strong> 14차시 마지막 수업에서 이 기록지를 다시 꺼내, 자신의 언어관이 어떻게 변화했는지 비교하는 <strong>‘나의 언어관 변화 성찰 에세이’</strong>를 쓰게 됩니다. 지금의 솔직한 생각이 가장 값진 데이터예요.</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-5-️-14차시-전체-로드맵-미리보기">Step 5: 🗺️ 14차시 전체 로드맵 미리보기</h3><a class="sl-anchor-link" href="#step-5-️-14차시-전체-로드맵-미리보기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 5: 🗺️ 14차시 전체 로드맵 미리보기”</span></a></div>
+<p>여러분이 작성한 질문과 기록지, 그리고 오늘 만난 데이터들은 앞으로의 여정에서 계속 활용됩니다. 이 수업이 어디로 향하는지, 큰 그림을 먼저 그려 볼게요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="전체-여정-세상의-모든-목소리를-만나는-14차시">전체 여정: “세상의 모든 목소리”를 만나는 14차시</h4><a class="sl-anchor-link" href="#전체-여정-세상의-모든-목소리를-만나는-14차시"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “전체 여정: “세상의 모든 목소리”를 만나는 14차시”</span></a></div>
+<pre class="mermaid">graph TD
+    subgraph Phase1["🔍 Phase 1: 탐구 (1~4차시)"]
+        A["1~2차시&#x3C;br/>언어 권력 해부하기&#x3C;br/>&#x3C;small>핵심 질문 만나기&#x3C;br/>방언·세계 영어 데이터 분석&#x3C;/small>"]
+        B["3~4차시&#x3C;br/>세계 영어 억양 비교&#x3C;br/>&#x3C;small>World Englishes 탐구&#x3C;br/>포용적 언어관 형성&#x3C;/small>"]
+    end
+    
+    subgraph Phase2["🎵 Phase 2: 분석·창작 (5~10차시)"]
+        C["5~7차시&#x3C;br/>프로소디 분석·개사&#x3C;br/>&#x3C;small>방언의 리듬과 음악&#x3C;br/>사투리 개사 실습&#x3C;/small>"]
+        D["8~10차시&#x3C;br/>AI 음원·영상 제작&#x3C;br/>&#x3C;small>Suno AI로 커버곡 제작&#x3C;br/>영상 편집&#x3C;/small>"]
+    end
+    
+    subgraph Phase3["📢 Phase 3: 발신 (11~14차시)"]
+        E["11~12차시&#x3C;br/>포트폴리오 완성&#x3C;br/>&#x3C;small>카드뉴스·영상·음원&#x3C;br/>통합 포트폴리오&#x3C;/small>"]
+        F["13~14차시&#x3C;br/>발표회 + 성찰&#x3C;br/>&#x3C;small>'세상의 모든 목소리 展'&#x3C;br/>언어관 변화 에세이&#x3C;/small>"]
+    end
+    
+    A --> B --> C --> D --> E --> F
+    
+    style Phase1 fill:#E3F2FD,stroke:#1976D2
+    style Phase2 fill:#E8F5E9,stroke:#388E3C
+    style Phase3 fill:#FFF3E0,stroke:#F57C00
+</pre>
+<hr>
+<div class="sl-heading-wrapper level-h4"><h4 id="최종-산출물-ai-융합-멀티미디어-포트폴리오">최종 산출물: AI 융합 멀티미디어 포트폴리오</h4><a class="sl-anchor-link" href="#최종-산출물-ai-융합-멀티미디어-포트폴리오"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “최종 산출물: AI 융합 멀티미디어 포트폴리오”</span></a></div>
+<p>이 수업의 끝에서 여러분은 <strong>모둠별로 하나의 멀티미디어 포트폴리오</strong>를 완성하게 됩니다. 어떤 것이 들어가는지 미리 볼까요?</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <!-- 중앙 포트폴리오 -->
+  <rect x="180" y="140" width="240" height="80" rx="16" fill="#9C27B0" opacity="0.15" stroke="#9C27B0" stroke-width="2"></rect>
+  <text x="300" y="172" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#6A1B9A" font-weight="bold">🎨 AI 융합 멀티미디어</text>
+  <text x="300" y="195" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#6A1B9A" font-weight="bold">포트폴리오</text>
+  <!-- 음원 -->
+  <rect x="30" y="20" width="160" height="70" rx="12" fill="#4CAF50" opacity="0.15" stroke="#4CAF50" stroke-width="2"></rect>
+  <text x="110" y="50" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#2E7D32" font-weight="bold">🎵 방언 커버곡 음원</text>
+  <text x="110" y="70" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#388E3C">Suno AI로 제작</text>
+  <line x1="190" y1="90" x2="250" y2="140" stroke="#666" stroke-width="1.5" stroke-dasharray="4"></line>
+  <!-- 영상 -->
+  <rect x="410" y="20" width="160" height="70" rx="12" fill="#2196F3" opacity="0.15" stroke="#2196F3" stroke-width="2"></rect>
+  <text x="490" y="50" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1565C0" font-weight="bold">🎬 소개 영상</text>
+  <text x="490" y="70" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1976D2">CapCut으로 편집</text>
+  <line x1="410" y1="90" x2="350" y2="140" stroke="#666" stroke-width="1.5" stroke-dasharray="4"></line>
+  <!-- 카드뉴스 -->
+  <rect x="30" y="270" width="160" height="70" rx="12" fill="#FF9800" opacity="0.15" stroke="#FF9800" stroke-width="2"></rect>
+  <text x="110" y="300" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#E65100" font-weight="bold">📰 카드뉴스</text>
+  <text x="110" y="320" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#F57C00">Canva로 디자인</text>
+  <line x1="190" y1="270" x2="250" y2="220" stroke="#666" stroke-width="1.5" stroke-dasharray="4"></line>
+  <!-- 성찰 에세이 -->
+  <rect x="410" y="270" width="160" height="70" rx="12" fill="#F44336" opacity="0.15" stroke="#F44336" stroke-width="2"></rect>
+  <text x="490" y="295" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#C62828" font-weight="bold">✍️ 언어관 변화</text>
+  <text x="490" y="315" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#C62828" font-weight="bold">성찰 에세이</text>
+  <line x1="410" y1="270" x2="350" y2="220" stroke="#666" stroke-width="1.5" stroke-dasharray="4"></line>
+  <!-- 하단 텍스트 -->
+</svg><p><text x="300" y="370" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#666">학교 전시 + SNS 공유 → 사회에 발신!</text>
+</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>산출물 구성 요소</th><th>내용</th><th>활용 도구</th></tr></thead><tbody><tr><td>🎵 방언 커버곡 음원</td><td>뮤지컬 넘버를 사투리로 개사하여 AI로 제작한 음원</td><td>Suno AI, ElevenLabs</td></tr><tr><td>🎬 소개 영상</td><td>음원 제작 과정, 프로소디 분석 결과, 방언의 문화적 가치를 담은 영상</td><td>CapCut</td></tr><tr><td>📰 카드뉴스</td><td>방언 소멸 데이터, 세계 영어 분석 결과, 음원 QR코드를 포함한 정보 콘텐츠</td><td>Canva</td></tr><tr><td>✍️ 성찰 에세이</td><td>’나의 초기 언어관 기록지’와 비교하여 변화를 분석하는 개인 성찰문</td><td>—</td></tr></tbody></table>
+<blockquote>
+<p>🎯 <strong>최종 목표</strong>: 여러분이 만든 포트폴리오는 단순한 ‘수업 과제’가 아니에요. 방언 소멸 위기를 알리고, 언어 다양성의 가치를 세상에 <strong>발신하는 사회적 메시지</strong>가 됩니다. 학교 전시회와 SNS를 통해 실제 사람들과 소통하게 될 거예요!</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="️-주의할-점">⚠️ 주의할 점</h2><a class="sl-anchor-link" href="#️-주의할-점"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “⚠️ 주의할 점”</span></a></div>
+<p>이번 차시에서, 그리고 앞으로의 수업 전체에서 꼭 기억해야 할 두 가지가 있어요.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="1--방언은-열등하다도-아니고-표준어가-나쁘다도-아닙니다">1. ❌ “방언은 열등하다”도 아니고, “표준어가 나쁘다”도 아닙니다</h3><a class="sl-anchor-link" href="#1--방언은-열등하다도-아니고-표준어가-나쁘다도-아닙니다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1. ❌ “방언은 열등하다”도 아니고, “표준어가 나쁘다”도 아닙니다”</span></a></div> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr">  <a href="/rhythm-and-data-v2/chapter02/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

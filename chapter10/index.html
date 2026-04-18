@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="ko" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다 | 리듬과 데이터로 만나는 '언어 다양성'</title><link rel="canonical" href="https://greatsong.github.io/rhythm-and-data-v2/chapter10/"/><link rel="sitemap" href="/rhythm-and-data-v2/sitemap-index.xml"/><script type="module" src="/rhythm-and-data-v2/mermaid-init.js"></script><script type="module" src="/rhythm-and-data-v2/toc-toggle.js"></script><link rel="shortcut icon" href="/rhythm-and-data-v2/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v5.18.1"/><meta name="generator" content="Starlight v0.34.8"/><meta property="og:title" content="음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다"/><meta property="og:type" content="article"/><meta property="og:url" content="https://greatsong.github.io/rhythm-and-data-v2/chapter10/"/><meta property="og:locale" content="ko"/><meta property="og:description"/><meta property="og:site_name" content="리듬과 데이터로 만나는 '언어 다양성'"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/rhythm-and-data-v2/_astro/index.DeaLp4ws.css"><script type="module" src="/rhythm-and-data-v2/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">콘텐츠로 이동</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-kmkmnagf"> <div class="title-wrapper sl-flex astro-kmkmnagf"> <a href="/rhythm-and-data-v2/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> 리듬과 데이터로 만나는 &#39;언어 다양성&#39; </span> </a>  </div> <div class="sl-flex print:hidden astro-kmkmnagf"> <site-search class="astro-kmkmnagf astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;검색&#34;}"> <button data-open-modal disabled aria-label="검색" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">검색</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="검색" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> 취소 </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/rhythm-and-data-v2/_astro/Search.astro_astro_type_script_index_0_lang.C4Z2bqhi.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-kmkmnagf"> <div class="sl-flex social-icons astro-kmkmnagf">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="메인"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="메뉴" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0d2xxvx" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 1. 질문의 시작 — 언어 권력 해부하기</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter01/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">뮤지컬은 왜 표준어만 말할까? — 핵심 질문과 문제 상황 만나기</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter02/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">표준어 중심주의 해부 — 방언은 왜 &#39;촌스러운 말&#39;이 되었을까?</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 2. 세계의 목소리 — 세계 영어(World Englishes) 탐구</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter03/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">누구의 영어가 &#39;진짜&#39; 영어인가? — 세계 영어 억양 탐험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter04/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">나의 언어관을 말하다 — 영어로 의견 표현하기</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 3. 리듬을 발견하다 — 프로소디 분석과 사투리 개사</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter05/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">말에도 멜로디가 있다 — 프로소디 개념과 음성 분석 도구 체험</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter06/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ① — 개사 대상곡 선정과 방언 어휘 탐구</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter07/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">방언으로 노래하기 ② — 개사 완성과 프로소디 분석 보고서 작성</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 4. AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter08/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 도구 탐험 — Suno AI와 ElevenLabs 프롬프트 실험실</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter09/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter10/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter11/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter12/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">멀티미디어 포트폴리오 완성 — 음원·영상·카드뉴스를 하나로</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <summary class="astro-3ii7xxms"> <div class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part 5. 세상에 발신하다 — 발표회와 성찰</span>  </div> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter13/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">&#39;세상의 모든 목소리 展&#39; — 멀티미디어 포트폴리오 발표회</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/rhythm-and-data-v2/chapter14/" aria-current="false" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">우리의 목소리는 계속된다 — 종합 평가와 미래 발신 계획</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">테마 선택</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select value="auto" autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">어두운 테마</option><option value="light" class="astro-4yphtoen">밝은 테마</option><option value="auto" selected class="astro-4yphtoen">자동</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/rhythm-and-data-v2/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js"></script><script type="module" src="/rhythm-and-data-v2/_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><div class="toggle sl-flex astro-doynk5tl">목차<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></div><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-음원-최종-점검--완성의-세-기둥" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 음원 최종 점검 — “완성의 세 기둥”</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-시청각-복합양식과-청중-인식" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 시청각 복합양식과 청중 인식</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#두-개념의-관계를-한눈에-보기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">두 개념의 관계를 한눈에 보기</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-파트-a-음원-최종-점검-및-확정" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📌 파트 A: 음원 최종 점검 및 확정</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-모둠별-음원-최종-점검표-작성하기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 모둠별 음원 최종 점검표 작성하기 (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-수정이-필요한-부분-빠르게-보완하기-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 수정이 필요한 부분 빠르게 보완하기 (5분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-파트-b-capcut으로-소개-영상-편집" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📌 파트 B: CapCut으로 소개 영상 편집</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-capcut에-음원-삽입하기-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: CapCut에 음원 삽입하기 (5분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4-방언-가사-자막-입력하기-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 방언 가사 자막 입력하기 (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-5-프로소디-시각화-그래프-삽입하기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 5: 프로소디 시각화 그래프 삽입하기 (10분)</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">목차</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">개요</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-이-장에서-배우는-것" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🎯 이 장에서 배우는 것</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-핵심-개념" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">📚 핵심 개념</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-1-음원-최종-점검--완성의-세-기둥" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 1: 음원 최종 점검 — “완성의 세 기둥”</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#핵심-개념-2-시청각-복합양식과-청중-인식" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">핵심 개념 2: 시청각 복합양식과 청중 인식</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#두-개념의-관계를-한눈에-보기" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">두 개념의 관계를 한눈에 보기</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#-따라하기--활동" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">🔨 따라하기 / 활동</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-파트-a-음원-최종-점검-및-확정" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📌 파트 A: 음원 최종 점검 및 확정</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-1-모둠별-음원-최종-점검표-작성하기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 1: 모둠별 음원 최종 점검표 작성하기 (10분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-2-수정이-필요한-부분-빠르게-보완하기-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 2: 수정이 필요한 부분 빠르게 보완하기 (5분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#-파트-b-capcut으로-소개-영상-편집" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">📌 파트 B: CapCut으로 소개 영상 편집</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-3-capcut에-음원-삽입하기-5분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 3: CapCut에 음원 삽입하기 (5분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-4-방언-가사-자막-입력하기-8분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 4: 방언 가사 자막 입력하기 (8분)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#step-5-프로소디-시각화-그래프-삽입하기-10분" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Step 5: 프로소디 시각화 그래프 삽입하기 (10분)</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="ko" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">음원 완성과 영상 편집 — AI 커버곡에 이야기를 입히다</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p><strong>Part 4</strong>: AI로 창작하다 — 방언 커버곡과 멀티미디어 제작</p>
+<hr>
+<blockquote>
+<p><em>“좋은 노래가 완성되었다고 끝이 아닙니다. 그 노래가 누군가의 귓가에 닿으려면, ‘보여주는 방식’이 필요합니다.”</em></p>
+</blockquote>
+<p>지난 시간까지 여러분은 Suno AI와 ElevenLabs를 활용해 방언 커버곡 음원을 만들어 왔습니다. 사투리 가사를 쓰고, 프롬프트를 다듬고, AI가 생성한 결과물을 여러 차례 수정하는 과정을 거쳤죠. 이제 그 음원 위에 <strong>이야기를 입힐</strong> 차례입니다.</p>
+<p>오늘은 두 가지 핵심 작업을 합니다. 먼저, 음원을 최종 점검하고 확정합니다. 그다음, CapCut이라는 영상 편집 도구를 사용해 음원·자막·프로소디 시각화 그래프를 결합한 <strong>1-2분짜리 소개 영상</strong>을 만듭니다. 이 영상은 단순한 뮤직비디오가 아니라, 여러분이 탐구한 <strong>언어 다양성의 가치를 데이터와 함께 설명하는 멀티미디어 콘텐츠</strong>입니다.</p>
+<p>준비되셨나요? 🎧🎞️</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-이-장에서-배우는-것">🎯 이 장에서 배우는 것</h2><a class="sl-anchor-link" href="#-이-장에서-배우는-것"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎯 이 장에서 배우는 것”</span></a></div>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Suno AI/ElevenLabs로 생성한 방언 커버곡 음원을 <strong>음질·방언 반영도·멜로디-가사 조화</strong> 세 가지 기준으로 최종 점검하고 완성할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> CapCut을 활용하여 <strong>음원 삽입 → 방언 가사 자막 → 프로소디 시각화 그래프 삽입 → 인트로 자막</strong> 순서로 소개 영상을 편집할 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 영상이라는 매체의 <strong>시청각 복합양식</strong> 특성을 이해하고, ‘이 영상을 누가 볼 것인가?‘라는 <strong>청중 인식</strong>을 바탕으로 효과적인 정보 전달 방식을 선택할 수 있다.</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-핵심-개념">📚 핵심 개념</h2><a class="sl-anchor-link" href="#-핵심-개념"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📚 핵심 개념”</span></a></div>
+<p>이번 시간에 집중할 핵심 개념은 딱 <strong>두 가지</strong>입니다.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-1-음원-최종-점검--완성의-세-기둥">핵심 개념 1: 음원 최종 점검 — “완성의 세 기둥”</h3><a class="sl-anchor-link" href="#핵심-개념-1-음원-최종-점검--완성의-세-기둥"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 1: 음원 최종 점검 — “완성의 세 기둥””</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작">1) 비유로 시작</h4><a class="sl-anchor-link" href="#1-비유로-시작"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1) 비유로 시작”</span></a></div>
+<p>음원을 최종 점검하는 과정은 마치 <strong>요리사가 음식을 손님에게 내기 전에 하는 마지막 확인</strong>과 같아요. 맛(음질)은 괜찮은지, 레시피대로 재료가 들어갔는지(방언 반영도), 그리고 플레이팅이 조화로운지(멜로디와 가사의 조화)를 하나하나 점검하는 거죠. 아무리 훌륭한 재료를 썼어도, 마지막 확인 없이 내놓으면 아쉬운 결과가 될 수 있습니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의">2) 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2) 정확한 정의”</span></a></div>
+<p><strong>음원 최종 점검</strong>이란, AI로 생성한 음원을 청중에게 공개하기 전에 <strong>세 가지 기준</strong>을 체계적으로 확인하고 수정하는 과정입니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>점검 기준</th><th>무엇을 확인하나요?</th><th>왜 중요한가요?</th></tr></thead><tbody><tr><td><strong>① 음질 (Sound Quality)</strong></td><td>잡음, 끊김, 음량 불균형이 없는가? 전체적으로 듣기에 자연스러운가?</td><td>아무리 좋은 가사와 멜로디여도, 음질이 나쁘면 청중이 집중하기 어렵습니다</td></tr><tr><td><strong>② 방언 반영도 (Dialect Accuracy)</strong></td><td>사투리 어미, 억양 특성, 지역 고유 어휘가 음원에 제대로 반영되었는가?</td><td>이 프로젝트의 핵심 가치는 ‘방언의 문화적 가치’입니다. 방언이 희석되면 메시지가 약해집니다</td></tr><tr><td><strong>③ 멜로디-가사 조화 (Melody-Lyric Harmony)</strong></td><td>방언 가사의 리듬·억양과 멜로디의 흐름이 자연스럽게 어우러지는가?</td><td>프로소디(언어의 음악적 선율)와 멜로디가 충돌하면 부자연스럽게 들립니다</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인">3) 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3) 예시로 확인”</span></a></div>
+<p>지난 시간에 한 모둠이 겪었던 상황을 떠올려 봅시다.</p>
+<blockquote>
+<p><strong>경상도 방언 커버곡 사례</strong></p>
+<p>Suno AI로 생성한 첫 번째 버전에서는 “~다 카이”라는 경상도 어미가 멜로디와 어긋나서, “카-이”의 ‘이’가 음표 하나를 넘어 다음 마디까지 늘어지는 문제가 있었습니다.</p>
+<ul>
+<li><strong>음질</strong> ✅ : 잡음 없음, 음량 안정</li>
+<li><strong>방언 반영도</strong> ⚠️ : 어미는 포함되었으나 억양 패턴이 표준어에 가까움</li>
+<li><strong>멜로디-가사 조화</strong> ❌ : “카이”의 2음절이 3박에 걸쳐 부자연스럽게 늘어남</li>
+</ul>
+<p>→ 프롬프트를 수정하여 “경상도 억양, 높낮이 변화 적고, 2음절 어미는 짧게 처리”를 추가하자, 두 번째 버전에서 자연스러운 결과물이 나왔습니다.</p>
+</blockquote>
+<p>이처럼 세 가지 기준을 <strong>하나씩 분리해서</strong> 점검하면, 어디를 수정해야 할지 명확해집니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="핵심-개념-2-시청각-복합양식과-청중-인식">핵심 개념 2: 시청각 복합양식과 청중 인식</h3><a class="sl-anchor-link" href="#핵심-개념-2-시청각-복합양식과-청중-인식"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “핵심 개념 2: 시청각 복합양식과 청중 인식”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="1-비유로-시작-1">1) 비유로 시작</h4><a class="sl-anchor-link" href="#1-비유로-시작-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “1) 비유로 시작”</span></a></div>
+<p>영상 콘텐츠를 만드는 것은 마치 <strong>오케스트라 지휘</strong>와 같아요. 소리(음원), 문자(자막), 그림(그래프·이미지), 움직임(편집 효과)이라는 여러 악기가 동시에 연주됩니다. 지휘자가 각 악기의 역할을 조율하듯, 영상을 만드는 사람은 <strong>여러 양식(mode)을 조합해서 하나의 메시지를 전달</strong>해야 합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="2-정확한-정의-1">2) 정확한 정의</h4><a class="sl-anchor-link" href="#2-정확한-정의-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “2) 정확한 정의”</span></a></div>
+<p><strong>시청각 복합양식(Audiovisual Multimodality)</strong>이란, 하나의 콘텐츠 안에서 <strong>소리(청각)와 영상(시각)이라는 서로 다른 표현 양식이 결합하여 의미를 만드는 방식</strong>을 말합니다.</p>
+<p>국어 교과에서는 이것을 <strong>“매체 특성을 고려한 효과적 정보 전달”</strong>이라고 표현합니다. 영상은 글로만 전달할 수 없는 정보를 시각과 청각의 조합으로 전달할 수 있는 강력한 매체입니다.</p>
+<p>그리고 이 매체를 효과적으로 사용하려면 반드시 <strong>청중 인식(Audience Awareness)</strong>이 필요합니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>개념</th><th>핵심 질문</th><th>예시</th></tr></thead><tbody><tr><td><strong>시청각 복합양식</strong></td><td>”이 정보를 전달하는 데 가장 효과적인 양식은 무엇인가?”</td><td>방언 억양 차이 → 글로 설명보다 <strong>피치 그래프 + 음원 재생</strong>이 훨씬 직관적</td></tr><tr><td><strong>청중 인식</strong></td><td>”이 영상을 누가, 어떤 맥락에서 보게 될까?”</td><td>같은 반 친구 → 친근한 어조 / SNS 일반 공개 → 배경 설명 충분히</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="3-예시로-확인-1">3) 예시로 확인</h4><a class="sl-anchor-link" href="#3-예시로-확인-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “3) 예시로 확인”</span></a></div>
+<p>같은 방언 커버곡이라도 <strong>영상에서 어떤 양식을 조합하느냐</strong>에 따라 전달 효과가 완전히 달라집니다.</p>
+<blockquote>
+<p><strong>영상 A</strong>: 음원만 틀고, 검은 화면에 곡 제목만 띄움
+→ 음악은 들리지만, 방언 가사를 이해하기 어렵고, 왜 이 곡이 의미 있는지 알 수 없음 😐</p>
+<p><strong>영상 B</strong>: 음원 + 방언 가사 자막 + 표준어 대조 자막 + 인트로에 “왜 우리는 이 곡을 만들었나” 설명
+→ 가사의 의미가 보이고, 프로젝트의 취지가 전달됨 😊</p>
+<p><strong>영상 C</strong>: 영상 B + 표준어/방언 피치 비교 그래프 삽입 + “이 그래프를 보세요, 경상도 사투리는 멜로디 굴곡이 더 적어요”라는 자막
+→ 감성적 공감 + 데이터 근거가 결합된 <strong>설득력 있는 콘텐츠</strong> 🔥</p>
+</blockquote>
+<p>여러분이 오늘 만들 영상은 <strong>영상 C의 방향</strong>입니다. 음악적 감동과 데이터 기반 설명이 함께 담긴 콘텐츠, 이것이 바로 시청각 복합양식의 힘입니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="두-개념의-관계를-한눈에-보기">두 개념의 관계를 한눈에 보기</h3><a class="sl-anchor-link" href="#두-개념의-관계를-한눈에-보기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “두 개념의 관계를 한눈에 보기”</span></a></div>
+<pre class="mermaid">flowchart LR
+    A["🎵 음원 최종 점검&#x3C;br/>(완성의 세 기둥)"] --> B["✅ 확정된 음원"]
+    B --> C["🎬 영상 편집&#x3C;br/>(시청각 복합양식)"]
+    C --> D["📺 소개 영상 완성"]
+    
+    E["👥 청중 인식&#x3C;br/>'누가 이 영상을 볼까?'"] --> C
+    
+    style A fill:#FF9800,color:#fff,stroke:#E65100
+    style B fill:#4CAF50,color:#fff,stroke:#2E7D32
+    style C fill:#2196F3,color:#fff,stroke:#1565C0
+    style D fill:#9C27B0,color:#fff,stroke:#7B1FA2
+    style E fill:#F44336,color:#fff,stroke:#C62828
+</pre>
+<p>음원이 확정되어야 영상 편집이 시작되고, 영상 편집 전체를 관통하는 것은 <strong>“이 영상을 누가 볼 것인가?”</strong>라는 청중 인식입니다. 이 두 개념을 머릿속에 넣고, 이제 실제 작업으로 들어가 봅시다!</p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="-따라하기--활동">🔨 따라하기 / 활동</h2><a class="sl-anchor-link" href="#-따라하기--활동"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🔨 따라하기 / 활동”</span></a></div>
+<p>오늘의 활동은 크게 <strong>두 파트</strong>로 나뉩니다.</p>
+<ul>
+<li><strong>파트 A</strong> (약 15분): 음원 최종 점검 및 확정</li>
+<li><strong>파트 B</strong> (약 30분): CapCut으로 소개 영상 편집</li>
+</ul>
+<p>남은 5분은 마무리 점검과 성찰에 사용합니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="-파트-a-음원-최종-점검-및-확정">📌 파트 A: 음원 최종 점검 및 확정</h3><a class="sl-anchor-link" href="#-파트-a-음원-최종-점검-및-확정"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📌 파트 A: 음원 최종 점검 및 확정”</span></a></div>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-1-모둠별-음원-최종-점검표-작성하기-10분">Step 1: 모둠별 음원 최종 점검표 작성하기 (10분)</h3><a class="sl-anchor-link" href="#step-1-모둠별-음원-최종-점검표-작성하기-10분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 1: 모둠별 음원 최종 점검표 작성하기 (10분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="무엇을-하나요">무엇을 하나요?</h4><a class="sl-anchor-link" href="#무엇을-하나요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “무엇을 하나요?”</span></a></div>
+<p>지금까지 모둠에서 만든 방언 커버곡 음원을 <strong>“완성의 세 기둥”</strong> 기준으로 점검합니다. 아래 점검표를 모둠원 전체가 함께 작성하세요.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-음원-최종-점검표">🎧 음원 최종 점검표</h4><a class="sl-anchor-link" href="#-음원-최종-점검표"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “🎧 음원 최종 점검표”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>점검 항목</th><th>구체적 확인 사항</th><th>상태</th><th>메모 (수정 필요 시 구체적으로)</th></tr></thead><tbody><tr><td><strong>① 음질</strong></td><td>잡음이나 끊김이 있는가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>보컬과 반주의 음량 균형이 적절한가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>전체적으로 듣기에 자연스러운가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td><strong>② 방언 반영도</strong></td><td>목표 방언의 어미(예: -다 카이, -잉, -하맨)가 정확히 포함되었는가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>방언 특유의 억양 패턴이 느껴지는가? (표준어처럼 들리지 않는가?)</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>방언 고유 어휘가 1개 이상 포함되었는가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td><strong>③ 멜로디-가사 조화</strong></td><td>방언 가사의 음절 수가 원곡 멜로디 박자에 맞는가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>억양의 높낮이와 멜로디 진행이 자연스럽게 어우러지는가?</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr><tr><td></td><td>전체적으로 ‘노래’로서 완성도가 있는가? (어색한 부분 없이 흘러가는가?)</td><td>⬜ 양호 / ⬜ 수정 필요</td><td></td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h4"><h4 id="-점검-팁">💡 점검 팁</h4><a class="sl-anchor-link" href="#-점검-팁"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “💡 점검 팁”</span></a></div>
+<p><strong>점검 순서가 중요합니다!</strong> 세 가지를 한꺼번에 듣지 말고, <strong>한 기준에만 집중해서 3번 반복</strong> 청취하세요.</p>
+<ul>
+<li><strong>1차 청취</strong>: 눈을 감고 들으면서 <strong>음질</strong>에만 집중 (잡음? 끊김? 음량?)</li>
+<li><strong>2차 청취</strong>: 가사 텍스트를 눈으로 따라가며 <strong>방언 반영도</strong> 확인 (어미? 어휘? 억양?)</li>
+<li><strong>3차 청취</strong>: 고개를 끄덕이며 리듬을 타면서 <strong>멜로디-가사 조화</strong> 체크 (박자? 흐름?)</li>
+</ul>
+<blockquote>
+<p>🗣️ <strong>송하람 T의 한마디</strong>: “음원 점검에서 가장 흔한 실수는 ‘대충 좋은 것 같아요’로 넘어가는 거예요. 프로 음악가들도 마스터링 단계에서 수십 번 반복 청취합니다. 여러분도 최소 3번은 들어 보세요. 매번 다른 점이 들릴 거예요!”</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-2-수정이-필요한-부분-빠르게-보완하기-5분">Step 2: 수정이 필요한 부분 빠르게 보완하기 (5분)</h3><a class="sl-anchor-link" href="#step-2-수정이-필요한-부분-빠르게-보완하기-5분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 2: 수정이 필요한 부분 빠르게 보완하기 (5분)”</span></a></div>
+<p>점검표에서 <strong>“수정 필요”</strong>로 표시된 항목이 있다면, 이 시간에 빠르게 수정합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="수정-방법-가이드">수정 방법 가이드</h4><a class="sl-anchor-link" href="#수정-방법-가이드"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “수정 방법 가이드”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>문제 유형</th><th>빠른 수정 방법</th></tr></thead><tbody><tr><td><strong>음질 문제</strong> (잡음, 음량 불균형)</td><td>Suno AI에서 같은 프롬프트로 <strong>재생성</strong>(Re-generate)하거나, 음원을 다운로드 후 <strong>CapCut의 오디오 필터</strong>로 잡음 제거</td></tr><tr><td><strong>방언 반영 부족</strong></td><td>프롬프트에 방언 어미·억양 특성을 더 구체적으로 추가하여 <strong>재생성</strong>. 예: “전라도 억양, 부드러운 어미 -잉, -쓰, 느린 템포”</td></tr><tr><td><strong>멜로디-가사 불일치</strong></td><td>가사의 음절 수를 조정하거나, 프롬프트에서 <strong>BPM(빠르기)</strong>을 조절. 음절이 남으면 BPM을 낮추고, 모자라면 높이기</td></tr></tbody></table>
+<blockquote>
+<p>⏰ <strong>시간 관리</strong>: 수정에 5분 이상 걸리면, 현재 가장 완성도가 높은 버전을 <strong>임시 확정</strong>하고 영상 편집으로 넘어가세요. 완벽을 추구하다 영상 편집 시간을 놓치는 것보다, 현재 최선의 버전으로 진행하는 것이 낫습니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="-최종-확정-선언">✅ 최종 확정 선언</h4><a class="sl-anchor-link" href="#-최종-확정-선언"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “✅ 최종 확정 선언”</span></a></div>
+<p>수정을 마쳤다면, 모둠원 전체가 음원을 한 번 더 들은 뒤 <strong>“이 음원으로 확정합니다”</strong>라고 선언하세요. 이 순간이 중요합니다. 확정되면 더 이상 음원 수정에 시간을 쓰지 않고, 영상 편집에 집중합니다.</p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="-파트-b-capcut으로-소개-영상-편집">📌 파트 B: CapCut으로 소개 영상 편집</h3><a class="sl-anchor-link" href="#-파트-b-capcut으로-소개-영상-편집"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📌 파트 B: CapCut으로 소개 영상 편집”</span></a></div>
+<hr>
+<p>이제 본격적인 영상 편집입니다! CapCut은 스마트폰이나 태블릿에서 무료로 사용할 수 있는 영상 편집 도구예요. 직관적인 인터페이스 덕분에 처음 사용하는 사람도 금방 익숙해질 수 있습니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="-영상-편집-순서-체크리스트">📋 영상 편집 순서 체크리스트</h4><a class="sl-anchor-link" href="#-영상-편집-순서-체크리스트"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “📋 영상 편집 순서 체크리스트”</span></a></div>
+<p>오늘 여러분이 따를 순서는 아래와 같습니다. 이 체크리스트는 한소희 T가 배포한 것이며, <strong>이 순서를 반드시 지켜 주세요.</strong> 순서를 바꾸면 나중에 타임라인이 꼬여서 되돌리기 어려워집니다.</p>
+<pre class="mermaid">flowchart TD
+    S1["Step 3: 음원 삽입&#x3C;br/>🎵 확정된 음원을 타임라인에 배치"] --> S2["Step 4: 방언 가사 자막 입력&#x3C;br/>📝 음원에 맞춰 자막 싱크"]
+    S2 --> S3["Step 5: 피치 그래프 삽입&#x3C;br/>📊 표준어 vs 방언 비교 시각화"]
+    S3 --> S4["Step 6: 인트로 자막 제작&#x3C;br/>🎬 모둠 소개 + 프로젝트 취지"]
+    S4 --> S5["Step 7: 최종 점검 및 내보내기&#x3C;br/>✅ 청중 관점에서 리뷰"]
+    
+    style S1 fill:#FF9800,color:#fff
+    style S2 fill:#4CAF50,color:#fff
+    style S3 fill:#2196F3,color:#fff
+    style S4 fill:#9C27B0,color:#fff
+    style S5 fill:#F44336,color:#fff
+</pre>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-3-capcut에-음원-삽입하기-5분">Step 3: CapCut에 음원 삽입하기 (5분)</h3><a class="sl-anchor-link" href="#step-3-capcut에-음원-삽입하기-5분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 3: CapCut에 음원 삽입하기 (5분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="왜-음원이-먼저인가요">왜 음원이 먼저인가요?</h4><a class="sl-anchor-link" href="#왜-음원이-먼저인가요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “왜 음원이 먼저인가요?”</span></a></div>
+<p>영상 편집에서 음원은 <strong>건물의 기초</strong>와 같습니다. 자막의 타이밍, 그래프가 등장하는 시점, 인트로의 길이 — 이 모든 것이 음원의 길이와 구조에 맞춰 결정됩니다. 그래서 반드시 음원을 먼저 배치해야 합니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="따라하기">따라하기</h4><a class="sl-anchor-link" href="#따라하기"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “따라하기”</span></a></div>
+<p><strong>1단계</strong>: CapCut 앱을 열고 <strong>“새 프로젝트”</strong>를 탭합니다.</p>
+<p><strong>2단계</strong>: 프로젝트가 열리면, 하단의 <strong>“오디오”</strong> 메뉴를 탭합니다.</p>
+<p><strong>3단계</strong>: <strong>“파일에서 추가”</strong>를 선택하고, 확정된 방언 커버곡 음원 파일(MP3 또는 WAV)을 불러옵니다.</p>
+<blockquote>
+<p>💡 <strong>Suno AI에서 음원을 다운로드하지 않았다면?</strong>
+Suno AI 웹사이트에서 생성한 곡 옆의 <strong>다운로드(⬇️) 버튼</strong>을 눌러 MP3 파일로 저장하세요. 파일을 기기에 저장한 후 CapCut에서 불러올 수 있습니다.</p>
+</blockquote>
+<p><strong>4단계</strong>: 음원이 타임라인(화면 하단의 가로 막대)에 나타나면, <strong>음원의 시작과 끝을 확인</strong>합니다. 영상 전체 길이가 <strong>1분~2분</strong> 사이가 되도록 합니다.</p>
+<p><strong>5단계</strong>: 음원 위에 <strong>배경 영상이나 이미지</strong>를 배치합니다. 아직 특별한 영상 소스가 없다면, CapCut의 <strong>기본 배경(단색 또는 그라데이션)</strong>을 사용하세요. 나중에 자막과 그래프가 올라갈 ‘캔버스’라고 생각하면 됩니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>설정 항목</th><th>권장값</th><th>이유</th></tr></thead><tbody><tr><td>프로젝트 해상도</td><td>1080 × 1920 (세로) 또는 1920 × 1080 (가로)</td><td>세로: 스마트폰/릴스 최적화 / 가로: 발표·유튜브 최적화</td></tr><tr><td>영상 길이</td><td>1분 ~ 2분</td><td>청중의 집중력을 유지하면서 충분한 정보를 전달할 수 있는 길이</td></tr><tr><td>음원 음량</td><td>80-90%</td><td>자막 읽기와 음원 감상이 동시에 가능한 수준</td></tr></tbody></table>
+<p><img src="/images/chapter10_img1.png" alt="CapCut 앱의 타임라인 화면 예시. 하단에 오디오 트랙(파란색 파형)이 배치되어 있고, 상단에 배경 클립이 놓인 모습. 각 요소에 &#x27;음원 트랙&#x27;, &#x27;배경 클립&#x27;, &#x27;재생 헤드&#x27; 라벨이 표시됨"></p>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-4-방언-가사-자막-입력하기-8분">Step 4: 방언 가사 자막 입력하기 (8분)</h3><a class="sl-anchor-link" href="#step-4-방언-가사-자막-입력하기-8분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 4: 방언 가사 자막 입력하기 (8분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="왜-자막이-중요한가요">왜 자막이 중요한가요?</h4><a class="sl-anchor-link" href="#왜-자막이-중요한가요"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “왜 자막이 중요한가요?”</span></a></div>
+<p>여러분의 영상을 보는 사람 중 상당수는 <strong>해당 방언을 잘 모를 수 있습니다.</strong> 경상도 사투리로 부른 노래를 제주도 친구가 듣는다면? 전라도 방언 가사를 서울 출신 선생님이 본다면? 자막 없이는 가사의 의미가 전달되지 않을 수 있어요.</p>
+<p>특히 이 영상의 목적은 <strong>“방언의 아름다움을 알리는 것”</strong>이니까, 자막은 단순한 보조가 아니라 <strong>핵심 소통 수단</strong>입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="따라하기-1">따라하기</h4><a class="sl-anchor-link" href="#따라하기-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “따라하기”</span></a></div>
+<p><strong>1단계</strong>: 타임라인에서 음원의 <strong>첫 가사가 시작되는 지점</strong>으로 재생 헤드를 이동합니다.</p>
+<p><strong>2단계</strong>: 하단 메뉴에서 <strong>“텍스트”</strong> → <strong>“텍스트 추가”</strong>를 탭합니다.</p>
+<p><strong>3단계</strong>: 방언 가사를 입력합니다.</p>
+<blockquote>
+<p>🎤 <strong>자막 구성 팁: 이중 자막 시스템</strong></p>
+<p>가장 효과적인 방법은 <strong>방언 가사(위) + 표준어 대조(아래)</strong>를 동시에 보여주는 것입니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>화면 위치</th><th>내용</th><th>글자 크기</th><th>색상</th></tr></thead><tbody><tr><td>화면 중앙~하단 (위쪽 줄)</td><td><strong>방언 가사</strong> (메인)</td><td>크게 (24pt 이상)</td><td>흰색 또는 노란색</td></tr><tr><td>바로 아래 (아래쪽 줄)</td><td>표준어 대조</td><td>작게 (16-18pt)</td><td>회색 또는 연한 흰색</td></tr></tbody></table>
+<p><strong>예시</strong>:</p>
+<ul>
+<li>위: <strong>“니 와 이래 안 오노”</strong> (경상도)</li>
+<li>아래: (너 왜 이렇게 안 오니)</li>
+</ul>
+</blockquote>
+<p><strong>4단계</strong>: 자막의 <strong>표시 시간</strong>을 음원과 정확히 맞춥니다(싱크 맞추기). CapCut에서 텍스트 클립의 양 끝을 드래그하여 시작·종료 시점을 조절하세요.</p>
+<p><strong>5단계</strong>: 나머지 가사도 같은 방식으로 한 줄씩 추가합니다.</p>
+<blockquote>
+<p>⏰ <strong>시간 절약 팁</strong>: 가사가 많다면, 핵심 구절(후렴구) 부분만 자막을 넣고, 나머지는 인트로에서 “전체 가사는 카드뉴스에서 확인하세요”라고 안내하는 방법도 있습니다.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h4"><h4 id="자막-디자인-권장-사항">자막 디자인 권장 사항</h4><a class="sl-anchor-link" href="#자막-디자인-권장-사항"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “자막 디자인 권장 사항”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>권장</th><th>피하세요</th></tr></thead><tbody><tr><td>글꼴</td><td>깔끔한 고딕 계열 (예: 본고딕, 나눔고딕)</td><td>장식이 많은 필기체 (가독성 저하)</td></tr><tr><td>배경</td><td>반투명 검정 배경(텍스트 박스) 활용</td><td>배경 없이 흰 글자만 (밝은 장면에서 안 보임)</td></tr><tr><td>줄 수</td><td>한 번에 1-2줄</td><td>3줄 이상 (읽기 어려움)</td></tr><tr><td>표시 시간</td><td>한 줄당 2-4초</td><td>1초 미만 (읽을 시간 부족)</td></tr></tbody></table>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="step-5-프로소디-시각화-그래프-삽입하기-10분">Step 5: 프로소디 시각화 그래프 삽입하기 (10분)</h3><a class="sl-anchor-link" href="#step-5-프로소디-시각화-그래프-삽입하기-10분"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “Step 5: 프로소디 시각화 그래프 삽입하기 (10분)”</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="이것이-이-영상의-킬-포인트입니다">이것이 이 영상의 ‘킬 포인트’입니다! 🎯</h4><a class="sl-anchor-link" href="#이것이-이-영상의-킬-포인트입니다"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “이것이 이 영상의 ‘킬 포인트’입니다! 🎯”</span></a></div>
+<p>일반적인 커버곡 영상과 여러분의 영상이 결정적으로 차별화되는 지점이 바로 이겁니다. <strong>표준어와 방언의 피치(음높이) 비교 그래프</strong>를 영상 안에 넣는 것이죠. 이전 차시에서 Praat이나 Audacity로 분석했던 그 그래프, 기억나시죠?</p>
+<p>이 그래프가 왜 중요한지 다시 한번 짚어 볼까요?</p>
+<blockquote>
+<p><strong>“경상도 사투리는 억양이 평탄해요”</strong>라고 말로만 설명하면 추상적입니다.</p>
+<p>하지만 표준어의 <strong>출렁이는 피치 곡선</strong>과 경상도 방언의 <strong>비교적 평탄한 피치 곡선</strong>을 나란히 보여주면?</p>
+<p>→ 청중은 <strong>“아, 진짜 다르구나!”</strong>를 눈으로 직접 확인합니다. 👀</p>
+</blockquote>
+<p>이것이 바로 <strong>데이터로 언어 다양성을 설명하는</strong> 방식이며, 시청각 복합양식의 진수입니다.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="프로소디-그래프의-개념-복습">프로소디 그래프의 개념 복습</h4><a class="sl-anchor-link" href="#프로소디-그래프의-개념-복습"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only">섹션 제목: “프로소디 그래프의 개념 복습”</span></a></div>
+<p>이전 차시에서 Audacity/Praat으로 분석했던 프로소디 시각화는 다음과 같은 구조입니다:</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px">
+  <!-- 배경 -->
+  <rect x="0" y="0" width="600" height="300" fill="#fafafa" rx="12"></rect>
+  <!-- 제목 -->
+</svg><p><text x="300" y="30" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#333" font-weight="bold">표준어 vs 경상도 방언 — 피치 비교 그래프</text></p>
+  <!-- 축 -->
+  <line x1="60" y1="60" x2="60" y2="260" stroke="#999" stroke-width="1.5">
+  <line x1="60" y1="260" x2="560" y2="260" stroke="#999" stroke-width="1.5">
+  <text x="30" y="160" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#666" transform="rotate(-90,30,160)">피치 (Hz)</text>
+  <text x="310" y="285" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#666">시간 (초)</text>
+  <!-- Y축 눈금 -->
+<p><text x="55" y="85" text-anchor="end" font-size="10" font-family="sans-serif" fill="#999">300</text>
+<text x="55" y="165" text-anchor="end" font-size="10" font-family="sans-serif" fill="#999">200</text>
+<text x="55" y="245" text-anchor="end" font-size="10" font-family="sans-serif" fill="#999">100</text>
+<line x1="56" y1="80" x2="64" y2="80" stroke="#ccc">
+<line x1="56" y1="160" x2="64" y2="160" stroke="#ccc">
+<line x1="56" y1="240" x2="64" y2="240" stroke="#ccc"></line></line></line></p>
+  <!-- 표준어 피치 곡선 (출렁이는) -->
+<p><path d="M80,180 C120,120 160,200 200,130 C240,80 280,190 320,110 C360,160 400,90 440,150 C480,100 520,170 540,140" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round"></path></p>
+  <!-- 경상도 방언 피치 곡선 (비교적 평탄) -->
+<p><path d="M80,175 C120,165 160,180 200,170 C240,160 280,175 320,165 C360,170 400,160 440,168 C480,162 520,172 540,165" fill="none" stroke="#FF9800" stroke-width="3" stroke-linecap="round" stroke-dasharray="8,4"></path></p>
+  <!-- 범례 -->
+  <rect x="370" y="42" width="180" height="50" fill="white" stroke="#ddd" rx="6">
+  <line x1="380" y1="57" x2="410" y2="57" stroke="#2196F3" stroke-width="3">
+  <text x="415" y="61" font-size="11" font-family="sans-serif" fill="#1565C0">표준어 피치</text>
+  <line x1="380" y1="77" x2="410" y2="77" stroke="#FF9800" stroke-width="3" stroke-dasharray="8,4">
+  <text x="415" y="81" font-size="11" font-family="sans-serif" fill="#E65100">경상도 방언 피치</text>
+
+</line></line></rect></line></line></div>
+<p>위 그래프에서 볼 수 있듯이:</p>
+<ul>
+<li><strong>파란 실선(표준어)</strong>: 피치가 크게 오르내림 → 억양의 굴곡이 풍부</li>
+<li><strong>주황 점선(경상도 방언)</strong>: 피치가 비교적 일정 → 억양이 평탄</li>
+</ul> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/rhythm-and-data-v2/chapter09/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> 이전 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">AI의 언어 편향을 묻다 — 비판적 AI 리터러시와 음원 제작 ①</span> </span> </a> <a href="/rhythm-and-data-v2/chapter11/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> 다음 페이지 <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">언어 다양성 카드뉴스 제작 — 데이터와 메시지를 디자인하다</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>
